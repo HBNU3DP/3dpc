@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3DPC Website
+한밭대학교 3D 프린팅 센터(3DPC) 공식 웹사이트
 
-## Getting Started
+# 📋 프로젝트 개요
+3DPC의 디지털 브랜딩, 연구 성과 홍보, 장비 정보 제공, 협력 기관과의 네트워킹 강화를 위한 공식 웹사이트입니다.
 
-First, run the development server:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 주요 기능
+랜딩 페이지: Hero 섹션, 연구실 활동, 핵심 기술 소개, 성과 현황
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+게시판 시스템: 공지사항, 언론보도, 연구자료, 연구실 활동, 연구성과 관리
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+장비 관리: 3D 프린터 및 관련 장비 정보 제공
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+검색 시스템: 통합 검색 및 필터링 기능
 
-## Learn More
+관리자 시스템: 콘텐츠 관리 및 파일 업로드
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
