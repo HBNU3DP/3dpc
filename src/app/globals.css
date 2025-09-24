@@ -2,10 +2,6 @@
 @plugin "tailwindcss-animate";
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 /* Tailwind v4 design tokens (compatible with shadcn/ui) */
 :root {
   --background: 0 0% 100%;
@@ -35,7 +31,7 @@
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
-  --radius: 0.5rem;
+  --radius: 10px;
 }
 
 
@@ -50,8 +46,41 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+
+  --font-sans: 'Pretendard';
+
+  /* MARK: - 컬러 팔레트 */
+  --color-primary-400: rgba(142, 206, 216, 0.20);
+  --color-primary-500: #1A7AA4;
+
+  /* 텍스트*/
+  --color-text-default: #333333;
+  --color-text-description: #9F9F9F;
+  --color-text-point: #039CB9;
+
+  /* MARK: - 폰트 (크기 fontSize) */
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-30: 30px;
+  --text-32: 32px;
+
+
+
+  /* MARK: - 폰트 굵기(fontWeight) */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 100;
+  --font-weight-regular: 100;
+  --font-weight-default: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
   
-};
+  
+
+}
 
 /* MARK: - 기본 스타일*/
 body {
@@ -65,4 +94,27 @@ body {
   .card {
     @apply rounded-lg px-3 py-3 border border-[0.87px];
   }
-};
+}
+
+/* MARK: - 애니메이션 키 프레임*/
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@utility animate-scroll-left {
+  animation: scroll-left var(--scroll-duration, 30s) linear infinite;
+}
+
+
+@utility animate-scroll-right {
+  animation: scroll-right var(--scroll-duration, 30s) linear infinite;
+}
+
+@utility text-semibold { @apply font-semibold; }
+
