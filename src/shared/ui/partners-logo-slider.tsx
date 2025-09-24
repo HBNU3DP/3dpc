@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+// TODO: - widgets로 위치 변경
 interface PartnerLogoSliderProps {
 	speed: number;
 	direction: 'left' | 'right';
