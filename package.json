@@ -5,7 +5,11 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
-		"start": "next start"
+		"start": "next start",
+		"lint": "biome check .",
+		"lint:fix": "biome check --apply",
+		"format": "biome format --write",
+		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@radix-ui/react-dialog": "^1.1.15",
