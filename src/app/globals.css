@@ -60,13 +60,16 @@
   --color-text-point: #039CB9;
 
   /* MARK: - 폰트 (크기 fontSize) */
+  --text-13: 13px;
   --text-16: 16px;
   --text-20: 20px;
   --text-24: 24px;
   --text-25: 25px;
+  --text-26: 26px;
   --text-30: 30px;
   --text-32: 32px;
   --text-40: 40px;
+  --text-45: 45px;
 
 
 
@@ -125,6 +128,7 @@ body {
 @utility text-light { @apply font-light; }
 @utility text-defualt { @apply font-default; }
 @utility text-semibold { @apply font-semibold; }
+@utility text-extrabold { @apply font-extrabold; }
 
 
 @layer utilities {
