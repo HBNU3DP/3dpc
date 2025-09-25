@@ -7,7 +7,7 @@ export function Footer() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div className='w-full h-screen bg-[#02545E] px-18 py-9'>
+            <div className='w-full bg-[#02545E] px-18 py-9'>
                 <div className='flex gap-3 mb-2'>
                     <Image 
                         src={LOGO_3DP}
