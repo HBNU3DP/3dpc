@@ -5,6 +5,7 @@ import { ActivityCard } from '@/entities/home/activity-card';
 import { FlipCard } from '@/entities/home/technology-card';
 import { InstanceSlider } from '@/entities/home/instance-slider';
 import Image from 'next/image';
+import { AchivementCards } from '@/entities/home/achivements-card';
 
 export default function Home() {
 	return (
@@ -36,7 +37,7 @@ export default function Home() {
 						<div className='absolute inset-x-0 top-0 z-20'>
 							<div className='mx-40 flex justify-between items-center py-6 border-b border-white/20'>
 								{/* MARK: - 로고 */}
-								<div className='flex mt-10 text-white items-center'>
+								<div className='flex text-white items-center justify-center'>
 									<Image
 										src={'/logo-3dp.svg'}
 										alt='logo'
@@ -176,7 +177,9 @@ export default function Home() {
 				<div className='flex flex-col items-center'>
 					<span className='text-text-point mb-2'>ACHIEVEMENT</span>
 					<h1 className='text-40 text-semibold text-text-default'>숫자로 보는 성과</h1>
-					<p className='text-text-description text-light'>지속적인 성장과 혁신의 결과</p>
+					<p className='text-text-description text-light mb-13'>지속적인 성장과 혁신의 결과</p>
+					<AchivementCards />
+
 				</div>
 
 				{/* MARK: - 뉴스 및 연구성과*/}
