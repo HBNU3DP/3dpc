@@ -1,11 +1,12 @@
 'use client';
+
 import { PartnersLogoSlider } from '@/shared/ui/partners-logo-slider';
-import { Footer } from '@/shared/ui/footer';
 import { ActivityCard } from '@/entities/home/activity-card';
 import { FlipCard } from '@/entities/home/technology-card';
 import { InstanceSlider } from '@/entities/home/instance-slider';
-import Image from 'next/image';
+import { Navigation } from '@/widgets/navigation';
 import { AchivementCards } from '@/entities/home/achivements-card';
+
 
 export default function Home() {
 	return (
@@ -14,10 +15,6 @@ export default function Home() {
 			<div className='flex flex-col gap-25 px-40'>
 					{/* MARK: - Hero */}
 					<div className='relative -mx-40'>
-
-
-					
-
 						{/* MARK: - 비디오 */}
 						<div className='relative'>
 							<video 
@@ -31,70 +28,6 @@ export default function Home() {
 							/>
 
 							<div className='absolute inset-0 vignette-overlay'></div>
-
-						{/* TODO: - 상단 nav 컴포넌트 화 */}
-						{/* MARK: - 상단 nav (영상 위) */}
-						<div className='absolute inset-x-0 top-0 z-20'>
-							<div className='mx-40 flex justify-between items-center py-6 border-b border-white/20'>
-								{/* MARK: - 로고 */}
-								<div className='flex text-white items-center justify-center'>
-									<Image
-										src={'/logo-3dp.svg'}
-										alt='logo'
-										width={42}
-										height={49}
-									/>
-									<h1 className='text-semibold text-26 ml-3'>스마트 3D프린팅 센터</h1>
-								</div>
-								{/* MARK: - 버튼 */}
-								<div className='flex gap-9 text-16 text-text-default'>
-									<div className='flex text-white justify-center'>
-										<p>사업단 소개</p>
-										<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-											<path d="M5.90009 8.2998L11.3001 13.6998L16.7001 8.2998" stroke="#D8D8D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
-
-									<div className='flex text-white justify-center'>
-										<p>핵심 기술</p>
-										<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-											<path d="M5.90009 8.2998L11.3001 13.6998L16.7001 8.2998" stroke="#D8D8D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
-
-									<div className='flex text-white justify-center'>
-										<p>솔루션 및 사례</p>
-										<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-											<path d="M5.90009 8.2998L11.3001 13.6998L16.7001 8.2998" stroke="#D8D8D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
-
-									<div className='flex text-white justify-center'>
-										<p>장비 및 시설</p>
-										<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-											<path d="M5.90009 8.2998L11.3001 13.6998L16.7001 8.2998" stroke="#D8D8D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
-
-									<div className='flex text-white justify-center'>
-										<p>교육 및 지원</p>
-										<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-											<path d="M5.90009 8.2998L11.3001 13.6998L16.7001 8.2998" stroke="#D8D8D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
-
-									<div className='flex text-white justify-center'>
-										<p>소식 및 자료</p>
-										<svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
-											<path d="M5.90009 8.2998L11.3001 13.6998L16.7001 8.2998" stroke="#D8D8D8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
-								</div>
-							</div>
-						</div>
-
-
-						
 
 
 						{/* MARK: - 텍스트 */}
@@ -204,7 +137,7 @@ export default function Home() {
 			{/* MARK: - 슬라이더 및 푸터 */}
 
 			<PartnersLogoSlider speed={10} direction="left" />
-			<Footer />
+			
 
 		</>
 	);
