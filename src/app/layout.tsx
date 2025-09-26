@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Footer } from '@/shared/ui/footer'
+import { Navigation } from '@/widgets/navigation';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -9,7 +11,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="ko">
-			<body>{children}</body>
+			<body>
+				<Navigation />
+				{children}
+				<Footer />
+			</body>
 		</html>
 	);
 }
