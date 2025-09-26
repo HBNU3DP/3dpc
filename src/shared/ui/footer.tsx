@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 // TODO: - widgets로 위치 변경
 const LOGO_3DP = '/logo-3dp.svg'
@@ -44,7 +45,7 @@ export function Footer() {
                         <h2 className='text-default text-white text-24 gap-2'>Quick Links</h2>
                         {/* MARK: - 링크 */}
                         <div className='flex text-white underline text-default text-20 gap-30 mb-3'>
-                            <a>사업단 소개</a>
+                            <Link href="/introduce" >사업단 소개</Link>
                             <a>문의하기</a>
                         </div>
                         
