@@ -27,23 +27,23 @@ export function Navigation() {
                     </div>
 
                     <div className='flex text-white justify-center'>
-                        <p>핵심 기술</p>
+                        <Link href="/tech">핵심 기술</Link>
                     </div>
 
                     <div className='flex text-white justify-center'>
-                        <p>솔루션 및 사례</p>
+                        <Link href='/solution'>솔루션 및 사례</Link>
                     </div>
 
                     <div className='flex text-white justify-center'>
-                        <p>장비 및 시설</p>
+                        <Link href="/equipment">장비 및 시설</Link>
                     </div>
 
                     <div className='flex text-white justify-center'>
-                        <p>교육 및 지원</p>
+                        <Link href="/education">교육 및 지원</Link>
                     </div>
 
                     <div className='flex text-white justify-center'>
-                        <p>소식 및 자료</p>
+                        <Link href="/news">소식 및 자료</Link>
                     </div>
                 </div>
             </div>
