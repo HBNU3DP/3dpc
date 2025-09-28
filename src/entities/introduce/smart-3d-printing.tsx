@@ -57,7 +57,7 @@ const DATAS: Data[] = [
                 description: '전주기 데이터 수집\n데이터 구조화',
             },
             {
-                title: '뎅터 분석/활용',
+                title: '데이터 분석/활용',
                 description: '통합 데이터 시각화\nAI 모델 학습',
             },
             {
