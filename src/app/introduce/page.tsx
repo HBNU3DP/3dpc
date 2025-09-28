@@ -2,30 +2,17 @@
 
 import Image from 'next/image';
 import { SubjectIntroduction } from '@/entities/introduce/smart-3d-printing';
+import { HeroBackground } from '@/widgets/hero-background';
 
 export default function Intro() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
             <div id="introduce" className='flex flex-col px-40'>
-                
-                <div className='relative h-[846px] -mx-40'>
-                    <Image 
-                        src={'/hero-bg.png'}
-                        alt='background'
-                        fill
-                        priority
-                        sizes='100vw'
-                        className='object-cover'
-                    />
-                    {/* 비네트 */}
-                    <div className='vignette-overlay'></div>
-                    {/* 텍스트 */}
-                    <div className='text-white absolute inset-0 left-1/2 top-1/2 text-center z-10 -translate-x-1/2 gap-5'>
-                        <h1 className='text-extrabold text-45'>사업단 소개</h1>
-                        <p className='text-default text-20'>About Hanbat University 3D Printing Business Division</p>
-                    </div>
-                </div>
+                <HeroBackground 
+                    title='사업단 소개'
+                    description='About Hanbat University 3D Printing Business Division'
+                />
                 {/* MARK: - 센터장 인사말 */}
                 <div className="flex justify-between py-14">
                     {/* 텍스트 */}
@@ -75,7 +62,7 @@ export default function Intro() {
                 </div>
 
                 {/* MARK: - 디자인 문구 */}
-                <div className='py-6 border-y text-center border-[#E5E7EB]'>
+                <div className='py-6 border-y text-center border-[#E5E7EB] mt-5'>
                     <p className='text-bold text-20'>한밭대학교 스마트 3D 프린팅 연구소는 언제나 <span className='text-[#1A7AA4]'>도전</span>과 <span className='text-[#1A7AA4]'>변화</span>를 두려워하지 않고, 끊임없이 발전해 나가는 연구소로서의 역할을 다할 것입니다.</p>
                     <p className='text-text-point text-regular text-18'>The HBNU 3D Printing Laboratory will always embrace challenges and change, fulfilling its role as a leading research institution.</p>
                 </div>

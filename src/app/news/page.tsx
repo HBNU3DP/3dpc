@@ -1,0 +1,45 @@
+'use client';
+
+import { HeroBackground } from "@/widgets/hero-background";
+
+
+export default function News() {
+    return (
+        <>
+            <div id="news" className="flex flex-col px-40">
+                <HeroBackground 
+                    title="소식 및 자료"
+                    description="최신 공지사항, 언론보도, 연구자료를 확인하세요"
+                />
+
+                {/* MARK: - NOTICE */}
+                <div className="my-14">
+                    <span className="section-title-en">NOTICE</span>
+                    <h1 className="section-title-ko">공지사항</h1>
+                    <p className="section-description">사업단의 중요한 소식과 공지사항을 확인하세요</p>
+                </div>
+
+                {/* MARK: - ACTIVITY */}
+                <div className="my-14">
+                    <span className="section-title-en">ACTIVITY</span>
+                    <h1 className="section-title-ko">연구실 활동</h1>
+                    <p className="section-description">사업단의 중요한 소식과 공지사항을 확인하세요</p>
+                </div>
+
+                {/* MARK: - PRESS */}
+                <div className="my-14">
+                    <span className="section-title-en">PRESS</span>
+                    <h1 className="section-title-ko">언론보도</h1>
+                    <p className="section-description">사업단의 중요한 언론 보도를 확인하세요</p>
+                </div>
+
+                {/* MARK: - DOCUMENTATION */}
+                <div className="my-14">
+                    <span className="section-title-en">DOCUMENTATION</span>
+                    <h1 className="section-title-ko">연구 자료실</h1>
+                    <p className="section-description">사업단의 중요한 언론 보도를 확인하세요</p>
+                </div>
+            </div>
+        </>
+    );
+};
