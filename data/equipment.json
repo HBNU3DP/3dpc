@@ -1,0 +1,141 @@
+[
+    {
+        "category": "DED 3D Printer",
+        "name": "금속 DED 3D Printer",
+        "model": "Model : M250/ 제조사: (주) 메이커스엔솔루셔즈",
+        "description": [
+            "기술방식: DED(Direct Energy Deposition)",
+            "활용소재: Inconel, Steel, Ti, Nickel Alloys",
+            "제작크기: 250 X 250 X 200 mm",
+            "적층두께: 0.25mm(T)",
+            "특 징: 3 Axis motion",
+            "활용분야: 항공산업, 국방, 의료, 자동"
+        ],
+        "image": "http://lab.hanbat.ac.kr/additive-manufacturing/facilities/editor/3174/show"
+        
+    },
+    {
+        "category": "PBF 3D Printer",
+        "name": "금속 PBF 3D Printer",
+        "model": "Model : Veltz M160/ 제조사: HEPHZIBAH",
+        "description": [
+            "기술방식: PBF(Powder Bed Fusion)",
+            "활용소재: 스테인레스 스틸, 니켈합금, 티타늄합금 등",
+            "제작크기: 140 X 140 X 160 mm",
+            "적층두께: 0.05-0.15mm(T), 0.2mm(W)",
+            "특 징: 금속 3D프린트, 다양한 소재 빠른 교체",
+            "활용분야: 국방, 산업, 의료, 교육분야"
+        ],
+        "image": "http://lab.hanbat.ac.kr/additive-manufacturing/facilities/editor/3437/show"
+    },
+    {
+        "category": "PBF 3D Printer",
+        "name": "금속 PBF 3D Printer",
+        "model": "Model : Veltz M280/ 제조사: HEPHZIBAH",
+        "description": [
+            "기술방식: PBF(Powder Bed Fusion)",
+            "활용소재: 스테인레스 스틸, 니켈합금, 티타늄합금 등",
+            "제작크기: 280 X 280 X 360 mm",
+            "적층두께: 0.02-0.1mm (T)",
+            "특 징: 금속 3D프린트, 다양한 소재 빠른 교체",
+            "활용분야: 국방, 산업, 의료, 교육분야"
+        ],
+        "image": "http://lab.hanbat.ac.kr/additive-manufacturing/facilities/editor/3437/show"
+    },
+    {   
+        "category": "DLP 3D Printer",
+        "name": "플라스틱 DLP 3D Printer",
+        "model": "Model : FabPro1000/ 제조사: 3D SYSTEMS",
+        "description": [
+            "기술방식: VP(Vat Photopolymerization)",
+            "DLP(Digital Light Processing)",
+            "활용소재: Proto GRY",
+            "제작크기: 140 X 140 X 160 mm",
+            "적층두께: 0.03-0.05mm(T)",
+            "특 징: Bottom-up 방향으로 적층",
+            "높은 해상도(65 마이크론)",
+            "활용분야: 쥬얼리, 의료"
+        ],
+        "image": "http://lab.hanbat.ac.kr/additive-manufacturing/facilities/editor/3438/show"
+    },
+    {      
+        "category": "SLA 3D Printer",
+        "name": "플라스틱 SLA 600 3D Printer",
+        "model": "Model : Oubea SLA 600/ 제조사: Oubea",
+        "description": [
+            "기술방식: SLA( Stereolithography Apparatus)",
+            "활용소재: 8250(덴탈 모델 제작 전용 레진), T5550(투명레진), M6150(흰색레진)등",
+            "제작크기: 600 X 600 X 400mm",
+            "적층두께: 0.1-0.015mm(Q), 0.05-0.1mm(P)",
+            "특징: Dynamic Focus System이 적용되어 빠르고 안정적인 추력, 빨라진 출력시간",
+            "높은 해상도(65 마이크론)",
+            "활용분야: 항공우주, 국방,의료,예술"
+        ],
+        "image": ""
+    },
+    {      
+        "category": "SLA 3D Printer",
+        "name": "플라스틱 SLA 300 3D Printer",
+        "model": "Model : Zrapidtech SLA 300/ 제조사: Zrapidtech",
+        "description": [
+            "기술방식: SLA( Stereolithography Apparatus)",
+            "활용소재: ZR680, ZR710,ZR820",
+            "제작크기: 300 X 300 X 200 mm",
+            "적층두께: 0.1-0.015mm(Q), 0.05-0.1mm(P)",
+            "특 징: Dynamic Focus System 적용으로 빠르고 안정적인 출력",
+            "활용분야: 항공우주,국방,의료,예술"
+        ],
+        "image": "http://lab.hanbat.ac.kr/additive-manufacturing/facilities/editor/3177/show"
+    },
+    {      
+        "category": "FDM 3D Printer",
+        "name": "플라스틱 FDM 3D Printer",
+        "model": "Model : Bambu Lad X1-carbon/ 제조사: Bambu Lad",
+        "description": [
+            "기술방식: FDM(Fused Deposition Modeling)",
+            "활용소재: PLA, PETG, ABS 등",
+            "제작크기: 256 x 256 x 256 mm",
+            "적층두께: 0.05-0.2mm(T)",
+            "특징: 고속 프린팅, 자동 베드 레벨링",
+            "높은 해상도(50 마이크론)",
+            "활용분야: 프로토타입, 교육, 개인 제작"
+        ],
+        "image": ""
+    },
+    {      
+        "category": "FDM 3D Printer",
+        "name": "플라스틱 FDM 3D Printer",
+        "model": "Model : Shindo 3dwox 1/ 제조사: Shindo",
+        "description": [
+            "기술방식: FFF (Fused Filament Fabrication)",
+            "활용소재: PLA, ABS, Flexible (TPE)",
+            "제작크기: 210 X 200 X 195 mm",
+            "적층두께: 0.05-0.4mm(T)",
+            "특징: 간편한 베드레벨링, 헤파 필터 장착, 휘어지는 메탈베드",
+            "활용분야: 프로토타입, 교육, 생활용품, 부품시제품"
+        ],
+        "image": ""
+    },
+    {      
+        "category": "FDM 3D Printer",
+        "name": "플라스틱 FDM 3D Printer",
+        "model": "Model : LOGO-Dual / 제조사: LUGO LABS",
+        "description": [
+            "기술방식: FDM(Fused Deposition Modeling)",
+            "활용소재: PLA, PETG, ABS 등",
+            "제작크기: 307 x 310 x 300 mm",
+            "적층두께: 0.05-0.5mm(T)",
+            "특징: 듀얼 익스트루더지원(서포트 재료와 함께 사용가능), 고속프린팅 및 정밀 출력가능 높은 해상도(50 마이크론)",
+            "활용분야: 프로토타입, 교육, 개인 제작"
+        ],
+        "image": ""
+    }
+]
+
+
+
+
+
+
+
+
