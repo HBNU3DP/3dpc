@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-// TODO: - widgets로 위치 변경
+
 const LOGO_3DP = '/logo-3dp.svg'
 
 export function Footer() {
