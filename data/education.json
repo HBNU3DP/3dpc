@@ -2,126 +2,126 @@
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3195/show",
         "title": "3D프린팅 설계기술 전문인력양성",
-        "description": "역설계 기초과정",
+        "category": "역설계 기초과정",
         "date": "교육기간 : 23.11.28 - 11.29",
         "count": "수료인원 : 5명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3196/show",
         "title": "3D프린팅 공정전처리 SW 실무",
-        "description": "Materialise Magics SW 특별과정",
+        "category": "Materialise Magics SW 특별과정",
         "date": "교육기간 : 23.11.23",
         "count": "수료인원 : 25명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3199/show",
         "title": "3D프린팅 공정전처리 SW 실무",
-        "description": "Materialise Magics SW 특별과정",
+        "category": "Materialise Magics SW 특별과정",
         "date": "교육기간 : 23.11.21",
         "count": "수료인원 : 38명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3200/show",
         "title": "3D프린팅 공정전처리 SW 실무",
-        "description": "Materialise Magics SW 특별과정",
+        "category": "Materialise Magics SW 특별과정",
         "date": "교육기간 : 23.10.31",
         "count": "수료인원 : 7명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3201/show",
         "title": "3D프린팅 공정전처리 SW 실무",
-        "description": "Materialise Magics SW 특별과정",
+        "category": "Materialise Magics SW 특별과정",
         "date": "교육기간 : 23.10.17",
         "count": "수료인원 : 10명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3202/show",
         "title": "3D프린팅 기술 최신동향 세미나 및 실무",
-        "description": "",
+        "category": "",
         "date": "교육기간 : 23.09.26",
         "count": "수료인원 : 18명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3203/show",
         "title": "산업용 금속 3D프린팅 DED전문인력양성",
-        "description": "DED활용기술 실무교육",
+        "category": "DED활용기술 실무교육",
         "date": "교육기간 : 23.09.21 - 09.22",
         "count": "수료인원 : 2명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3204/show",
         "title": "산업용 금속 3D프린팅 PBF적층해석 SW실무",
-        "description": "Simufact Additive SW 특별과정",
+        "category": "Simufact Additive SW 특별과정",
         "date": "교육기간 : 23.09.18 - 09.19",
         "count": "수료인원 : 14명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3205/show",
         "title": "산업용 금속 3D프린팅 DED적층해석 SW실무",
-        "description": "Simufact welding DED SW 특별과정",
+        "category": "Simufact welding DED SW 특별과정",
         "date": "교육기간 : 23.09.11",
         "count": "수료인원 : 10명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3206/show",
         "title": "산업용 3D프린팅 전문인력양성",
-        "description": "모델링 기초",
+        "category": "모델링 기초",
         "date": "교육기간 : 23.07.24 - 07.27",
         "count": "수료인원 : 3명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3207/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초/입문 교육",
+        "category": "국방부, 기초/입문 교육",
         "date": "교육기간 : 23.07.10 - 07.14",
         "count": "수료인원 : 15명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3207/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초/입문 교육",
+        "category": "국방부, 기초/입문 교육",
         "date": "교육기간 : 23.06.26 - 06.30",
         "count": "수료인원 : 15명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3208/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초교육",
+        "category": "국방부, 기초교육",
         "date": "교육기간 : 22.06.27 - 07.01",
         "count": "수료인원 : 14명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3209/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초교육",
+        "category": "국방부, 기초교육",
         "date": "교육기간 : 22.02.14 - 02.18",
         "count": "수료인원 : 11명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3210/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초교육",
+        "category": "국방부, 기초교육",
         "date": "교육기간 : 21.07.12 - 07.19",
         "count": "수료인원 : 9명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3212/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초교육",
+        "category": "국방부, 기초교육",
         "date": "교육기간 : 21.07.05 - 07.09",
         "count": "수료인원 : 11명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3213/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 실무교육",
+        "category": "국방부, 실무교육",
         "date": "교육기간 : 20.11.09 - 11.12",
         "count": "수료인원 : 4명"
     },
     {
         "image": "http://lab.hanbat.ac.kr/additive-manufacturing/edu/editor/3214/show",
         "title": "국방분야 3D프린터 인력양성",
-        "description": "국방부, 기초교육",
+        "category": "국방부, 기초교육",
         "date": "교육기간 : 20.09.22 - 09.24",
         "count": "수료인원 : 3명"
     }
