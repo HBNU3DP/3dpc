@@ -13,9 +13,9 @@ const PRINTING_ITEMS = printing_contents.slice(0,3);
 export function PrintingCards() {
     return (
         <>
-            <div className="flex w-full justify-between">
+            <div className="grid grid-cols-3 gap-7 w-full justify-between">
                 {PRINTING_ITEMS.map((item: PrintingItem, _) => (
-                    <div className='card w-[330px] h-[279px] flex flex-col gap-3'>
+                    <div className='card flex flex-col gap-3'>
                         <div className='aspect-[329/150] relative'>
                             <Image 
                                 src={item.image_url}
