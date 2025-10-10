@@ -1,40 +1,40 @@
 'use client';
 
 import { PartnersLogoSlider } from '@/shared/ui/partners-logo-slider';
-import { ActivityCard } from '@/entities/home/activity-card';
-import { FlipCard } from '@/entities/home/technology-card';
-import { InstanceSlider } from '@/entities/home/instance-slider';
-import { Navigation } from '@/widgets/navigation';
-import { AchivementCards } from '@/entities/home/achivements-card';
+import { ActivityCard } from '@/widgets/home/activity-card';
+import { FlipCard } from '@/widgets/home/technology-card';
+import { InstanceSlider } from '@/widgets/home/instance-slider';
+import { AchivementCards } from '@/widgets/home/achivements-card';
+import { Container } from '@/shared/ui/container';
 
 
 export default function Home() {
 	return (
 		<>
 			{/* MARK: - 전체 컨테이너 */}
-			<div className='flex flex-col gap-25 px-40'>
-					{/* MARK: - Hero */}
-					<div className='relative -mx-40'>
-						{/* MARK: - 비디오 */}
-						<div className='relative'>
-							<video 
-								src='/video/hero.mp4'
-								autoPlay
-								loop
-								muted
-								playsInline
-								preload='metadata'
-								className='w-full object-cover'
-							/>
-
-							<div className='absolute inset-0 vignette-overlay'></div>
-
-
+			<div className='flex flex-col gap-25'>
+				{/* MARK: - Hero */}
+				<div className='relative full-bleed'>
+					{/* MARK: - 비디오 */}
+					<div className='relative'>
+						<video 
+							src='/video/hero.mp4'
+							autoPlay
+							loop
+							muted
+							playsInline
+							preload='metadata'
+							className='w-full object-cover'
+						/>
+						{/* MARK: - 비네트 */}
+						<div className='absolute inset-0 vignette-overlay'></div>
 						{/* MARK: - 텍스트 */}
-						<div className='absolute inset-0 z-10 text-white flex flex-col items-start justify-center text-start px-40 gap-5'>
-							<p>한밭대학교 3D프린팅 사업단</p>
-							<h1 className='text-extrabold text-45'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
-							<p>미래 제조 기술의 혁신을 한밭대학교 3D프린팅 사업단이 함께합니다</p>
+						<div className='absolute inset-0 z-10 text-white flex flex-col items-start justify-center text-start gap-5'>
+							<Container>
+								<p>한밭대학교 3D프린팅 사업단</p>
+								<h1 className='text-extrabold text-45'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
+								<p>미래 제조 기술의 혁신을 한밭대학교 3D프린팅 사업단이 함께합니다</p>
+							</Container>
 						</div>
 					</div>
 				</div>
@@ -102,7 +102,7 @@ export default function Home() {
 					<span className='text-text-point mb-2'>INSTANCE</span>
 					<h1 className='text-40 text-semibold text-text-default'>대표 성공 사례</h1>
 					<p className='text-text-description text-light mb-7'>산학협력을 통한 혁신적인 프로젝트 성과</p>
-					<div className='-mx-40'><InstanceSlider /></div>
+					<div className='full-bleed'><InstanceSlider /></div>
 				</div>
 
 
@@ -134,11 +134,10 @@ export default function Home() {
 				</div>
 			</div>
 			
-			{/* MARK: - 슬라이더 및 푸터 */}
-
-			<PartnersLogoSlider speed={10} direction="left" />
-			
-
+			{/* MARK: -  협력사 슬라이더 */}
+			<div className='full-bleed'>
+				<PartnersLogoSlider speed={10} direction="left" />
+			</div>
 		</>
 	);
 	

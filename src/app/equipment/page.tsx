@@ -1,13 +1,13 @@
 'use client';
 
 import { HeroBackground } from "@/widgets/hero-background";
-import { FacilityImageGrid } from '@/entities/equipment/facility-image-grid';
+import { FacilityImageGrid } from '@/widgets/equipment/facility-image-grid';
 
 
 export default function Equipment() {
     return (
         <>
-            <div id="equipment" className="flex flex-col px-40">
+            <div id="equipment" className="flex flex-col">
                 <HeroBackground 
                     title="장비 및 시설"
                     description="최첨단 3D프린팅 장비와 연구시설로 차세대 적층제조 기술을 선도합니다"

@@ -6,7 +6,7 @@ export default function Tech() {
     return(
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div id="tech" className='flex flex-col px-40'>
+            <div id="tech" className='flex flex-col'>
                 <HeroBackground 
                     title='핵심 기술'
                     description='첨단 적층제조 기술로 산업의 패러다인을 바꾸는 혁신적인 솔루션을 제공합니다'

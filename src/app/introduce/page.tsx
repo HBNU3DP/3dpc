@@ -1,14 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { SubjectIntroduction } from '@/entities/introduce/smart-3d-printing';
+import { SubjectIntroduction } from '@/widgets/introduce/smart-3d-printing';
 import { HeroBackground } from '@/widgets/hero-background';
+import { HistorySlider } from '@/widgets/introduce/history-slider';
 
 export default function Intro() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div id="introduce" className='flex flex-col px-40'>
+            <div id="introduce" className='flex flex-col'>
                 <HeroBackground 
                     title='사업단 소개'
                     description='About Hanbat University 3D Printing Business Division'
@@ -72,6 +73,7 @@ export default function Intro() {
                     <span className='section-title-en'>HISTORY</span>
                     <h1 className='section-title-ko'>연혁</h1>
                     <p className='text-[#9F9F9F] text-regular'>History & Milestones</p>
+                    <HistorySlider />
                 </div>
 
                 {/* MARK: - 조직도 */}

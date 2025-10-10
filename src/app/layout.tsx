@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Footer } from '@/shared/ui/footer'
+import { Container } from '@/shared/ui/container';
 import { Navigation } from '@/widgets/navigation';
 import './globals.css';
 
@@ -8,12 +9,23 @@ export const metadata: Metadata = {
 	description: '',
 };
 
+export const viewport: Viewport = {
+	width: 'device-width',
+	initialScale: 1,
+	maximumScale: 5,
+	viewportFit: 'cover',
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="ko">
 			<body>
 				<Navigation />
-				{children}
+				<main>
+					<Container>
+						{children}
+					</Container>
+				</main>
 				<Footer />
 			</body>
 		</html>

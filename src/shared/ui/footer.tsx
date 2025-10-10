@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Container } from '@/shared/ui/container';
 
 
 const LOGO_3DP = '/logo-3dp.svg'
@@ -8,7 +9,8 @@ export function Footer() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div className='w-full bg-[#02545E] px-18 py-9'>
+            <div className='w-full bg-[#02545E] py-9'>
+                <Container>
                 <div className='flex gap-3 mb-2'>
                     <Image 
                         src={LOGO_3DP}
@@ -60,8 +62,7 @@ export function Footer() {
 
                 {/* MARK: - copyright */}
                 <p className='text-white/60 text-16'>© 2024 Hanbat National University 3D Printing Center. All Rights Reserved.</p>
-                
-                
+                </Container>
             </div>
         </>
     );
