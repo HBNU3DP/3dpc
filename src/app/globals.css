@@ -61,7 +61,9 @@
 
   /* MARK: - 폰트 (크기 fontSize) */
   --text-13: 13px;
+  --text-15: 16px;
   --text-16: 16px;
+  --text-18: 18px;
   --text-20: 20px;
   --text-24: 24px;
   --text-25: 25px;
@@ -102,11 +104,21 @@ body {
     @apply rounded-lg px-3 py-3 border border-[0.87px] border-border;
   }
 
+  .section-title-ko {
+    @apply text-40 text-semibold text-text-default
+  }
+  .section-title-en {
+    @apply text-text-point mb-2 text-20
+  }
+  .section-description {
+    @apply text-light text-20 text-text-description
+  }
+
   
 
 }
 
-/* MARK: - 애니메이션 키 프레임*/
+/* MARK: - 좌우 슬라이더 키 프레임*/
 @keyframes scroll-left {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -124,11 +136,23 @@ body {
   animation: scroll-right var(--scroll-duration, 30s) linear infinite;
 }
 
+/* MARK: - 상하 슬라이더 키 프레임*/
+@keyframes scroll-up {
+    0% { transform: translateY(0);}
+    100% { transform: translateY(-50%); }
+}
+
+@utility animate-scroll-up {
+  animation: scroll-up var(--scroll-duration, 24s) linear infinite;
+}
+
 
 /* MARK: - 폰트 웨이트 유틸 지정*/
 @utility text-light { @apply font-light; }
-@utility text-defualt { @apply font-default; }
+@utility text-regular { @apply font-regular; }
+@utility text-default { @apply font-medium; }
 @utility text-semibold { @apply font-semibold; }
+@utility text-bold { @apply font-bold; }
 @utility text-extrabold { @apply font-extrabold; }
 
 
@@ -141,7 +165,7 @@ body {
     text-overflow: ellipsis;
   }
 
-  /* MARKL - 비네트 효과*/
+  /* MARK: - 비네트 효과*/
   .vignette-overlay {
     position: absolute;
     inset: 0;
@@ -149,6 +173,19 @@ body {
       linear-gradient(to right, rgba(0,0,0,0.7) 0%, transparent 30%, transparent 65%, rgba(0,0,0,0.7) 100%),
       linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 30%, transparent 65%, rgba(0,0,0,0.7) 100%);
   }
-  
-}
 
+  .vignette-bottom-overlay {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(to top, rgba(0,0,0,1) 0%,  rgba(0,0,0,0) 50%)
+  }
+  
+  /* MARK: - 풀 블리드 */
+  .full-bleed {
+    position: relative;
+    left: 50%;
+    margin-left:-50vw;
+    width: 100vw;;
+  }
+}
