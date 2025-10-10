@@ -1,12 +1,14 @@
 'use client';
 
 import { HeroBackground } from "@/widgets/hero-background";
+import { ActivityCards } from '@/widgets/news/activity-cards';
+
 
 
 export default function News() {
     return (
         <>
-            <div id="news" className="flex flex-col px-40">
+            <div id="news" className="flex flex-col">
                 <HeroBackground 
                     title="소식 및 자료"
                     description="최신 공지사항, 언론보도, 연구자료를 확인하세요"
@@ -23,7 +25,9 @@ export default function News() {
                 <div className="my-14">
                     <span className="section-title-en">ACTIVITY</span>
                     <h1 className="section-title-ko">연구실 활동</h1>
-                    <p className="section-description">사업단의 중요한 소식과 공지사항을 확인하세요</p>
+                    <p className="section-description mb-20">연구실 활동과 관련된 주요 소식과 공지사항을 확인하세요</p>
+                    <ActivityCards />
+                    
                 </div>
 
                 {/* MARK: - PRESS */}
