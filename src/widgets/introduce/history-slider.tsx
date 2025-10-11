@@ -101,7 +101,7 @@ export function HistorySlider() {
                                                     <span className="absolute right-[-16px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
                                                     <ul>
                                                         { sec.events.map((ev, i) => (
-                                                            <li className="text-16 text-[#374151">{ev.text} {ev.date}</li>
+                                                            <li className="text-16 text-[#374151]">{ev.text} {ev.date}</li>
                                                         ))}
                                                     </ul>
                                                     <span className="shrink-0 text-30 text-bold text-[#000000] pr-2">{sec.year}</span>
