@@ -6,13 +6,14 @@ import { FlipCard } from '@/widgets/home/technology-card';
 import { InstanceSlider } from '@/widgets/home/instance-slider';
 import { AchivementCards } from '@/widgets/home/achivements-card';
 import { Container } from '@/shared/ui/container';
+import { KakaoMap } from '@/widgets/introduce/kakao-maps';
 
 
 export default function Home() {
 	return (
 		<>
 			{/* MARK: - 전체 컨테이너 */}
-			<div className='flex flex-col gap-25'>
+			<div className='flex flex-col gap-25 md:gap-16 2xl:gap-30'>
 				{/* MARK: - Hero */}
 				<div className='relative full-bleed'>
 					{/* MARK: - 비디오 */}
@@ -24,7 +25,7 @@ export default function Home() {
 							muted
 							playsInline
 							preload='metadata'
-							className='w-full object-cover'
+							className='w-full h-[30svh] md:h-[100svh] object-cover'
 						/>
 						{/* MARK: - 비네트 */}
 						<div className='absolute inset-0 vignette-overlay'></div>
@@ -32,7 +33,7 @@ export default function Home() {
 						<div className='absolute inset-0 z-10 text-white flex flex-col items-start justify-center text-start gap-5'>
 							<Container>
 								<p>한밭대학교 3D프린팅 사업단</p>
-								<h1 className='text-extrabold text-45'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
+								<h1 className='text-extrabold text-45 lg:text-45 leading-tight'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
 								<p>미래 제조 기술의 혁신을 한밭대학교 3D프린팅 사업단이 함께합니다</p>
 							</Container>
 						</div>
@@ -42,19 +43,18 @@ export default function Home() {
 
 				{/* MARK: - 연구실 활동 게시판 */}
 				<div>
-					<div className='mb-12'>
+					<div className=' mb-5 md:mb-12'>
 						<span className='text-text-point mb-2'>ACTIVITIES</span>
-						<h1 className='text-40 text-semibold text-text-default'>연구실 활동 게시판</h1>
+						<h1 className='text-28 md:text-40 text-semibold text-text-default'>연구실 활동 게시판</h1>
 						<p className='text-text-description text-light'>연구실의 다양한 활동 사진을 공유하고 소통하는 공간입니다.</p>
 					</div>
 					<ActivityCard direction="left"/>
 				</div>
 
 				{/* MARK: - 핵심 기술 섹션 */}
-				<div className='flex gap-25 items-start'>
-					
+				<div className='flex flex-col-reverse lg:flex-row gap-8 lg:gap-16 items-start'>
 					{/* MARK: - 기술 카테고리 카드 */}
-					<div className='flex-2 grid grid-cols-2 gap-3'>
+					<div className='flex-2 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full'>
 						<FlipCard 
 							id="metal-3d"
 							title="금속 3D프린팅"
@@ -92,7 +92,7 @@ export default function Home() {
 
 					<div className='flex-1 flex flex-col pt-13 items-start justify-start text-center'>
 						<span className='text-text-point mb-2'>Core Technologies</span>
-						<h1 className='text-40 text-semibold text-text-default'>핵심 기술</h1>
+						<h1 className='text-28 md:text-40 text-semibold text-text-default'>핵심 기술</h1>
 						<p className='text-text-description text-light'>첨단 적층 제조 기술로 미래를 만들어갑니다.</p>
 					</div>
 				</div>
@@ -100,7 +100,7 @@ export default function Home() {
 				{/* MARK: - 대표 성공 사례*/}
 				<div>
 					<span className='text-text-point mb-2'>INSTANCE</span>
-					<h1 className='text-40 text-semibold text-text-default'>대표 성공 사례</h1>
+					<h1 className='tex-28 md:text-40 text-semibold text-text-default'>대표 성공 사례</h1>
 					<p className='text-text-description text-light mb-7'>산학협력을 통한 혁신적인 프로젝트 성과</p>
 					<div className='full-bleed'><InstanceSlider /></div>
 				</div>
@@ -109,7 +109,7 @@ export default function Home() {
 				{/* MARK: - 성과 지표*/}
 				<div className='flex flex-col items-center'>
 					<span className='text-text-point mb-2'>ACHIEVEMENT</span>
-					<h1 className='text-40 text-semibold text-text-default'>숫자로 보는 성과</h1>
+					<h1 className='text-28 md:text-40 text-semibold text-text-default'>숫자로 보는 성과</h1>
 					<p className='text-text-description text-light mb-13'>지속적인 성장과 혁신의 결과</p>
 					<AchivementCards />
 
@@ -119,21 +119,20 @@ export default function Home() {
 				<div className='flex'>
 					<div className='flex-1 flex-col justify-start'>
 						<span className='text-text-point mb-2'>NEWS</span>
-						<h1 className='text-40 text-semibold text-text-default'>새소식</h1>
+						<h1 className='text-28 md:text-40 text-semibold text-text-default'>새소식</h1>
 						
 					</div>
 					<div className='flex-1 flex-col'>
 						<span className='text-text-point mb-2'>ACHIEVEMENT</span>
-						<h1 className='text-40 text-semibold text-text-default'>연구 성과</h1>
+						<h1 className='text-28 md:text-40 text-semibold text-text-default'>연구 성과</h1>
 					</div>
 				</div>
 
 				<div className='mb-12 text-center'>
-					<span className='text-text-point mb-3 text-semibold text-32'>협력사 바로가기</span>
+					<span className='text-text-point mb-3 text-semibold text-24 md:text-32'>협력사 바로가기</span>
 					<p className='text-text-default text-default'>최고의 기업 및 기관과 협력하여 미래를 만들어갑니다.</p>
 				</div>
 			</div>
-			
 			{/* MARK: -  협력사 슬라이더 */}
 			<div className='full-bleed'>
 				<PartnersLogoSlider speed={10} direction="left" />

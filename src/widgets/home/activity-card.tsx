@@ -23,7 +23,7 @@ export function ActivityCard({direction}:ActivityCardProps) {
                                 {/* MARK: thumnail 이미지 */}
                                 <div className='w-full h-[180px] relative mb-4'>
                                     <Image 
-                                        src={image}
+                                        src={image || " "}
                                         fill
                                         alt='image'
                                         className='rounded'

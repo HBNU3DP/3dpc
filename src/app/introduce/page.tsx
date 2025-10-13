@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { SubjectIntroduction } from '@/widgets/introduce/smart-3d-printing';
 import { HeroBackground } from '@/widgets/hero-background';
 import { HistorySlider } from '@/widgets/introduce/history-slider';
+import { KakaoMap } from '@/widgets/introduce/kakao-maps';
+import dotenv from 'dotenv';
 
 export default function Intro() {
     return (
@@ -98,12 +100,19 @@ export default function Intro() {
                         <h1 className='section-title-ko'>오시는 길</h1>
                     </div>
 
-                    {/* 사진 및 지도 */}
+                    {/* MARK: - 사진 및 지도 */}
                     <div className='flex'>
-                        테스트
-                        <div className="h-100 w-px bg-[#039CB9]/20"></div>
+                        {/* MARK: - 지도 */}
+                        <div className='flex-1 w-full'>
+                            <KakaoMap />
+                        </div>
                         
-                        <div className='flex flex-col gap-3 pl-4'>
+                        {/* MARK: - 구분선 */}
+                        <div className='mx-4 h-[400px] w-px bg-[#039CB9]/20' />
+                        
+                        
+                        {/* MARK: - 사업단 본부, 연구동 */}
+                        <div className='flex-1 grid grid-cols-1 items-center'>
                             {/* 사업단 본부 */}
                             <div className='flex items-end gap-3'>
                                 {/* 이미지 */}
@@ -162,7 +171,6 @@ export default function Intro() {
                             </div>
                         </div>
                             
-                        
                     </div>
                 </div>
                 

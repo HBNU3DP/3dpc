@@ -25,7 +25,7 @@ const PARTNER_LOGOS = [
 ];
 
 export function PartnersLogoSlider({ direction }: PartnerLogoSliderProps) {
-	const items = [...PARTNER_LOGOS, ... PARTNER_LOGOS];
+	const items = [...PARTNER_LOGOS, ... PARTNER_LOGOS, ... PARTNER_LOGOS];
 
     // === JSX ===
 	return (
