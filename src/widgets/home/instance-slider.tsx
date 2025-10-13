@@ -8,13 +8,14 @@ const SLIDES: Slide[] = [
     { image: '/instance/image-03.png', title: '자동차 경량화 프로젝트', description: '복합소재를 활용한 자동차 부품 경량화로 연비 효율 30%개선' },
 ];
 
+// TODO: - 슬라이더 속도 늦추기
 export function InstanceSlider() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
             <div className='overflow-hidden w-full transform-gpu will-change-transform'>
                 <div className='flex w-max gap-0 animate-scroll-left transform-gpu will-change-transform'>
-                    {[...SLIDES, ...SLIDES].map((slide, index) => {
+                    {[...SLIDES, ...SLIDES, ...SLIDES, ...SLIDES].map((slide, index) => {
                         const isDup = index >= SLIDES.length;
                         return (
                             <div key={`${slide.image}-${index}`} className='relative min-w-[482px] h-[454px] shrink-0'>

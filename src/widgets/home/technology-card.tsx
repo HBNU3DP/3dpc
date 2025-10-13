@@ -25,7 +25,8 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
     return (
         <> 
             {/* MARK: - 전체 컨테이너 */}
-            <div className='relative w-full h-64 [perspective:1000px]'
+            <div className='relative w-full aspect-[4/3] sm:aspect-[3/2] lg:aspect-[5/3]
+        [perspective:900px] md:[perspective:1200px]'
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
             >
@@ -55,12 +56,12 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
                                 className='w-8 h-8'
                             />
                             {/* MARK: - 카테고리 */}
-                            <h2 className='text-white text-semibold text-25'>{category}</h2>
+                            <h2 className='text-white text-semibold text-18 sm:text-20 md:text-24 lg:text-36'>{category}</h2>
                         </div>
                     </div>
                 </div>
                 
-                {/* MARK: -  */}
+                {/* MARK: - 뒷면 */}
                 <div className={`absolute inset-0 w-full h-full transition-transform duration-700 [backface-visibility:hidden] ${isFlipped ? '[transform:rotateY(0deg)]' : '[transform:rotateY(180deg)]'}`}>
                     {/* MARK: - 배경 */}
                     <div className='w-full h-full relative bg-[#EDF7F9] border border-border rounded overflow-hidden'>
@@ -80,8 +81,8 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
 
                         {/* MARK: - 콘텐츠 */}
                         <div className='absolute inset-0 flex flex-col justify-center items-center text-center p-6'>
-                            <h2 className='text-text-default text-25 font-semibold mb-4'>{title}</h2>
-                            <p className='text-20 text-text-default text-light'>{description}</p>
+                            <h2 className='text-text-default text-18 sm:text-20 md:text-24 lg:text-40 font-semibold mb-4'>{title}</h2>
+                            <p className='text-16 sm:text-18 md:text-24 md:text-38 text-text-default text-light'>{description}</p>
                         </div>
                     </div>
                 </div>
