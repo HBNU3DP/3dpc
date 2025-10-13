@@ -44,3 +44,6 @@ next-env.d.ts
 AGENTS.md
 GEMINI.md
 CLAUDE.md
+
+# etc
+/dummy
