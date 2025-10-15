@@ -60,10 +60,16 @@
   --color-text-point: #039CB9;
 
   /* MARK: - 폰트 (크기 fontSize) */
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
   --text-13: 13px; /* text'-13' 으로 사용*/
-  --text-15: 16px;
+  --text-14: 14px;
+  --text-15: 15px;
   --text-16: 16px;
+  --text-17: 17px;
   --text-18: 18px;
+  --text-19: 19px;
   --text-20: 20px;
   --text-22: 22px;
   --text-24: 24px;
@@ -113,10 +119,24 @@ body {
   }
 
   .section-title-ko {
-    @apply text-40 text-semibold text-text-default
+    @apply 
+    text-20
+    md:text-30
+    lg:text-40 
+    text-semibold 
+    text-text-default
   }
   .section-title-en {
-    @apply text-text-point mb-2 text-20
+    @apply 
+    text-text-point
+
+    /* margin, padding 등*/
+    mb-1
+    lg:mb-2 
+    
+    /* font-size*/
+    text-[12px]
+    lg:text-20
   }
   .section-description {
     @apply text-light text-20 text-text-description
@@ -150,6 +170,31 @@ body {
     lg:right-[-8px]
   }
 
+  .director-message {
+    @apply
+    flex flex-col text-regular text-text-default
+    text-[12px] mb-5 gap-2
+    md:text-[14px] md:mb-7 gap-3
+    lg:text-[16px] lg:mb-9 gap-4
+  }
+
+  .smart-title {
+    @apply 
+    text-bold text-[#1F2937] 
+    text-14 pb-[3px]
+    md:text-16 md:pb-1
+    lg:text-20 lg:pb-1.5
+  }
+  .smart-subTitle {
+    @apply text-primary-500 text-16 text-semibold
+  }
+  .smart-description-title {
+    @apply text-semibold text-[#374151] text-[15px]
+  }
+
+  .smart-description {
+    @apply text-regular text-[12px] text-[#4B5563] whitespace-pre-line mb-3.5
+  }
 }
 
 /* MARK: - 좌우 슬라이더 키 프레임*/
