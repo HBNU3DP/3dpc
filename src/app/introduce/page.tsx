@@ -93,31 +93,33 @@ export default function Intro() {
                         <h1 className='section-title-ko'>오시는 길</h1>
                     </div>
 
-                    {/* MARK: - 사진 및 지도 */}
-                    <div className='flex'>
-                        {/* MARK: - 지도 */}
-                        <div className='flex-1 w-full'>
-                            <KakaoMap />
-                        </div>
-                        
-                        {/* MARK: - 구분선 */}
-                        <div className='mx-4 h-[400px] w-px bg-[#039CB9]/20' />
+					{/* MARK: - 사진 및 지도 */}
+					<div className='flex flex-col md:flex-row md:items-stretch pb-14'>
+						{/* MARK: - 지도 */}
+						<div className='w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[360px] lg:min-h-[420px]'>
+							<KakaoMap />
+						</div>
+						
+						{/* MARK: - 구분선 */}
+						<div className='block md:hidden my-6 h-px w-full bg-[#039CB9]/20' />
+						<div className='hidden mx-4 md:block self-stretch w-px bg-[#039CB9]/20' />
                         
                         
                         {/* MARK: - 사업단 본부, 연구동 */}
-                        <div className='flex-1 grid grid-cols-1 items-center'>
+                        <div className='flex-1 grid grid-cols-1 items-center gap-1 md:gap-4 lg:gap-6'>
                             {/* 사업단 본부 */}
-                            <div className='flex items-end gap-3'>
+                            <div className='flex flex-col md:flex-row items-start md:items-end gap-3'>
                                 {/* 이미지 */}
-                                <Image 
-                                    src={'/intro/hanbat-01.png'}
-                                    alt='image'
-                                    width={253}
-                                    height={188}
-                                    className='rounded-[15px]'
-                                />
+                                <div className='building-img'>
+                                    <Image 
+                                        src={'/intro/hanbat-01.png'}
+                                        alt='image'
+                                        fill
+                                        className='rounded-[15px]'
+                                    />
+                                </div>
                                 {/* 텍스트(위치정보) */}
-                                <div className='gap-3'>
+                                <div className='mt-2 md:mt-0'>
                                     <div className='flex gap-1'>
                                         <Image 
                                             src={'/intro/ic-location.svg'}
@@ -136,16 +138,17 @@ export default function Intro() {
                             </div>
 
                             {/* 연구동 */}
-                            <div className='flex items-end gap-3'>
-                                <Image 
-                                    src={'/intro/hanbat-02.png'}
-                                    alt='image'
-                                    width={253}
-                                    height={188}
-                                    className='rounded-[15px]'
-                                />
+                            <div className='flex flex-col md:flex-row items-start md:items-end gap-3'>
+                                <div className='building-img'>
+                                    <Image 
+                                        src={'/intro/hanbat-02.png'}
+                                        alt='image'
+                                        fill
+                                        className='rounded-[15px]'
+                                    />
+                                </div>
                                 {/* 텍스트(위치정보) */}
-                                <div className='gap-3'>
+                                <div className='mt-2 md:mt-0'>
                                     <div className='flex gap-1'>
                                         <Image 
                                             src={'/intro/ic-location.svg'}
