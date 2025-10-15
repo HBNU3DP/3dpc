@@ -31,7 +31,6 @@ export default function Solution() {
                         <span className='section-title-en'>OUTPUT</span>
                         <h1 className='section-title-ko'>3D프린팅 출력물</h1>
                         <p className='section-description mb-12'>다양한 분야에서 제작된 고품질 3D프린팅 성과</p>
-                        <PrintingCards />
                     </div>
                     
                 </div>
