@@ -75,7 +75,7 @@ export default function Intro() {
                     <span className='section-title-en'>HISTORY</span>
                     <h1 className='section-title-ko'>연혁</h1>
                     <p className='text-[#9F9F9F] text-regular'>History & Milestones</p>
-                    <HistorySlider />
+                    <HistorySlider speed={40}/>
                 </div>
 
                 {/* MARK: - 조직 및 구성원 */}

@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 
 interface PartnerLogoSliderProps {
-	speed: number;
+	speed?: number; // Note: - 숫자 클 수록 느림(duration)
 	direction: 'left' | 'right';
 }
 
@@ -24,7 +24,7 @@ const PARTNER_LOGOS = [
 	'/partners/logo15.svg',
 ];
 
-export function PartnersLogoSlider({ direction }: PartnerLogoSliderProps) {
+export function PartnersLogoSlider({ direction, speed = 30 }: PartnerLogoSliderProps) {
 	const items = [...PARTNER_LOGOS, ... PARTNER_LOGOS, ... PARTNER_LOGOS];
 
     // === JSX ===
@@ -32,7 +32,10 @@ export function PartnersLogoSlider({ direction }: PartnerLogoSliderProps) {
 		<>
 			{/* MARK: - 전체 컨테이너 */}
 			<div className='overflow-hidden w-full transform-gpu will-change-transform'>
-                <div className={`flex w-max gap-x-12 transform-gpu will-change-transform ${direction === 'left' ? 'animate-scroll-left': 'animate-scroll-right'}`}>
+				<div
+					className={`flex w-max gap-x-12 transform-gpu will-change-transform ${direction === 'left' ? 'animate-scroll-left': 'animate-scroll-right'}`}
+					style={{ ['--scroll-duration' as any]: `${speed}s` }}
+				>
                     {[...PARTNER_LOGOS, ... PARTNER_LOGOS].map((logo, index) => {
                         const isDup = index >= PARTNER_LOGOS.length
                         return (

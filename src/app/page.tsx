@@ -102,7 +102,7 @@ export default function Home() {
 					<span className='text-text-point mb-2'>INSTANCE</span>
 					<h1 className='tex-28 md:text-40 text-semibold text-text-default'>대표 성공 사례</h1>
 					<p className='text-text-description text-light mb-7'>산학협력을 통한 혁신적인 프로젝트 성과</p>
-					<div className='full-bleed'><InstanceSlider /></div>
+					<div className='full-bleed'><InstanceSlider speed={40}/></div>
 				</div>
 
 
@@ -132,7 +132,7 @@ export default function Home() {
 			{/* MARK: -  협력사 슬라이더 */}
 			{/* TODO: -  협력사 페이지 링크 */}
 			<div className='full-bleed'>
-				<PartnersLogoSlider speed={10} direction="left" />
+				<PartnersLogoSlider speed={40} direction="left" />
 			</div>
 		</>
 	);

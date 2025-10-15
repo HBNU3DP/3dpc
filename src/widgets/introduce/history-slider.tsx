@@ -78,7 +78,11 @@ const HISTORY_ITEMS: HistoryItem[] = [
 ];
 const TRACK = [...HISTORY_ITEMS, ...HISTORY_ITEMS, ...HISTORY_ITEMS, ...HISTORY_ITEMS];
 
-export function HistorySlider() {
+interface HistorySliderProps {
+    speed?: number; // NOTE: - 숫자 클 수록 느림(duration)
+}
+
+export function HistorySlider({ speed = 24 }: HistorySliderProps) {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
@@ -86,7 +90,10 @@ export function HistorySlider() {
                 {/* MARK: - 중앙 레일 */}
                 <div className="absolute left-1/2 inset-0 bg-[#039CB9] w-px" />
                     {/* MARK: - 스크롤 컨텐츠 */}
-                    <ul className="flex flex-col transform-gpu will-change-transform gap-4 animate-scroll-up">
+                    <ul
+                        className="flex flex-col transform-gpu will-change-transform gap-4 animate-scroll-up"
+                        style={{ ['--scroll-duration' as any]: `${speed}s` }}
+                    >
                         {TRACK.map((sec,idx) => {
                             const isDup = idx >= HISTORY_ITEMS.length;
                             const leftSide = (idx % HISTORY_ITEMS.length) % 2 === 0;

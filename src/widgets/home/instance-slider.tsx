@@ -8,13 +8,20 @@ const SLIDES: Slide[] = [
     { image: '/instance/image-03.png', title: '자동차 경량화 프로젝트', description: '복합소재를 활용한 자동차 부품 경량화로 연비 효율 30%개선' },
 ];
 
+interface InstanceSliderProps {
+    speed?: number; // NOTE: - 숫자 클 수록 느림(duration)
+}
+
 // TODO: - 슬라이더 속도 늦추기
-export function InstanceSlider() {
+export function InstanceSlider({ speed = 30 }: InstanceSliderProps) {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
             <div className='overflow-hidden w-full transform-gpu will-change-transform'>
-                <div className='flex w-max gap-0 animate-scroll-left transform-gpu will-change-transform'>
+                <div
+                    className='flex w-max gap-0 animate-scroll-left transform-gpu will-change-transform'
+                    style={{ ['--scroll-duration' as any]: `${speed}s` }}
+                >
                     {[...SLIDES, ...SLIDES, ...SLIDES, ...SLIDES].map((slide, index) => {
                         const isDup = index >= SLIDES.length;
                         return (
