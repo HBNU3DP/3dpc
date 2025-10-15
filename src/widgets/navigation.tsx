@@ -1,7 +1,9 @@
 'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
+// FIXME: 모바일 전용 햄버거 버튼 형태 nav 필요
 export function Navigation() {
     return (
         <header className='absolute inset-x-0 top-0 z-50'>
