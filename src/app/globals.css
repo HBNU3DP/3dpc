@@ -195,6 +195,14 @@ body {
   .smart-description {
     @apply text-regular text-[12px] text-[#4B5563] whitespace-pre-line mb-3.5
   }
+
+  .building-img {
+    @apply
+    relative aspect-[253/189] w-full
+    min-h-[170px]
+    md:w-[210px] md:aspect-auto
+    lg:min-w-[253px] lg:min-h-[189px]
+  }
 }
 
 /* MARK: - 좌우 슬라이더 키 프레임*/
