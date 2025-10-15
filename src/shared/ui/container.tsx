@@ -6,10 +6,10 @@ type ContainerProps = {
 };
 
 export function Container({ children, className }: ContainerProps) {
-	return (
-		// TODO: - 패딩값 조절
-		<div className={`w-full mx-auto px-20 2xl:px-40 ${className}`}>
-			{children}
-		</div>
-	)
+    return (
+        // NOTE: - 모바일은 패딩 유지, PC는 1120px
+        <div className={`w-full mx-auto px-5 sm:px-8 md:px-0 md:max-w-[1120px] ${className}`}>
+            {children}
+        </div>
+    )
 };
