@@ -25,8 +25,7 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
     return (
         <> 
             {/* MARK: - 전체 컨테이너 */}
-            <div className='relative w-full aspect-[4/3] sm:aspect-[3/2] lg:aspect-[5/3]
-        [perspective:900px] md:[perspective:1200px]'
+            <div className='relative w-full aspect-[4/3] sm:aspect-[3/2] lg:aspect-[5/3] [perspective:900px] md:[perspective:1200px]'
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
             >
@@ -47,16 +46,20 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
                     {/* MARK: - 콘텐츠 */}
                     <div className='absolute inset-0 z-10 flex items-center justify-center'>
                         <div className='flex flex-col items-center gap-2'>
-                             {/* MARK: - 아이콘 */}
-                            <Image 
-                                src={icon}
-                                alt='icon'
-                                width={32}
-                                height={32}
-                                className='w-8 h-8'
-                            />
+                            {/* MARK: - 아이콘 */}
+                            <div className='relative aspect-[1/1] w-[36px] min-w-[36px] lg:w-[64px] lg:min-w-[64px]'>
+                                <Image 
+                                    src={icon}
+                                    alt='icon'
+                                    fill
+                                />
+                            </div>
+                            
+
                             {/* MARK: - 카테고리 */}
-                            <h2 className='text-white text-semibold text-18 sm:text-20 md:text-24 lg:text-36'>{category}</h2>
+                            <h2 className='text-white text-semibold text-21px lg:text-[25px]'>
+                                {category}
+                            </h2>
                         </div>
                     </div>
                 </div>
@@ -81,8 +84,12 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
 
                         {/* MARK: - 콘텐츠 */}
                         <div className='absolute inset-0 flex flex-col justify-center items-center text-center p-6'>
-                            <h2 className='text-text-default text-18 sm:text-20 md:text-24 lg:text-40 font-semibold mb-4'>{title}</h2>
-                            <p className='text-16 sm:text-18 md:text-24 md:text-38 text-text-default text-light'>{description}</p>
+                            <h2 className='text-text-default text-21px lg:text-[25px] font-semibold mb-2 lg:mb-4'>
+                                {title}
+                            </h2>
+                            <p className='text-[16px] lg:text-[20px] text-text-default text-light'>
+                                {description}
+                            </p>
                         </div>
                     </div>
                 </div>
