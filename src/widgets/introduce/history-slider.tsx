@@ -3,6 +3,7 @@
 type HistoryEvent = { date: string; text: string };
 type HistoryItem = { year: string; events: HistoryEvent[]; };
 
+
 const HISTORY_ITEMS: HistoryItem[] = [
     {
         year:'2019',
@@ -80,9 +81,10 @@ const TRACK = [...HISTORY_ITEMS, ...HISTORY_ITEMS, ...HISTORY_ITEMS, ...HISTORY_
 
 interface HistorySliderProps {
     speed?: number; // NOTE: - 숫자 클 수록 느림(duration)
+    mobile?: boolean;
 }
 
-export function HistorySlider({ speed = 24 }: HistorySliderProps) {
+export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
@@ -92,7 +94,7 @@ export function HistorySlider({ speed = 24 }: HistorySliderProps) {
                     {/* MARK: - 스크롤 컨텐츠 */}
                     <ul
                         className="flex flex-col transform-gpu will-change-transform gap-4 animate-scroll-up"
-                        style={{ ['--scroll-duration' as any]: `${speed}s` }}
+                        style={{['--scroll-duration' as any]:  `${ mobile ? 200 : speed }s`, }}
                     >
                         {TRACK.map((sec,idx) => {
                             const isDup = idx >= HISTORY_ITEMS.length;
