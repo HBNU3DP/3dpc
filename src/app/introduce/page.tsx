@@ -78,14 +78,6 @@ export default function Intro() {
                     <HistorySlider />
                 </div>
 
-                {/* MARK: - 조직도 */}
-                <div className='flex flex-col items-center py-14'>
-                    <span className='section-title-en'>organization</span>
-                    <h1 className='section-title-ko'>조직도</h1>
-                    <p className='text-text-description text-light'>전문가들이 모여 3D프린팅 기술의 미래를 이끌어갑니다</p>
-                </div>
-
-
                 {/* MARK: - 조직 및 구성원 */}
                 <div className='flex flex-col items-center py-14'>
                     <span className='section-title-en'>Organization & Members</span>
