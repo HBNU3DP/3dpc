@@ -73,35 +73,36 @@ export function SubjectIntroduction() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div className="w-full flex gap-7.5">
+            <div className="w-full flex flex-col md:flex-row  gap-7.5">
                 {/* MARK: - 개별 카드 */}
                     {DATAS.map((section, _) => (
                         <div className="w-full">
                             {/* 타이틀 */}
-                            <h2 className="text-bold text-[#1F2937] text-20 pb-1.5">
-                                <span className="text-primary-500">{section.id} </span>{section.title}
+                            <h2 className="smart-title">
+                                <span className="text-primary-500">{section.id} </span>
+                                <>{section.title}</>
                             </h2>
                             <div className="bg-gradient-to-r from-[#039CB9] to-[#039CB900] h-[3px] mb-1.5"/>
-                            <h3 className="text-primary-500 text-16 text-semibold">{section.subTitle}</h3>
+                            <h3 className="smart-subTitle">{section.subTitle}</h3>
 
                             {/* 설명 */}
                             <div className="p-6 flex flex-col">
                                 <div>
-                                    <p className="text-semibold text-[#374151] text-[15px]">{section.description[0].title}</p>
-                                    <p className="text-regular text-[12px] text-[#4B5563] whitespace-pre-line mb-3.5">{section.description[0].description}</p>
+                                    <p className="smart-description-title">{section.description[0].title}</p>
+                                    <p className="smart-description">{section.description[0].description}</p>
                                     <div className="h-1 border-b border-dashed border-[#E5E7EB]"/>
                                 </div>
                                 
 
                                 <div>
-                                    <p className="text-semibold text-[#374151] text-[15px] mt-3.5">{section.description[1].title}</p>
-                                    <p className="text-regular text-[12px] text-[#4B5563] mb-3.5">{section.description[1].description}</p>
+                                    <p className="smart-description-title">{section.description[1].title}</p>
+                                    <p className="smart-description">{section.description[1].description}</p>
                                     <div className="h-1 border-b border-dashed border-[#E5E7EB]"/>
                                 </div>
 
                                 <div>
-                                    <p className="text-semibold text-[#374151] text-[15px] mt-3.5">{section.description[2].title}</p>
-                                    <p className="text-regular text-[12px] text-[#4B5563]">{section.description[2].description}</p>
+                                    <p className="smart-description-title">{section.description[2].title}</p>
+                                    <p className="smart-description">{section.description[2].description}</p>
                                 </div>
                             </div>
 
