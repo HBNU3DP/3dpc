@@ -5,9 +5,11 @@ import { SubjectIntroduction } from '@/widgets/introduce/smart-3d-printing';
 import { HeroBackground } from '@/widgets/hero-background';
 import { HistorySlider } from '@/widgets/introduce/history-slider';
 import { KakaoMap } from '@/widgets/introduce/kakao-maps';
-import dotenv from 'dotenv';
+import { useMediaQuery } from '@/shared/lib/use-media-query';
 
 export default function Intro() {
+	const isMobile = useMediaQuery('(min-width: 400px)');
+
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
@@ -17,13 +19,13 @@ export default function Intro() {
                     description='About Hanbat University 3D Printing Business Division'
                 />
                 {/* MARK: - 센터장 인사말 */}
-                <div className="flex justify-between py-14">
+                <div className="flex flex-col items-center md:flex-row md:justify-between  py-10 md:py-12 lg:py-14 md:gap-25">
                     {/* 텍스트 */}
                     <div className="flex flex-col items-start">
                         <span className="section-title-en">Message from the Director</span>
-                        <h1 className="section-title-ko mb-6">센터장 인사말</h1>
+                        <h1 className="section-title-ko mb-3 lg:mb-6">센터장 인사말</h1>
 
-                        <div className="flex flex-col gap-4 text-regular text-text-default mb-9">
+                        <div className="director-message">
                             <p>안녕하십니까,<br/>한밭대학교 3D프린팅 사업단 센터장 최균석입니다.</p>
                             <p>4차 산업혁명의 핵심 기술인 3D프린팅 분야에서 우리 사업단은 혁신적인 연구개발과<br/>실용적인 기술이전 을 통해 국가 제조업 경쟁력 강화에 기여하고 있습니다.</p>
                             <p>특히 금속 및 폴리머 적층제조 기술의 선도적 연구를 바탕으로, 항공우주, 자동차, 의료기기 등<br/>다양한 산업 분야의 혁신을 지원하며, 미래 제조업의 새로운 패러다임을 제시하고 있습 니다.</p>
@@ -32,23 +34,21 @@ export default function Intro() {
                         </div>
                         
                         {/* MARK: - 서명 */}
-                        <div className="flex gap-5 text-bold text-20">
+                        <div className="flex gap-1 md:gap-3 lg:gap-5 text-bold text-12 md:text-16 lg:text-20">
                             <p>최균석</p>
                             <p>CHOI, KYUNSUK</p>
                         </div>
                         <p className='text-16 text-default'>한밭대학교 3D프린팅 사업단 센터장</p>
                     </div>
                     {/* 센터장 이미지 */}
-                    <div className=''>
-                        <Image 
-                            src={'/intro/professor.png'}
-                            alt='image'
-                            width={323}
-                            height={431}
-                            className='bg-gradient-to-r from-[#848484] to-[#B4B3B1] rounded-[15px]'
-                        />
+                    <div className='relative aspect-[323/431] w-[220px] h-[295px] md:min-w-[270px] md:min-h-[360px] lg:min-w-[323px] lg:min-h-[431px]'>
+                            <Image 
+                                src={'/intro/professor.png'}
+                                alt='image'
+                                fill
+                                className='bg-gradient-to-r from-[#848484] to-[#B4B3B1] rounded-[15px]'
+                            />
                     </div>
-
                 </div>
 
                 
@@ -75,7 +75,8 @@ export default function Intro() {
                     <span className='section-title-en'>HISTORY</span>
                     <h1 className='section-title-ko'>연혁</h1>
                     <p className='text-[#9F9F9F] text-regular'>History & Milestones</p>
-                    <HistorySlider speed={40}/>
+                    
+                    <HistorySlider speed={40} mobile={ isMobile === false} />
                 </div>
 
                 {/* MARK: - 조직 및 구성원 */}
