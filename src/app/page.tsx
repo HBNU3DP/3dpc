@@ -45,7 +45,7 @@ export default function Home() {
 				<div>
 					<div className=' mb-5 md:mb-12'>
 						<span className='text-text-point mb-2'>ACTIVITIES</span>
-						<h1 className='text-28 md:text-40 text-semibold text-text-default'>연구실 활동 게시판</h1>
+						<h1 className='text-28 md:text-40 text-semibold text-text-default'>센터 활동</h1>
 						<p className='text-text-description text-light'>연구실의 다양한 활동 사진을 공유하고 소통하는 공간입니다.</p>
 					</div>
 					<ActivityCard direction="left"/>
@@ -115,18 +115,14 @@ export default function Home() {
 
 				</div>
 
-				{/* MARK: - 뉴스 및 연구성과*/}
-				<div className='flex'>
+				{/* MARK: - 뉴스 */}
+				<>
 					<div className='flex-1 flex-col justify-start'>
 						<span className='text-text-point mb-2'>NEWS</span>
-						<h1 className='text-28 md:text-40 text-semibold text-text-default'>새소식</h1>
+						<h1 className='text-28 md:text-40 text-semibold text-text-default'>공지사항</h1>
 						
 					</div>
-					<div className='flex-1 flex-col'>
-						<span className='text-text-point mb-2'>ACHIEVEMENT</span>
-						<h1 className='text-28 md:text-40 text-semibold text-text-default'>연구 성과</h1>
-					</div>
-				</div>
+				</>
 
 				<div className='mb-12 text-center'>
 					<span className='text-text-point mb-3 text-semibold text-24 md:text-32'>협력사 바로가기</span>
@@ -134,6 +130,7 @@ export default function Home() {
 				</div>
 			</div>
 			{/* MARK: -  협력사 슬라이더 */}
+			{/* TODO: -  협력사 페이지 링크 */}
 			<div className='full-bleed'>
 				<PartnersLogoSlider speed={10} direction="left" />
 			</div>
