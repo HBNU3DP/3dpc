@@ -94,7 +94,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                     {/* MARK: - 스크롤 컨텐츠 */}
                     <ul
                         className="flex flex-col transform-gpu will-change-transform gap-4 animate-scroll-up"
-                        style={{['--scroll-duration' as any]:  `${ mobile ? 200 : speed }s`, }}
+                        style={{['--scroll-duration' as any]:  `${ mobile ? 100 : speed }s`, }}
                     >
                         {TRACK.map((sec,idx) => {
                             const isDup = idx >= HISTORY_ITEMS.length;
