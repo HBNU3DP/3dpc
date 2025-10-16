@@ -25,7 +25,7 @@ export default function Home() {
 							muted
 							playsInline
 							preload='metadata'
-							className='block w-full h-[70svh] lg:h-[100svh] object-cover w-[100vw] ml-[calc(50%-50vw)] mr-[calc(50%-50vw)'
+							className='block w-full h-[50svh] lg:h-[100svh] object-cover w-[100vw] ml-[calc(50%-50vw)] mr-[calc(50%-50vw)'
 						/>
 					</div>
 
@@ -35,9 +35,9 @@ export default function Home() {
 
 					{/* MARK: - 텍스트 */}
 					<div className='absolute inset-0 z-10 text-white flex flex-col items-start justify-center text-start md:gap-1 lg:gap-5'>
-						<Container>
+						<Container className='text-10 md:text-12 lg:text-15 text-white text-default'>
 							<p>한밭대학교 3D프린팅 사업단</p>
-							<h1 className='text-extrabold text-[41px] lg:text-45 xl:text-[49px] 2xl:text-[53px] leading-tight'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
+							<h1 className='text-extrabold text-30 md:text-35 lg:text-45 leading-tight'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
 							<p>미래 제조 기술의 혁신을 한밭대학교 3D프린팅 사업단이 함께합니다</p>
 						</Container>
 					</div>
