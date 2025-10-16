@@ -92,7 +92,7 @@ export function Navigation() {
 
             {/* MARK: - 모바일 */}
             <div className='block sm:hidden bg-black/50 backdrop-blur'>
-                <div className='flex items-center justify-between py-4 px-2'>
+                <div className='flex items-center justify-between py-4 px-2 max-h-[50px]'>
                     {/* MARK: - 로고 */}
                     <Link 
                         href="/"
