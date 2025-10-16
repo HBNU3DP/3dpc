@@ -2,30 +2,67 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState, useRef, useEffect } from 'react';
 
 // FIXME: 모바일 전용 햄버거 버튼 형태 nav 필요
 export function Navigation() {
+    // === state ===
+    const [open, setOpen] = useState(false);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+
+    // TODO: - 커스텀 훅으로 분리
+    useEffect(() => {
+        if (!open) return;
+        
+        const onOutside = (e: PointerEvent) => {
+        const t = e.target as Node | null;
+        const path = (e as any).composedPath?.() as EventTarget[] | undefined;
+
+        const inPanel = panelRef.current
+        ? path
+        ? path.includes(panelRef.current)
+        : !!(t && panelRef.current.contains(t))
+        : false;
+
+        const inButton = buttonRef.current
+        ? path
+        ? path.includes(buttonRef.current)
+        : !!(t && buttonRef.current.contains(t))
+        : false;
+        if (!inPanel && !inButton) setOpen(false);
+        };
+
+    document.addEventListener('pointerdown', onOutside);
+    return () => document.removeEventListener('pointerdown', onOutside);
+    }, [open])
+
+    const close = () => setOpen(false);
+
     return (
         <header className='absolute inset-x-0 top-0 z-50'>
-            <div className='mx-10 md:mx-20 lg:mx-40 flex justify-between items-center py-6 border-b border-white/20'>
-                {/* MARK: - 로고 */}
+            {/* MARK: - 데스크탑 */}
+            <div className='hidden sm:block'>
+                <div className='mx-10 md:mx-20 lg:mx-40 flex justify-between items-center py-6 border-b border-white/20'>
+                    {/* MARK: - 로고 */}
                     <Link 
                         href="/"
                         className='flex text-white items-center justify-center'
                     >   
-                    <div>
-                        <Image
-                            src={'/logo-3dp.svg'}
-                            alt='logo'
-                            width={42}
-                            height={49}
-                        />
-                    </div>
+                        <div className=''>
+                            <Image
+                                src={'/logo-3dp.svg'}
+                                alt='logo'
+                                width={42}
+                                height={49}
+                            />
+                        </div>
                         
                         <h1 className='text-semibold text-[16px] lg:text-[26px] ml-1 lg:ml-3'>스마트 3D프린팅 센터</h1>
                     </Link>
-                    {/* MARK: - 버튼 */}
-                    <div className='flex gap-9 text-[12px] lg:text-16 text-text-default'>
+                    {/* MARK: - 데스크탑 버튼 */}
+                    <nav className='hidden sm:flex gap-9 text-[12px] lg:text-16 text-text-default'>
+                        
                         <div className='flex text-white justify-center'>
                             <Link href="/introduce">사업단 소개</Link>
                         </div>
@@ -49,8 +86,56 @@ export function Navigation() {
                         <div className='flex text-white justify-center'>
                             <Link href="/news">소식 및 자료</Link>
                         </div>
-                    </div>
+                    </nav>
+                </div>
             </div>
+
+            {/* MARK: - 모바일 */}
+            <div className='block sm:hidden bg-black/50 backdrop-blur'>
+                <div className='flex items-center justify-between py-4 px-2'>
+                    {/* MARK: - 로고 */}
+                    <Link 
+                        href="/"
+                        className='flex text-white'
+                    >   
+                        <div className='relative aspect-[1/1] min-w-[36px]'>
+                            <Image
+                                src={'/logo-3dp.svg'}
+                                alt='logo'
+                                fill
+                            />
+                        </div>
+                    </Link>
+                    
+
+                    {/* MARK: - 햄버거 버튼 */}
+                    <button
+                        type='button'
+                        ref={buttonRef}
+                        onClick={() => setOpen(v => !v)}
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512"><path fill="#d5cbcb" d="M80 96h352v32H80zm0 144h352v32H80zm0 144h352v32H80z"/></svg>
+                    </button>
+                </div>
+                
+
+                
+                
+
+                {/* MARK: - 판넬 */}
+                <div id='mobile-nav-panel' ref={panelRef} className={`${open ? 'block' : 'hidden'} w-full h-fit rounded-bl rounded-br`}> 
+                    <nav className='mx-6 py-3 grid gap-2 text-white'>
+                        <Link href='/introduce' className='px-1 py-2' onClick={close}>사업단 소개</Link>
+                        <Link href='/tech' className='px-1 py-2' onClick={close}>핵심 기술</Link>
+                        <Link href='/solution' className='px-1 py-2' onClick={close}>솔루션 및 사례</Link>
+                        <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>
+                        <Link href='/education' className='px-1 py-2' onClick={close}>교육 및 지원</Link>
+                        <Link href='/news' className='px-1 py-2' onClick={close}>소식 및 자료</Link>
+                    </nav>
+            </div>
+
+            </div>
+            
         </header>
     );
 }
