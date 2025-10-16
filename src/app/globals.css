@@ -77,6 +77,7 @@
   --text-26: 26px;
   --text-30: 30px;
   --text-32: 32px;
+  --text-35: 35px;
   --text-36: 36px;
   --text-40: 40px;
   --text-45: 45px;
@@ -96,7 +97,7 @@
   --font-weight-black: 900;
   
   /* MARK: - 뷰포트(screen) */
-  --breakpoint-sm: 640px;   /* 모바일 */
+  --breakpoint-sm: 800px;   /* 모바일 */
   --breakpoint-md: 860px;   /* 태블릿 */
   --breakpoint-lg: 1440px; /* 데스크탑(현재 디자인 파일 기준)*/
   --breakpoint-xl: 1600px;
