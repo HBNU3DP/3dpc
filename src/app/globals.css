@@ -75,6 +75,7 @@
   --text-24: 24px;
   --text-25: 25px;
   --text-26: 26px;
+  --text-28: 28px;
   --text-30: 30px;
   --text-32: 32px;
   --text-35: 35px;
@@ -204,6 +205,35 @@ body {
     md:w-[210px] md:aspect-auto
     lg:min-w-[253px] lg:min-h-[189px]
   }
+
+  .footer-title {
+    @apply
+    text-white
+    text-24
+    sm:text-26
+    md:text-28
+    lg:text-30
+  }
+
+  .footer-description {
+    @apply
+    text-white text-default
+    text-12
+    lg:text-20
+  }
+  .vector-icon {
+    @apply
+    aspect-square 
+    w-[20px] 
+    lg:min-w-[28px]
+  }
+
+  .footer-divier {
+    @apply
+    border-white/60
+    mb-3 mt-20
+    lg:mb-5 lg:mt-25
+  }
 }
 
 /* MARK: - 좌우 슬라이더 키 프레임*/
@@ -279,4 +309,18 @@ body {
     margin-right: -50vw;
   }
 
+}
+
+/* MARK: - Responsive SVG in info row */
+/* Targets: <div class="flex gap-2 items-center mb-3"> ... <svg> ... */
+div.flex.gap-2.items-center.mb-3 > svg {
+	width: clamp(18px, 2vw, 28px);
+	height: auto;
+	flex: 0 0 auto;
+	display: block; /* remove inline-gap */
+}
+
+/* Keep stroke thickness consistent when scaling */
+div.flex.gap-2.items-center.mb-3 > svg * {
+	vector-effect: non-scaling-stroke;
 }
