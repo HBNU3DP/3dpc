@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 
-// FIXME: 모바일 전용 햄버거 버튼 형태 nav 필요
 export function Navigation() {
     // === state ===
     const [open, setOpen] = useState(false);

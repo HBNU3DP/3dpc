@@ -106,7 +106,6 @@ export default function Intro() {
                         
                         
                         {/* MARK: - 사업단 본부, 연구동 */}
-                        {/* FIXME: - 글짜 반응형으로 수정 */}
                         <div className='flex-1 grid grid-cols-1 items-center gap-1 md:gap-4 lg:gap-6'>
                             {/* 사업단 본부 */}
                             <div className='flex flex-col md:flex-row items-start md:items-end gap-3'>

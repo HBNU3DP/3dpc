@@ -12,7 +12,7 @@ interface InstanceSliderProps {
     speed?: number; // NOTE: - 숫자 클 수록 느림(duration)
 }
 
-// TODO: - 슬라이더 속도 늦추기
+
 export function InstanceSlider({ speed = 30 }: InstanceSliderProps) {
     return (
         <>
