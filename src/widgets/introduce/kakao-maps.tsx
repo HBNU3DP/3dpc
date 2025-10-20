@@ -3,7 +3,6 @@
 import { Map, MapMarker } from "react-kakao-maps-sdk";
 import useKakaoLoader from "@/shared/components/use-kakao-loader";
 
-// TODO: - 반응형 도입
 export function KakaoMap() {
     useKakaoLoader();
 
