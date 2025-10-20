@@ -117,7 +117,7 @@ body {
 /* MARK: - 커스텀 컴포넌트*/
 @layer components {
   .card {
-    @apply rounded-lg px-1 py-1 lg:px-3 xl:px-5 lg:py-3 xl:py-5 border border-[0.87px] border-border;
+    @apply rounded-lg px-2 py-2 lg:px-3 lg:py-3 border border-[0.87px] border-border;
   }
 
   .section-title-ko {
