@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { Pagination } from "@/shared/ui/pagination";
 import gallery_data_2024 from '../../../data/gallery/gallery_data_2024.json';
 import gallery_data_2025 from '../../../data/gallery/gallery_data_2025.json';
+import printing_contents from '../../../data/printing_contents.json';
 import Image from 'next/image';
 
 type ActivityItem = {
@@ -32,6 +33,14 @@ const DATA: ActivityItem[] = [
         date: e.date,
         author: e.author,
         content: e.content,
+    })),
+    ...(printing_contents as ActivityItem[]).map((e) => ({
+        board_id: e.board_id,
+        title: e.title,
+        thumbnail_url: e.thumbnail_url,
+        date: e.date,
+        author: e.author,
+        content: e.content
     }))
 ]
 
@@ -77,8 +86,8 @@ export function ActivityCards() {
                             <>
                                 <h3 className='mb-4'>{item.title}</h3>
                                 <div className='text-[#414141] text-[11px] text-light'>
-                                    <span className='block'>{item.date}</span>
-                                    <span className='block'>{item.author}</span>
+                                    <p className='whitespace-pre-line'>{item.content}</p>
+                                    <p className='block'>{item.date} {item.author}</p>
                                 </div>
                             </>
                         </div>
