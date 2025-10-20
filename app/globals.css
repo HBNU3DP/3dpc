@@ -234,6 +234,20 @@ body {
     mb-3 mt-20
     lg:mb-5 lg:mt-25
   }
+  
+  .history-slider-year {
+    @apply
+    shrink-0 text-bold text-[#000000]
+    text-20 pr-1
+    lg:text-30 lg:pr-2
+  }
+
+  .history-slider-contents {
+  @apply
+  text-[#374151]
+  text-[8px]
+  lg:text-16
+  }
 }
 
 /* MARK: - 좌우 슬라이더 키 프레임*/
