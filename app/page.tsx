@@ -105,7 +105,7 @@ export default function Home() {
 					<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>INSTANCE</span>
 					<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default'>대표 성공 사례</h1>
 					<p className='text-text-description text-light mb-3 lg:mb-7 lg:mb-11 text-18 lg:text-20 xl:text-22'>산학협력을 통한 혁신적인 프로젝트 성과</p>
-					<div className='full-bleed'><InstanceSlider speed={40}/></div>
+					<div><InstanceSlider speed={40}/></div>
 				</div>
 
 

@@ -17,31 +17,28 @@ export function InstanceSlider({ speed = 30 }: InstanceSliderProps) {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div className='overflow-hidden w-full transform-gpu will-change-transform'>
+            <div className='flex flex-col'>
                 <div
-                    className='flex w-max gap-0 animate-scroll-left transform-gpu will-change-transform'
-                    style={{ ['--scroll-duration' as any]: `${speed}s` }}
-                >
-                    {[...SLIDES, ...SLIDES, ...SLIDES, ...SLIDES].map((slide, index) => {
-                        const isDup = index >= SLIDES.length;
+                    className={`flex flex-col sm:flex-row gap-0 w-full justify-center`}>
+                    {SLIDES.map((slide, index) => {
                         return (
-                            <div key={`${slide.image}-${index}`} className='relative min-w-[482px] h-[454px] shrink-0'>
-                                <Image
-                                    src={slide.image}
-                                    fill
-                                    alt={slide.title}
-                                    className='object-cover'
-                                    priority={index === 0}
-                                    aria-hidden={isDup}
-                                />
+                            <div key={`${slide.image}-${index}`} className='relative w-full'>
+                                <div className='relative aspect-square min-w-[200px] shrink-0'>
+                                    <Image
+                                        src={slide.image}
+                                        fill
+                                        alt={slide.title}
+                                        className='object-cover'
+                                    />
+                                </div>
 
                                 {/* MARK: - 비네트 */}
                                 <div className='absolute inset-0 vignette-overlay'></div>
 
                                 {/* MARK: - 텍스트  */}
-                                <div className='absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-right'>
-                                    <h2 className='text-white text-30 text-semibold'>{slide.title}</h2>
-                                    <p className='text-[#FFFFFF] text-16'>{slide.description}</p>
+                                <div className='absolute inset-0 z-10 flex flex-col items-center justify-end px-6 text-center py-4 sm:py-6 md:py-8 lg:py-10 '>
+                                    <h2 className='text-white text-[18px] lg:text-30 text-semibold'>{slide.title}</h2>
+                                    <p className='text-[#FFFFFF] text-12 lg:text-13'>{slide.description}</p>
                                 </div>
                             </div>
                         );
