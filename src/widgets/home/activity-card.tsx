@@ -59,7 +59,7 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                             <div
                                 key={`${data.board_id}-${index}`}
                                 id={data.board_id}
-                                className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[355/375] w-[260px] min-w-[260px] lg:w-[355px] lg:min-w-[355px] flex flex-col"
+                                className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[355/375] w-[260px] lg:max-w-[355px] lg:max-h-[375px] flex flex-col"
                             >
                                 {/* MARK: thumnail 이미지 */}
                                 <div className='w-full aspect-[329/165] relative mb-4'>
@@ -67,7 +67,7 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                                         src={ data.thumbnail_url|| " "}
                                         fill
                                         alt='image'
-                                        className='rounded'
+                                        className='rounded object-cover object-center'
                                     />
                                 </div>
                                 
