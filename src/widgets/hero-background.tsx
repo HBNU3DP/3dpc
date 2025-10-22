@@ -10,7 +10,7 @@ interface HeroBackgroundTextProps {
 export function HeroBackground({ title, description}: HeroBackgroundTextProps) {
     return (
         <>
-            <div className='relative h-[40svh] full-bleed'>
+            <div className='relative h-[40svh] md:h-[50svh] full-bleed'>
                 <Image 
                     src={'/hero-bg.png'}
                     alt='background'

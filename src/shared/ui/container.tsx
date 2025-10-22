@@ -8,7 +8,7 @@ type ContainerProps = {
 export function Container({ children, className }: ContainerProps) {
     return (
         // NOTE: - 패딩 유지, PC는 1440px
-        <div className={`w-full mx-auto px-[16px] sm:px-20 md:px-30 lg:px-40 xl:max-w-[1440px] ${className}`}>
+        <div className={`w-full mx-auto px-[16px] sm:px-20 md:px-20 lg:px-40 xl:max-w-[1440px] ${className}`}>
             {children}
         </div>
     )

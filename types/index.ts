@@ -37,8 +37,9 @@ export interface Notice extends BaseContent {
   attachmentUrl?: string
 }
 
+// FIXME: isFeature 삭제(메인 노출 여부 결정하는 필드)
 // 2. 교육 타입
-export interface Education extends BaseContent {
+export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned' | 'isImportant' > {
   type: 'education'
   courseId: string
   courseName: string

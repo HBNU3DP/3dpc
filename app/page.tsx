@@ -25,7 +25,7 @@ export default function Home() {
 							muted
 							playsInline
 							preload='metadata'
-							className='block w-full h-[50svh] lg:h-[100svh] object-cover w-[100vw] ml-[calc(50%-50vw)] mr-[calc(50%-50vw)'
+							className='block w-full h-[50svh] md:h-[70svh] lg:h-[100svh] object-cover w-[100vw]'
 						/>
 					</div>
 

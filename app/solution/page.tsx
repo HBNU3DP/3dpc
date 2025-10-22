@@ -1,7 +1,6 @@
 'use client';
 
 import { HeroBackground } from '@/widgets/hero-background';
-import { PrintingCards } from '@/widgets/solution/printing-contents-card';
 
 export default function Solution() {
     return (
