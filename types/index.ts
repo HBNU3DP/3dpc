@@ -24,8 +24,8 @@ export interface BaseContent {
   updatedAt: string
   publishedAt?: string
   isPublic: boolean
-  isPinned: boolean
-  isImportant: boolean
+  isPinned: boolean // NOTE: - 고정? -> 삭제 필요할 수 있음
+  isImportant: boolean // NOTE: - ? -> 삭제 필요할 수 있음
 }
 
 // 1. 공지사항 타입
@@ -50,8 +50,7 @@ export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned'
   location: string
   imageUrl?: string
   publishStatus: 'published' | 'draft'
-  isFeatured: boolean
-  featuredOnHomepage: boolean
+  isFeatured: boolean // NOTE: 메인 노출 = 추천 게시물
   publishDate?: string
 }
 
