@@ -256,6 +256,17 @@ body {
   .form-section {
     @apply flex flex-col gap-[26px] px-[35px] py-[41px] border-[1px] border-[#DDDDDD] rounded-[15px]
   }
+
+  .form-label {
+    @apply inline-block text-[14px] text-regular mb-[9px]
+  }
+
+  .drag-zone-title {
+    @apply text-[20px] text-[#979797] text-default
+  }
+  .drag-zone-des {
+    @apply text-[14px] text-[#DDDDDD]/80 text-default mb-[22px]
+  }
 }
 
 /* MARK: - 좌우 슬라이더 키 프레임*/
