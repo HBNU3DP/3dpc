@@ -73,7 +73,7 @@ export function toApiPayload(form: EducationFormState) {
         imageUrl: form.imageUrl.trim(), 
         publishStatus: publishedStatus, // NOTE: 게시 상태 - 중복임(삭제)
         isFeatured: form.isFeatured,
-        featuredOnHomepage: form.isPublished, // NOTE: 게시 상태 - 중복임(삭제)
+        featuredOnHomepage: form.isPublished, // NOTE: 메인 노출 = 추천 게시물임, 중복 필드 삭제
         publishDate: form.uploadDate.trim()
     };
 }
