@@ -169,7 +169,6 @@ export const educationService = {
       imageUrl: data.imageUrl,
       publishStatus: data.publishStatus || 'draft',
       isFeatured: data.isFeatured || false,
-      featuredOnHomepage: data.featuredOnHomepage || false,
       publishDate: data.publishDate,
     }
 
