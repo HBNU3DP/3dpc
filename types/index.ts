@@ -23,7 +23,7 @@ export interface BaseContent {
   createdAt: string
   updatedAt: string
   publishedAt?: string
-  isPublic: boolean
+  isPublic: boolean // NOTE: 공개 vs 비공개
   isPinned: boolean // NOTE: - 고정? -> 삭제 필요할 수 있음
   isImportant: boolean // NOTE: - ? -> 삭제 필요할 수 있음
 }
@@ -39,7 +39,7 @@ export interface Notice extends BaseContent {
 
 // FIXME: isFeature 삭제(메인 노출 여부 결정하는 필드)
 // 2. 교육 타입
-export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned' | 'isImportant' > {
+export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned' | 'isImportant' | 'status'> {
   type: 'education'
   courseId: string
   courseName: string
@@ -49,7 +49,7 @@ export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned'
   instructor: string
   location: string
   imageUrl?: string
-  publishStatus: 'published' | 'draft'
+  publishStatus: 'open' | 'close' | 'archived' // NOTE: 공개, 비공개, 임시저장
   isFeatured: boolean // NOTE: 메인 노출 = 추천 게시물
   publishDate?: string
 }
