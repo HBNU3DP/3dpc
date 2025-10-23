@@ -29,8 +29,10 @@ function createBaseFields(
   authorId: string
 ) {
   const now = new Date().toISOString()
+  const id = data.id || require('uuid').v4();
   return {
-    id: data.id || require('uuid').v4(),
+    id,
+    postId: id,
     type,
     title: data.title,
     content: data.content,
