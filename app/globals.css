@@ -248,6 +248,14 @@ body {
   text-[8px]
   lg:text-16
   }
+
+  .input-filed {
+    @apply w-full rounded-[9px] bg-white border border-[#DDDDDD] py-[13px] px-[13px] text-regular text-[16px]
+  }
+
+  .form-section {
+    @apply flex flex-col gap-[26px] px-[35px] py-[41px] border-[1px] border-[#DDDDDD] rounded-[15px]
+  }
 }
 
 /* MARK: - 좌우 슬라이더 키 프레임*/
