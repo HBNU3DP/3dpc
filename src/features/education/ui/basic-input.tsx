@@ -1,3 +1,4 @@
+
 'use client';
 
 import { InputField } from "@/src/shared/ui/input";
@@ -9,9 +10,11 @@ import { Calendar } from "./calendar";
 import { ko } from 'date-fns/locale';
 import  Button  from '@/shared/ui/button';
 import Image from 'next/image';
+import { EducationFormState } from "@/src/features/education/types";
 
 interface Props {
-    onUpload: (file: File) => void;
+    formData: EducationFormState;
+    onUpdateField: (field: keyof EducationFormState, value: any) => void;
     maxSizeMB?: number;
 }
 
@@ -19,7 +22,11 @@ const ALLOWED_MIME = ["image/jpeg", "image/png"];
 const ALLOW_EXT = ['.jpg','.jpeg', '.png']
 
 
-export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
+export default function BasicInput({
+    formData,
+    onUpdateField,
+    maxSizeMB = 10
+}: Props) {
     // MARK: - 파일 업로드 관련
     const inputRef = useRef<HTMLInputElement>(null);
     const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -51,7 +58,7 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
 
     function handleFile(files: FileList | null) {
         if (!files || files.length === 0) return;
-        
+
         const file = files[0];
         const err = validateFile(file);
             if (err) {
@@ -66,9 +73,9 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
             return nextUrl;
         })
 
-        onUpload?.(file);
-        
-        
+        // ✅ File 객체를 formData에 저장 (게시/임시저장 시 S3 업로드)
+        onUpdateField('imageFile', file);
+        onUpdateField('imageUrl', nextUrl); // 미리보기용 blob URL
     }
 
     function removeFile() {}
@@ -121,27 +128,39 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
             {/* MARK: - 전체 컨테이너 */}
             <main className="form-section">
                 <h1>기본 정보</h1>
-                    <>
-                        <label>교육 제목</label>
-                        <InputField placeholder="예 : 3D프린팅 설계 기술 전문인력양성" />
-                    </>
+                    <section id="edu-title">
+                        <label className="form-label">교육 제목*</label>
+                        <InputField 
+                            placeholder="예 : 3D프린팅 설계 기술 전문인력양성"
+                            value={formData.title}
+                            onChange={(e) => onUpdateField('title', e.target.value)}
+                        />
+                    </section>
 
                     <section id="education-course" className="flex gap-[25px]">
                         <div className="flex-1">
-                            <label>교육 과정*</label>
-                            <InputField placeholder='교육 과정을 입력하세요.'/>
+                            <label className="form-label">교육 과정*</label>
+                            <InputField 
+                                placeholder='교육 과정을 입력하세요.'
+                                value={formData.courseName}
+                                onChange={(e) => onUpdateField('courseName', e.target.value)}
+                            />
                         </div>
 
                         <div className="flex-1">
-                            <label>수료 인원*</label>
-                            <InputField placeholder='예: 25'/>
+                            <label className="form-label">수료 인원*</label>
+                            <InputField 
+                                placeholder='예: 25'
+                                value={formData.count}
+                                onChange={(e) => onUpdateField('count', e.target.value)}
+                            />
                         </div>
 
                     </section>
 
                     <section id="education-term" className="flex gap-[25px]">
                         <div className="flex-1">
-                            <label>교육 시작일*</label>
+                            <label className="form-label">교육 시작일*</label>
                             <Popover
                                 open={startDateOpen}
                                 onOpenChange={setIstStartDateOpen}
@@ -165,7 +184,10 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
                                     <Calendar
                                         mode='single'
                                         selected={startDate}
-                                        onSelect={(date) => setIstStartDate(date)}
+                                        onSelect={(date) => {
+                                            setIstStartDate(date);
+                                            onUpdateField('startDate', date ? format(date, 'yyyy-MM-dd') : '');
+                                        }}
                                         locale={ko}
                                         modifiersStyles={{
                                             today: {
@@ -178,7 +200,7 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
                         </div>
 
                         <div className="flex-1">
-                            <label>교육 종료일*</label>
+                            <label className="form-label">교육 종료일*</label>
                             <Popover
                                 open={endDateOpen}
                                 onOpenChange={setIstEndDateOpen}
@@ -202,7 +224,10 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
                                     <Calendar
                                         mode='single'
                                         selected={endDate}
-                                        onSelect={(date) => setIsEndDate(date)}
+                                        onSelect={(date) => {
+                                            setIsEndDate(date);
+                                            onUpdateField('endDate', date ? format(date, 'yyyy-MM-dd') : '');
+                                        }}
                                         locale={ko}
                                         modifiersStyles={{
                                             today: {
@@ -215,8 +240,8 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
                         </div>
                     </section>
 
-                    <section id="file-upload" className="flex flex-col gap-[9px]">
-                        <label>이미지 업로드(교육 현장 이미지)</label>
+                    <section id="file-upload" className="flex flex-col">
+                        <label className="form-label">이미지 업로드(교육 현장 이미지)</label>
                         { imagePreviewUrl ? (
                             // MARK: 전체 컨테이너
                             <div className="flex items-center justify-between border rounded-[10px] border-[#DDDDDD] py-2 px-3">
@@ -277,8 +302,8 @@ export default function BasicInput({ onUpload, maxSizeMB = 10}: Props) {
                                     </svg>
                                 </div>
 
-                                <h1>이미지를 드래그하여 업로드하거나 클릭하여 선택하세요</h1>
-                                <p className="mb-[22px]">JPG, PNG, GIF (최대 10MB)</p>
+                                <h1 className="drag-zone-title">이미지를 드래그하여 업로드하거나 클릭하여 선택하세요</h1>
+                                <p className="drag-zone-des">JPG, PNG, GIF (최대 10MB)</p>
 
                                 <Button status="create" onClick={openFileDialog}>파일 선택</Button>
 
