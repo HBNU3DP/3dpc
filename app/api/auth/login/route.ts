@@ -5,16 +5,16 @@ import jwt from 'jsonwebtoken'
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, password } = await request.json()
+    const { id, password } = await request.json()
 
-    if (!email || !password) {
+    if (!id || !password) {
       return NextResponse.json(
-        { error: 'Email and password are required' },
+        { error: 'id and password are required' },
         { status: 400 }
       )
     }
 
-    const user = await userService.getByEmail(email)
+    const user = await userService.getById(id)
     if (!user || !user.isActive) {
       return NextResponse.json(
         { error: 'Invalid credentials' },
@@ -24,7 +24,6 @@ export async function POST(request: NextRequest) {
     const token = jwt.sign(
       {
         userId: user.userId,
-        email: user.email,
         role: user.role
       },
       process.env.NEXTAUTH_SECRET!,
