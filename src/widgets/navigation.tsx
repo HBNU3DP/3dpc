@@ -3,10 +3,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
+import { LogoutButton } from '@/features/auth/logout-button';
 
 export function Navigation() {
     // === state ===
     const [open, setOpen] = useState(false);
+    const [hasToken, setHasToken] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
 
@@ -36,6 +38,30 @@ export function Navigation() {
     return () => document.removeEventListener('pointerdown', onOutside);
     }, [open])
 
+    useEffect(() => {
+        const updateAuthState = () => {
+            if (typeof window === 'undefined') {
+                return;
+            }
+            setHasToken(!!window.localStorage.getItem('token'));
+        };
+
+        const onStorage = (event: StorageEvent) => {
+            if (!event.key || event.key === 'token' || event.key === 'user') {
+                updateAuthState();
+            }
+        };
+
+        updateAuthState();
+        window.addEventListener('auth:changed', updateAuthState);
+        window.addEventListener('storage', onStorage);
+
+        return () => {
+            window.removeEventListener('auth:changed', updateAuthState);
+            window.removeEventListener('storage', onStorage);
+        };
+    }, []);
+
     const close = () => setOpen(false);
 
     return (
@@ -60,7 +86,7 @@ export function Navigation() {
                         <h1 className='text-semibold text-[16px] lg:text-[26px] ml-1 lg:ml-3'>스마트 3D프린팅 센터</h1>
                     </Link>
                     {/* MARK: - 데스크탑 버튼 */}
-                    <nav className='hidden sm:flex gap-9 text-[12px] lg:text-16 text-text-default'>
+                    <nav className='hidden sm:flex gap-9 text-[12px] lg:text-16 text-text-default items-center'>
                         
                         <div className='flex text-white justify-center'>
                             <Link href="/introduce">사업단 소개</Link>
@@ -85,6 +111,12 @@ export function Navigation() {
                         <div className='flex text-white justify-center'>
                             <Link href="/news">소식 및 자료</Link>
                         </div>
+                        {hasToken && (
+                            <LogoutButton
+                                className='border-white/40 text-white hover:bg-white/10'
+                                onLoggedOut={() => setHasToken(false)}
+                            />
+                        )}
                     </nav>
                 </div>
             </div>
@@ -130,8 +162,17 @@ export function Navigation() {
                         <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>
                         <Link href='/education' className='px-1 py-2' onClick={close}>교육 및 지원</Link>
                         <Link href='/news' className='px-1 py-2' onClick={close}>소식 및 자료</Link>
+                        {hasToken && (
+                            <LogoutButton
+                                className='mt-2 border-white/40 text-white hover:bg-white/10'
+                                onLoggedOut={() => {
+                                    setHasToken(false);
+                                    close();
+                                }}
+                            />
+                        )}
                     </nav>
-            </div>
+        </div>
 
             </div>
             
