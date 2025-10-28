@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useState } from "react";
+import type { ChangeEvent, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Login } from './types';
 import { InputField } from '@/shared/ui/input';
 import Button from "@/src/shared/ui/button";
+import { emitAuthChanged } from './logout';
 
 interface LoginProps {
     formData: Login;
@@ -27,10 +28,10 @@ export function LoginForm({ formData, onUpdateField}: LoginProps) {
         return true;
     }
 
-    // MARK: - 로그인 핸들러
-    const handleLogin = async () => {
+	// MARK: - 로그인 핸들러
+	const handleLogin = async () => {
 
-        const isValid = validateLogin();
+		const isValid = validateLogin();
 
         if (!isValid) {
             return;
@@ -47,50 +48,56 @@ export function LoginForm({ formData, onUpdateField}: LoginProps) {
             if (data.success) {
                 localStorage.setItem('token', data.token);
                 localStorage.setItem('user', JSON.stringify(data.user));
+                emitAuthChanged();
                 router.push('/')
             } else {
                 alert(data.error || '로그인에 실패했습니다.');
             }
-        } catch (error) {
-            alert('로그인 중 오류가 발생했습니다.');
-        }
-    }
+		} catch (error) {
+			alert('로그인 중 오류가 발생했습니다.');
+		}
+	}
+
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		await handleLogin();
+	}
 
 
-    return (
-        <>
-            <div className="form-section w-full">
-                <h1>로그인</h1>
-                
-                <section className="login-id">
-                    <InputField
-                        placeholder="아이디를 입력해주세요"
+	return (
+		<>
+			<form className="form-section w-full" onSubmit={handleSubmit}>
+				<h1>로그인</h1>
+				
+				<section className="login-id">
+					<InputField
+						placeholder="아이디를 입력해주세요"
                         value={formData.id}
                         type="id"
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => onUpdateField('id', e.target.value)}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => onUpdateField('id', e.target.value)}
                     />
                 </section>
 
-                <section className="login-pw">
-                    <InputField
-                        placeholder="비밀번호를 입력해주세요"
-                        value={formData.password}
+				<section className="login-pw">
+					<InputField
+						placeholder="비밀번호를 입력해주세요"
+						value={formData.password}
                         type="password"
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => onUpdateField('password', e.target.value)}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => onUpdateField('password', e.target.value)}
                     />
                 </section>
 
-                <footer className="flex justify-end">
-                    <Button 
-                        status="create"
-                        onClick={() => handleLogin()}
-                        className="py-[12px] px-[40px]">
-                        <p>로그인</p>
-                    </Button>
-                </footer>
-            </div>
-        </>
-    );
+				<footer className="flex justify-end">
+					<Button 
+						status="create"
+						type="submit"
+						className="py-[12px] px-[40px]">
+						<p>로그인</p>
+					</Button>
+				</footer>
+			</form>
+		</>
+	);
     
 
 
