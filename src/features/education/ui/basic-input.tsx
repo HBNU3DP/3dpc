@@ -2,11 +2,11 @@
 'use client';
 
 import { InputField } from "@/src/shared/ui/input";
-import { Popover } from "./popover";
+import { Popover } from "../../../shared/ui/popover";
 import { useState, DragEvent, ChangeEvent, useRef } from "react";
 import { format } from "date-fns";
-import { PopoverContent, PopoverTrigger } from "./popover";
-import { Calendar } from "./calendar";
+import { PopoverContent, PopoverTrigger } from "../../../shared/ui/popover";
+import { Calendar } from "../../../shared/ui/calendar";
 import { ko } from 'date-fns/locale';
 import  Button  from '@/shared/ui/button';
 import Image from 'next/image';
@@ -33,7 +33,6 @@ export default function BasicInput({
 
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
-    const [imageUploadUrl, setImageUploadUrl] = useState<string | null>(null);
 
     const [isUploading, setIsUploading] = useState<boolean>(false);
 
@@ -73,12 +72,11 @@ export default function BasicInput({
             return nextUrl;
         })
 
-        // ✅ File 객체를 formData에 저장 (게시/임시저장 시 S3 업로드)
+        //  File 객체를 formData에 저장 (게시/임시저장 시 S3 업로드)
         onUpdateField('imageFile', file);
         onUpdateField('imageUrl', nextUrl); // 미리보기용 blob URL
     }
 
-    function removeFile() {}
 
     // MARK:  영역 진입
     function onDragEnter(e: DragEvent) {

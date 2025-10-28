@@ -1,5 +1,8 @@
-import { forwardRef } from 'react';
+import { forwardRef, InputHTMLAttributes } from 'react';
 
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+    error?: string;
+}
 
 export const InputField = forwardRef<HTMLInputElement, InputProps>(
    ({ error, className='', ...props}, ref) => {
