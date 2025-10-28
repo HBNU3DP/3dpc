@@ -81,8 +81,7 @@ export default function EducationRegister() {
                 return;
             }
 
-            // FIXME: 하드코딩 된 토큰(24h)
-            const token = localStorage.getItem('token') || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbi0wMDEiLCJlbWFpbCI6ImFkbWluQDNkcGMuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYxMjQyNjMwLCJleHAiOjE3NjEzMjkwMzB9.wJoOTnCrQkMFtzvXd2L5VQP295iLdAo3InR0qIQMyvw';
+            const token = localStorage.getItem('token')
 
             // 이미지가 있으면 S3에 업로드
             let imageUrl = formData.imageUrl;
@@ -153,8 +152,8 @@ export default function EducationRegister() {
                 return;
             }
 
-            // FIXME: 토큰 하드 코딩(24h)
-            const token = localStorage.getItem('token') || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbi0wMDEiLCJlbWFpbCI6ImFkbWluQDNkcGMuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYxMjQyNjMwLCJleHAiOjE3NjEzMjkwMzB9.wJoOTnCrQkMFtzvXd2L5VQP295iLdAo3InR0qIQMyvw';
+            
+            const token = localStorage.getItem('token') 
 
             // 이미지가 있으면 S3에 업로드
             let imageUrl = formData.imageUrl;
