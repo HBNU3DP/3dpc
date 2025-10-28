@@ -2,8 +2,8 @@
 'use client';
 
 import { useState } from "react";
-import { Calendar } from "./calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Calendar } from "../../../shared/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "../../../shared/ui/popover";
 import { format } from "date-fns";
 import { ko } from 'date-fns/locale';
 import { InputField } from "@/src/shared/ui/input";
@@ -37,7 +37,7 @@ export function AdditionalInput({ formData, onUpdateField }: Props) {
                         <label className="form-label">게시 상태</label>
                         <Dropdown
                             options={courseOptions}
-                            value={formData.publishStatus || 'close'}
+                            value={formData.publishStatus || 'open'}
                             onChange={(value) => onUpdateField('publishStatus', value)}
                         />
                     </section>
