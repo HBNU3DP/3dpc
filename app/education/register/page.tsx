@@ -89,6 +89,7 @@ export default function EducationRegister() {
                 // File 객체가 있으면 S3에 업로드
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', formData.imageFile);
+                uploadFormData.append('domain', 'education'); 
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
@@ -96,7 +97,7 @@ export default function EducationRegister() {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
-                });
+                });4
 
                 if (!uploadResponse.ok) {
                     const errorData = await uploadResponse.json();
@@ -161,6 +162,7 @@ export default function EducationRegister() {
                 // File 객체가 있으면 S3에 업로드
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', formData.imageFile);
+                uploadFormData.append('domain', 'education');  // ← 도메인 지정
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
