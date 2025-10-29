@@ -14,11 +14,12 @@ export default function News() {
                     description="최신 공지사항, 언론보도, 연구자료를 확인하세요"
                 />
 
-                {/* MARK: - NOTICE */}
+                {/* MARK: - NOTICE(공지사항)*/}
                 <div className="my-14">
                     <span className="section-title-en">NOTICE</span>
                     <h1 className="section-title-ko">공지사항</h1>
                     <p className="section-description">사업단의 중요한 소식과 공지사항을 확인하세요</p>
+                    {/* TODO: - 페이지네이션 + 생성 버튼*/}
                 </div>
 
                 {/* MARK: - ACTIVITY */}
