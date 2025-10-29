@@ -1,3 +1,4 @@
+
 // 사용자 타입
 export interface User {
   userId: string
@@ -17,24 +18,29 @@ export interface BaseContent {
   content: string
   authorId: string
   authorName?: string
-  status: 'draft' | 'published' | 'archived'
+  status: 'draft' | 'published' // 임시저장 , 게시
   tags: string[]
   viewCount: number
   createdAt: string
   updatedAt: string
   publishedAt?: string
   isPublic: boolean // NOTE: 공개 vs 비공개
-  isPinned: boolean // NOTE: - 고정? -> 삭제 필요할 수 있음
-  isImportant: boolean // NOTE: - ? -> 삭제 필요할 수 있음
+  isPinned: boolean // NOTE: - 메인 노출 여부
+  isImportant: boolean // NOTE: - 중요 개시물 여부
 }
 
 // 1. 공지사항 타입
-export interface Notice extends BaseContent {
+export interface Notice extends Omit<BaseContent, 'tags'> {
   type: 'notice'
-  category: '공지' | '보도' | '기타'
+  category: "전체"| '연구활동' | '교육' | '산학협력' | '학술발표'| '장비도입' | '인력양성'
   startDate?: string
   endDate?: string
-  attachmentUrl?: string
+  attachments?: Array<{
+    fileName: string
+    fileUrl: string
+    fileSize: number
+    fileType: string
+  }>
 }
 
 // FIXME: isFeature 삭제(메인 노출 여부 결정하는 필드)
@@ -113,11 +119,8 @@ export interface Activity extends BaseContent {
   author: string
   activityDate: string
   location: string
-  relatedTechnologies: string[]
   mainImageUrl: string
   additionalImages: string[]
-  allowComments: boolean
-  featuredOnHomepage: boolean
 }
 
 // 7. 연구자료 타입
