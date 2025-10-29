@@ -98,6 +98,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
         e.target.value = "";
     }
 
+    // MARK: - 파일 업로드
     function handleFile(files: FileList | null) {
         if (!files || files.length === 0) return;
 
@@ -121,13 +122,14 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
         onUpdatedField('file', updatedFiles);
     }
 
-    // 파일 제거 함수
+    // MARK: 파일 제거 함수
     function removeFile(index: number) {
         const updatedFiles = uploadedFiles.filter((_, i) => i !== index);
         setUploadedFiles(updatedFiles);
         onUpdatedField('file', updatedFiles);
     }
 
+    // MARK: - 파일 검증
     function validateFile(file: File): string | null {
         const ext = file.name.toLowerCase().slice(file.name.lastIndexOf("."));
         const extOk = ALLOW_EXT.includes(ext);
@@ -165,8 +167,8 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                         <Dropdown
                             options={publicOptions}
                             defaultValue='open'
-                            value={formData.isPublic ? '공개' : '비공개'}
-                            onChange={(value) => onUpdatedField('isPublic', value)}
+                            value={formData.isPublic ? 'open' : 'close'}
+                            onChange={(value) => onUpdatedField('isPublic', value === 'open')}
                         />
                     </section>
                 </div>
@@ -251,7 +253,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                     <div className='border border-[#DDDDDD] rounded-[9px] overflow-hidden '>
                         {/* 툴바 */}
                         {editor && (
-                            <div className='flex gap-1 p-2 bg-gray-100 border-b border-[#DDDDDD]'>
+                            <div className='flex gap-1 p-2 border-b border-[#DDDDDD]'>
                                 <button 
                                     onClick={() => editor.chain().focus().toggleBold().run()}
                                     className={`px-3 py-1 rounded font-bold ${editor.isActive('bold') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
@@ -325,7 +327,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
 
                     {/* MARK: - 게시 종료 */}
                     <div id='notice-end-date' className='flex-1'>
-                        <label>게시 시작일</label>
+                        <label>게시 종료일</label>
                         <Popover
                             open={endDateOpen}
                             onOpenChange={setEndDateOpen}
@@ -363,8 +365,6 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                     </div>
                 </section>
             </main>
-
-            <footer></footer>
         </>
     );
 }

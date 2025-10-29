@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Pagination } from "@/shared/ui/pagination";
 import gallery_data_2024 from '../../../data/gallery/gallery_data_2024.json';
 import gallery_data_2025 from '../../../data/gallery/gallery_data_2025.json';
@@ -49,6 +50,7 @@ const DATA: ActivityItem[] = [
 const PAGE_SIZE = 6;
 
 export function ActivityCards() {
+    const router = useRouter();
     const [page, setPage] = useState<number>(1);
     const totalPages = Math.ceil(DATA.length / PAGE_SIZE) || 1;
 
@@ -105,7 +107,7 @@ export function ActivityCards() {
                     />
 
                     {localStorage.getItem("token") && 
-                        <Button status='create' className='absolute right-0'>
+                        <Button status='create' className='absolute right-0' onClick={() => router.push('/news/activity')}>
                             <div className='vector-icon'>
                                 <svg xmlns="http://www.w3.org/2000/svg" className='w-full h-full' viewBox="0 0 24 24" fill="none">
                                     <path d="M15.1476 5.17543L18.8452 8.83261M19.2372 3.91428L20.0861 4.76327C20.8672 5.54432 20.8672 6.81065 20.0861 7.5917L8.85031 18.8275C8.63076 19.0471 8.36311 19.2125 8.06856 19.3107L3.94902 20.6839C3.55814 20.8142 3.18627 20.4423 3.31656 20.0514L4.68974 15.9319C4.78793 15.6373 4.95335 15.3697 5.1729 15.1501L16.4087 3.91427C17.1898 3.13323 18.4561 3.13323 19.2372 3.91428Z" stroke="white" stroke-width="1.25" stroke-linecap="round"/>
