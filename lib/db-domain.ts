@@ -55,10 +55,10 @@ export const noticeService = {
     const baseFields = createBaseFields('notice', data, authorId)
     const notice = {
       ...baseFields,
-      category: data.category || '공지',
+      category: data.category || '전체',
       startDate: data.startDate,
       endDate: data.endDate,
-      attachmentUrl: data.attachmentUrl,
+      attachments: data.attachments || [],
     }
 
     const params = {
