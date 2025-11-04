@@ -26,6 +26,7 @@ export default function CreateContents() {
     }, []);
 
     // MARK: 필드 검증
+    // TODO: utils로 분리
     const validateForm = (): boolean => {
         if (!formData.title.trim()) {
             alert('제목을 입력해주세요');

@@ -275,7 +275,7 @@ export default function BasicInput({
                                 </button>
                             </div>
                         ) : (
-                            <div id="drop-zone" 
+                            <div id="edu-drop-zone" 
                                 className={`relative flex flex-col items-center justify-center border border-dashed border-[#DDDDDD] rounded-[9px] py-6`}
                                 onDragEnter={onDragEnter}
                                 onDragOver={onDragOver}

@@ -101,15 +101,15 @@ export interface Equipment {
 }
 
 // 5. 언론보도 타입
-export interface Press extends BaseContent {
+export interface Press extends Omit<BaseContent, 'authorId' | 'authorName'  | 'isImportant'> {
   type: 'press'
-  mediaName: string
-  publishDate: string
-  journalistName?: string
-  sourceUrl: string
-  summary: string
+  mediaName: string // 언론사
+  publishDate: string // 보도일자
+  journalistName?: string // 기자명 
+  sourceUrl: string // 원문 링크
+  summary: string // 요약 내용
   imageUrl?: string
-  featuredOnHomepage: boolean
+  featuredOnHomepage: boolean // NOTE: 상단 고정으로 사용  
   scheduledPublishDate?: string
 }
 
