@@ -250,7 +250,7 @@ body {
   }
 
   .input-filed {
-    @apply w-full rounded-[9px] bg-white border border-[#DDDDDD] py-[13px] px-[13px] text-regular text-[16px]
+    @apply w-full rounded-[9px] bg-white border border-[#DDDDDD] py-[13px] px-[13px] text-regular text-[16px] focus:outline-none focus:ring-1 focus:ring-[#039CB9]
   }
 
   .form-section {
