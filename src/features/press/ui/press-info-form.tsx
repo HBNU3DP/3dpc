@@ -1,0 +1,318 @@
+'use client';
+
+import { PressFormState } from '../types';
+import { InputField } from '@/shared/ui/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
+import { Calendar } from '@/shared/ui/calendar';
+import { useState, DragEvent, ChangeEvent, useRef } from "react";
+import { format } from "date-fns";
+import { ko } from 'date-fns/locale';
+import { useEditor, EditorContent } from '@tiptap/react'
+import StarterKit from '@tiptap/starter-kit';
+import  Button   from '@/shared/ui/button';
+import Image from 'next/image';
+
+interface Props {
+    formData: PressFormState;
+    onUpdatedField: (filed: keyof PressFormState, value: any) => void;
+    maxSizeMB?: number;
+}
+
+const ALLOWED_MIME = ["image/jpeg", "image/png"];
+const ALLOW_EXT = ['.jpg','.jpeg', '.png']
+
+
+export function PressInfoForm({ formData, onUpdatedField, maxSizeMB = 10 }: Props) {
+    const [dateOpen, setDateOpen] = useState<boolean>(false);
+    const [isDate, setIsDate] = useState<Date | undefined>(formData.publishDate ? new Date(formData.publishDate) : undefined);
+
+    const inputRef = useRef<HTMLInputElement>(null);
+    const [isDragging, setIsDragging] = useState<boolean>(false); 
+
+    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+
+
+    const editor = useEditor({
+        extensions: [
+            StarterKit,
+        ],
+        content: formData.content,
+        immediatelyRender: false,
+        onUpdate: ({ editor }) => {
+            onUpdatedField('content', editor.getHTML());
+        },
+    });
+
+    // MARK: - 파일 저장 핸들러
+    function handleFile(files: FileList | null) {
+        if (!files || files.length == 0) return ;
+
+        const file = files[0];
+        const err = validateFile(file);
+
+        if (err) {
+            alert(err);
+            return;
+        }
+
+        setImageFile(file);
+        const nextUrl= URL.createObjectURL(file);
+        setImagePreviewUrl((prev) => {
+            if (prev) URL.revokeObjectURL(prev);
+            return nextUrl;
+        })
+
+        //  File 객체를 formData에 저장 (게시/임시저장 시 S3 업로드)
+        onUpdatedField('imageFile', file);
+        onUpdatedField('imageUrl', nextUrl); // 미리보기용 blob URL
+    }
+
+
+    // MARK: 확장자 검증
+    function validateFile(file: File): string | null {
+        const mimeOk = ALLOWED_MIME.includes(file.type);
+        const ext = file.name.toLowerCase().slice(file.name.lastIndexOf("."));
+        const extOk = ALLOW_EXT.includes(ext);
+        const sizeOk = file.size <= maxSizeMB * 1024 * 1024;
+
+        if (!mimeOk || !extOk) return "JPG, JPEG, PNG 형식만 업로드할 수 있어요.";
+        if (!sizeOk) return `파일은 최대 ${maxSizeMB}MB 까지만 가능합니다.`;
+        return null;
+    }
+
+    // MARK: 영역 진입
+    function onDragEnter(e: DragEvent) {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragging(true);
+    }
+
+    // MARK: 영역 위
+    function onDragOver(e: DragEvent) {
+        e.preventDefault();
+        e.stopPropagation();
+        setIsDragging(true);
+    }
+
+    // MARK: 영역 아웃
+    function onDragLeave(e: DragEvent) {
+        e.preventDefault()
+        e.stopPropagation()
+        setIsDragging(false);
+    }
+
+    // MARK: 영역 내 파일 드랍
+    function onDragDrop(e: DragEvent) {
+        e.preventDefault()
+        e.stopPropagation()
+        setIsDragging(false);
+        handleFile(e.dataTransfer.files);
+    }
+
+    // MARK: - 파일 선택 버튼
+    function openFileDialog() {
+        inputRef.current?.click();
+    }
+
+    function onChange(e: ChangeEvent<HTMLInputElement>) {
+        handleFile(e.target.files);
+        // 선택 후 같은 파일을 다시 고를 수 있도록 value 초기화 (옵션)
+        e.target.value = "";
+    }
+    return (
+        <>
+            <div className='form-section'>
+                <h1>언론보도 정보 입력</h1>
+                {/* MARK: 기사 제목 */}
+                <section id='press-title'>
+                    <label className='form-label'>기사 제목*</label>
+                    <InputField 
+                        placeholder='언론보도 기사의 제목을 입력하세요'
+                    />
+                </section>
+
+                {/* MARK: 언론사 + 보도일자*/}
+                <div className='flex gap-[25px]'>
+                    <section id='media' className='flex-1'>
+                        <label className='form-label'>언론사</label>
+                        <InputField
+                            placeholder='언론사를 입력해주세요'
+                        />
+                    </section>
+
+                    <section id='press-date' className='flex-1'>
+                        <label className='form-label'>보도일자 *</label>
+                        <Popover
+                            open={dateOpen}
+                            onOpenChange={setDateOpen}
+                        >
+                            <PopoverTrigger asChild>
+                                {/* TODO: 스타일 토큰 등록  */}
+                                <button className="relative input-filed flex justify-between items-center">
+                                    <span>
+                                        {isDate ? format(isDate,'yyyy-MM-dd') : '연도 - 월 - 일'}
+                                    </span>
+                                    
+                                    <div className="relative aspect-[13.5/15] w-[13.5px]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 14 15" fill="none">
+                                            <path d="M1.5 15C1.0875 15 0.734375 14.8531 0.440625 14.5594C0.146875 14.2656 0 13.9125 0 13.5V3C0 2.5875 0.146875 2.23438 0.440625 1.94063C0.734375 1.64688 1.0875 1.5 1.5 1.5H2.25V0.75C2.25 0.5375 2.32188 0.359375 2.46563 0.215625C2.60938 0.071875 2.7875 0 3 0C3.2125 0 3.39062 0.071875 3.53438 0.215625C3.67813 0.359375 3.75 0.5375 3.75 0.75V1.5H9.75V0.75C9.75 0.5375 9.82188 0.359375 9.96563 0.215625C10.1094 0.071875 10.2875 0 10.5 0C10.7125 0 10.8906 0.071875 11.0344 0.215625C11.1781 0.359375 11.25 0.5375 11.25 0.75V1.5H12C12.4125 1.5 12.7656 1.64688 13.0594 1.94063C13.3531 2.23438 13.5 2.5875 13.5 3V13.5C13.5 13.9125 13.3531 14.2656 13.0594 14.5594C12.7656 14.8531 12.4125 15 12 15H1.5ZM1.5 13.5H12V6H1.5V13.5Z" fill="#1C1B1F"/>
+                                        </svg>
+                                    </div>
+                                </button>
+                            </PopoverTrigger>
+
+                            <PopoverContent>
+                                <Calendar
+                                    mode='single'
+                                    selected={isDate}
+                                    onSelect={(date) => {
+                                        setIsDate(date);
+                                        onUpdatedField('publishDate', date ? format(date, 'yyyy-MM-dd') : '');
+                                    }}
+                                    locale={ko}
+                                    modifiersStyles={{
+                                        today: {
+                                            backgroundColor: 'transparent',
+                                        }
+                                    }}
+                                    initialFocus />
+                            </PopoverContent>
+                        </Popover>
+                    </section>
+                </div>
+
+                {/* MARK: 기자명  + 원문 링크 */}
+                <div className='flex gap-[25px]'>
+                    <section id='press-journalist' className='flex-1'>
+                        <label className='form-label'>기자명</label>
+                        <InputField 
+                            placeholder='기자 이름을 입력하세요'
+                            value={formData.journalistName}
+                            onChange={(e) => onUpdatedField('journalistName',e.target.value)}
+                        />
+                    </section>
+                    <section id='press-url' className='flex-1'>
+                        <label className='form-label'>원문 링크</label>
+                        <InputField 
+                            placeholder='http://...'
+                            value={formData.originalUrl}
+                            onChange={(e) => onUpdatedField('originalUrl', e.target.value)}
+                        />
+                    </section>
+                </div>
+                
+                {/* MARK: 요약 내용 */}
+                <section id='press-summary'>
+                    <label className='form-label'>요약 내용</label>
+                    <textarea className='input-filed h-[200px] resize-none'>
+
+                    </textarea>
+                </section>
+                
+                {/* MARK: 기사 내용 */}
+                <section id='press-content'>
+                    <label className='form-label'>기사 내용 *</label>
+                    <div className='border border-[#DDDDDD] rounded-[9px] overflow-hidden '>
+                        { editor && (
+                            <div className='flex gap-1 p-2 border-b border-[#DDDDDD]'>
+                                <button 
+                                    onClick={() => editor.chain().focus().toggleBold().run()}
+                                    className={`px-3 py-1 rounded font-bold ${editor.isActive('bold') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
+                                >
+                                    B
+                                </button>
+                                <button 
+                                    onClick={() => editor.chain().focus().toggleItalic().run()}
+                                    className={`px-3 py-1 rounded italic ${editor.isActive('italic') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
+                                >
+                                    I
+                                </button>
+                                <button 
+                                    type="button"
+                                    onClick={() => editor.chain().focus().toggleBulletList().run()}
+                                    className={`px-3 py-1 rounded ${editor.isActive('bulletList') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
+                                >
+                                    •
+                                </button>
+                            </div>
+                        )}
+                        <EditorContent 
+                            editor={editor}
+                            className='p-3 h-[300px] overflow-y-auto prose prose-sm max-w-none [&_.ProseMirror:focus]:outline-none [&_ul]:list-disc [&_ul]:ml-6 [&_ol]:list-decimal [&_ol]:ml-6'
+                        />
+                    </div>
+                </section>
+                
+                {/* MARK: 이미지 업로드 */}
+                <section>
+                    <label className='form-label'>이미지 업로드</label>
+                    { imagePreviewUrl ? (
+                        <div className="flex items-center justify-between border rounded-[10px] border-[#DDDDDD] py-2 px-3">
+                            {/* MARK: 이미지 + 파일명 */}
+                            <div className="flex gap-3 items-center">
+                                <div className="relative aspect-square w-[100px]">
+                                <Image
+                                    src={imagePreviewUrl}
+                                    alt={imageFile?.name}
+                                    fill
+                                    className="object-cover"
+                                />
+                                </div>
+
+                                <div>
+                                    <p>{imageFile?.name}</p>
+                                    <p>{imageFile && (imageFile.size / 1024 / 1024).toFixed(1)}MB</p>
+                                </div>
+                            </div>
+
+                            {/* MARK: 취소 버튼 */}
+                            <button
+                                onClick={() => {
+                                    setImageFile(null);
+                                    setImagePreviewUrl(null);
+                                    if (inputRef.current) inputRef.current.value = '';
+                                }}
+                                className="aspect-square w-[24px]"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 24 24">
+                                    <path fill="none" stroke="#979797" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 6L6 18M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    ) : (
+                        <div id='press-drop-zone' className={`relative flex flex-col items-center justify-center border border-dashed border-[#DDDDDD] rounded-[9px] py-6`}
+                                onDragEnter={onDragEnter}
+                                onDragOver={onDragOver}
+                                onDragLeave={onDragLeave}
+                                onDrop={onDragDrop}>
+                            
+                            {/* MARK: 오버레이 */}
+                            <div className={`${isDragging ? 'absolute inset-0 bg-[#DDDDDD]/80':'hidden'}`}></div>
+                            
+                            <input
+                                ref={inputRef}
+                                type='file'
+                                accept='.jpg, .jpeg, .png'
+                                onChange={onChange}
+                                className='hidden'
+                            />
+                            
+                            
+                            {/* MARK: 아이콘 */}
+                            <div className="w-[65.3px] h-[47.5px] mb-[5px]">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="object-cover" viewBox="0 0 66 48" fill="none">
+                                    <path d="M16.3352 47.5205C11.8306 47.5205 7.98196 45.9612 4.78918 42.8427C1.59639 39.7242 0 35.9126 0 31.4081C0 27.547 1.16326 24.1068 3.48979 21.0872C5.81631 18.0677 8.86059 16.1372 12.6226 15.2957C13.8601 10.7416 16.3352 7.05383 20.0477 4.2323C23.7603 1.41077 27.9678 0 32.6703 0C38.4619 0 43.3748 2.01715 47.4091 6.05144C51.4434 10.0857 53.4606 14.9987 53.4606 20.7902C56.8761 21.1862 59.71 22.6589 61.9623 25.2081C64.2146 27.7574 65.3407 30.7398 65.3407 34.1554C65.3407 37.8679 64.0413 41.0236 61.4425 43.6223C58.8438 46.2211 55.6881 47.5205 51.9756 47.5205H35.6404V26.2848L38.3134 28.8836C38.8579 29.4281 39.5385 29.7003 40.3553 29.7003C41.1721 29.7003 41.8774 29.4033 42.4715 28.8093C43.016 28.2648 43.2882 27.5718 43.2882 26.7303C43.2882 25.8888 43.016 25.1958 42.4715 24.6513L34.7494 16.9292C34.1554 16.3352 33.4624 16.0382 32.6703 16.0382C31.8783 16.0382 31.1853 16.3352 30.5913 16.9292L22.8692 24.6513C22.3247 25.1958 22.0401 25.8764 22.0154 26.6932C21.9906 27.5099 22.2752 28.2153 22.8692 28.8093C23.4137 29.3538 24.0944 29.6384 24.9111 29.6632C25.7279 29.6879 26.4333 29.4281 27.0273 28.8836L29.7003 26.2848V47.5205H16.3352Z" fill="#979797"/>
+                                </svg>
+                            </div>
+
+                            <h1 className="drag-zone-title">이미지를 드래그하여 업로드하거나 클릭하여 선택하세요</h1>
+                            <p className="drag-zone-des">JPG, PNG, GIF (최대 10MB)</p>
+                            <Button status="create" onClick={openFileDialog}>파일 선택</Button>
+                        </div>
+                    )}
+                </section>
+            </div>
+        </>
+    );
+}
