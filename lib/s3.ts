@@ -17,13 +17,15 @@ export async function uploadFile(
     Key: key,
     Body: body,
     ContentType: contentType,
+    // ACL 제거 - 버킷 정책으로 public read 설정
   }
 
   try {
     const result = await s3Client.send(new PutObjectCommand(params))
+    const region = process.env.AWS_REGION || 'ap-northeast-2'
     return {
       success: true,
-      location: `https://${S3_BUCKET}.s3.amazonaws.com/${key}`,
+      location: `https://${S3_BUCKET}.s3.${region}.amazonaws.com/${key}`,
       key,
       etag: result.ETag,
     }
@@ -105,6 +107,23 @@ export async function getDownloadUrl(key: string, expiresIn = 3600) {
     return { url }
   } catch (error) {
     console.error('S3 download URL error:', error)
+    throw error
+  }
+}
+
+// 공개 URL 생성 (presigned URL 사용)
+export async function getPublicUrl(key: string) {
+  const params = {
+    Bucket: S3_BUCKET,
+    Key: key,
+  }
+
+  try {
+    // 7일 유효한 presigned URL 생성
+    const url = await getSignedUrl(s3Client, new GetObjectCommand(params), { expiresIn: 604800 })
+    return url
+  } catch (error) {
+    console.error('S3 public URL error:', error)
     throw error
   }
 }
