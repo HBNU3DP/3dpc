@@ -3,21 +3,18 @@ import { activityService } from '@/lib/db-domain'
 import { verifyToken } from '@/lib/auth-middleware'
 import type { Activity } from '@/types'
 
+// 동적 렌더링 강제 (캐싱 방지)
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 // GET: 연구실 활동 목록 조회
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const status = searchParams.get('status') || 'published'
-    const startDate = searchParams.get('startDate')
-    const endDate = searchParams.get('endDate')
 
-    let activities: Activity[]
-
-    if (startDate && endDate) {
-      activities = await activityService.getByDateRange(startDate, endDate)
-    } else {
-      activities = await activityService.getAll(status)
-    }
+    // 모든 활동을 가져옴 (날짜 필터링은 프론트엔드에서 처리)
+    const activities = await activityService.getAll(status)
 
     return NextResponse.json({
       success: true,
@@ -92,7 +89,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const activity = await activityService.create(data, decoded.userId)
+    const activity = await activityService.create(data)
 
     return NextResponse.json({
       success: true,

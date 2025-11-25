@@ -3,23 +3,15 @@ import { noticeService } from '@/lib/db-domain'
 import { verifyToken } from '@/lib/auth-middleware'
 import type { Notice } from '@/types'
 
+// 동적 렌더링 강제 (캐싱 방지)
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 // GET: 공지사항 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const category = searchParams.get('category')
-    const status = searchParams.get('status') || 'published'
-    const pinned = searchParams.get('pinned') === 'true'
-
-    let notices: Notice[]
-
-    if (pinned) {
-      notices = await noticeService.getPinned()
-    } else if (category) {
-      notices = await noticeService.getByCategory(category, status)
-    } else {
-      notices = await noticeService.getByCategory(undefined, status)
-    }
+    // 모든 공지사항을 가져옴 (필터링은 프론트엔드에서 처리)
+    const notices = await noticeService.getAllNotices()
 
     return NextResponse.json({
       success: true,

@@ -6,17 +6,8 @@ import type { Press } from '@/types'
 // GET: 언론보도 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const media = searchParams.get('media')
-    const status = searchParams.get('status') || 'published'
-
-    let press: Press[]
-
-    if (media) {
-      press = await pressService.getByMedia(media)
-    } else {
-      press = await pressService.getAll(status)
-    }
+    // 모든 언론보도를 가져옴 (필터링은 프론트엔드에서 처리)
+    const press = await pressService.getAllPress()
 
     return NextResponse.json({
       success: true,
@@ -54,22 +45,26 @@ export async function POST(request: NextRequest) {
 
     const data = await request.json()
 
-    // 필수 필드 검증
-    if (!data.title || !data.mediaName || !data.sourceUrl || !data.summary) {
-      return NextResponse.json(
-        { error: 'Title, media name, source URL, and summary are required' },
-        { status: 400 }
-      )
-    }
+    // 임시저장이 아닌 경우에만 필수 필드 검증
+    if (data.publishStatus !== 'draft') {
+      if (!data.title || !data.mediaName || !data.sourceUrl) {
+        return NextResponse.json(
+          { error: 'Title, media name, and source URL are required' },
+          { status: 400 }
+        )
+      }
 
-    // URL 검증
-    try {
-      new URL(data.sourceUrl)
-    } catch {
-      return NextResponse.json(
-        { error: 'Invalid source URL format' },
-        { status: 400 }
-      )
+      // URL 검증
+      if (data.sourceUrl) {
+        try {
+          new URL(data.sourceUrl)
+        } catch {
+          return NextResponse.json(
+            { error: 'Invalid source URL format' },
+            { status: 400 }
+          )
+        }
+      }
     }
 
     // 발행일 검증
@@ -81,14 +76,6 @@ export async function POST(request: NextRequest) {
       if (publishDate > now) {
         data.scheduledPublishDate = data.publishDate
       }
-    }
-
-    // 요약 길이 검증
-    if (data.summary.length > 500) {
-      return NextResponse.json(
-        { error: 'Summary must be 500 characters or less' },
-        { status: 400 }
-      )
     }
 
     const press = await pressService.create(data, decoded.userId)

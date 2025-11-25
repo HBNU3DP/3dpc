@@ -10,8 +10,9 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const notices = await noticeService.getByCategory()
-    const notice = notices.find(n => n.id === id)
+
+    // ID로 공지사항 조회
+    const notice = await noticeService.getById(id)
 
     if (!notice) {
       return NextResponse.json(
@@ -20,12 +21,12 @@ export async function GET(
       )
     }
 
-    // 조회수 증가
-    notice.viewCount++
+    // 조회수 증가 (DB에 저장)
+    const updatedNotice = await noticeService.incrementViewCount(id)
 
     return NextResponse.json({
       success: true,
-      data: notice
+      data: updatedNotice
     })
 
   } catch (error) {

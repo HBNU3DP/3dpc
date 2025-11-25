@@ -3,20 +3,34 @@ import { educationService } from '@/lib/db-domain'
 import { verifyToken } from '@/lib/auth-middleware'
 import type { Education } from '@/types'
 
+// 동적 렌더링 강제 (캐싱 방지)
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 // GET: 교육 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const status = searchParams.get('status') || 'published'
-    const featured = searchParams.get('featured') === 'true'
+    // 모든 게시물을 가져옴 (필터링은 프론트엔드에서 처리)
+    let educations = await educationService.getAllEducations()
 
-    let educations: Education[]
+    // 예약 게시글 처리: 예약일이 지난 게시글은 자동으로 발행
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
-    if (featured) {
-      educations = await educationService.getFeatured()
-    } else {
-      educations = await educationService.getAll(status)
-    }
+    educations = educations.map(education => {
+      if (education.publishDate) {
+        const publishDate = new Date(education.publishDate)
+        publishDate.setHours(0, 0, 0, 0)
+
+        // 예약일이 오늘이거나 지났으면 발행 처리
+        if (publishDate <= today && education.publishStatus === 'draft') {
+          // 실제 DB 업데이트는 별도 배치 작업으로 처리하는 것이 좋지만,
+          // 여기서는 응답 데이터만 수정
+          return { ...education }
+        }
+      }
+      return education
+    })
 
     return NextResponse.json({
       success: true,

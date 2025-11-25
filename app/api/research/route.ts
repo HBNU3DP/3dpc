@@ -1,44 +1,85 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { searchService } from '@/lib/db-domain'
-import type { SearchFilters } from '@/types'
+import { researchService } from '@/lib/db-domain'
+import { verifyToken } from '@/lib/auth-middleware'
 
-// GET: 통합 검색
+// GET: 연구자료 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const query = searchParams.get('q')
+    // 모든 연구자료를 가져옴 (필터링은 프론트엔드에서 처리)
+    const materials = await researchService.getAllResearch()
 
-    if (!query) {
+    return NextResponse.json({
+      success: true,
+      data: materials
+    })
+
+  } catch (error) {
+    console.error('Get research materials error:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    )
+  }
+}
+
+// POST: 연구자료 생성
+export async function POST(request: NextRequest) {
+  try {
+    // 토큰 검증
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    if (!token) {
       return NextResponse.json(
-        { error: 'Search query (q) is required' },
+        { error: 'Authorization required' },
+        { status: 401 }
+      )
+    }
+
+    const decoded = verifyToken(token)
+    if (!decoded) {
+      return NextResponse.json(
+        { error: 'Invalid token' },
+        { status: 401 }
+      )
+    }
+
+    const body = await request.json()
+
+    // 필수 필드 검증
+    if (!body.title || !body.materialType || !body.firstAuthor || !body.publishedDate || !body.publication || !body.summary) {
+      return NextResponse.json(
+        { error: 'Title, materialType, firstAuthor, publishedDate, publication, and summary are required' },
         { status: 400 }
       )
     }
 
-    // 검색 필터 파라미터
-    const filters: SearchFilters = {
-      category: searchParams.get('category') || undefined,
-      status: searchParams.get('status') || 'published',
-      dateFrom: searchParams.get('dateFrom') || undefined,
-      dateTo: searchParams.get('dateTo') || undefined,
-      author: searchParams.get('author') || undefined,
-      tags: searchParams.get('tags') ? searchParams.get('tags')!.split(',') : undefined
-    }
-
-    const results = await searchService.searchAll(query, filters)
+    // 연구자료 생성
+    const research = await researchService.create({
+      title: body.title,
+      materialType: body.materialType,
+      firstAuthor: body.firstAuthor,
+      coAuthors: body.coAuthors || [],
+      publishedDate: body.publishedDate,
+      publication: body.publication,
+      summary: body.summary,
+      contents: body.contents,
+      doi: body.doi,
+      issn: body.issn,
+      pageCount: body.pageCount,
+      fileUrl: body.fileUrl,
+      publishStatus: body.publishStatus || 'published',
+      relatedProject: body.relatedProject,
+      fundingAgency: body.fundingAgency,
+      resourceLink: body.resourceLink,
+      additionalNotes: body.additionalNotes
+    }, decoded.userId)
 
     return NextResponse.json({
       success: true,
-      data: {
-        query,
-        filters,
-        results,
-        total: results.length
-      }
-    })
+      data: research
+    }, { status: 201 })
 
   } catch (error) {
-    console.error('Search error:', error)
+    console.error('Create research error:', error)
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

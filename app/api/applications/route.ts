@@ -6,34 +6,24 @@ import type { Application } from '@/types'
 // GET: 산업별 적용 사례 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const industry = searchParams.get('industry')
-    const technology = searchParams.get('technology')
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
 
     let applications: Application[]
 
-    if (industry) {
-      applications = await applicationService.getByIndustry(industry)
-    } else if (technology) {
-      applications = await applicationService.getByTechnology(technology)
+    if (decoded) {
+      // 인증된 사용자: 본인 draft + 공개 게시물 + (관리자면 비공개 게시물)
+      const isAdmin = decoded.role === 'admin'
+      applications = await applicationService.getAllForUser(decoded.userId, isAdmin)
     } else {
-      // 모든 사례 조회
-      applications = await applicationService.getByIndustry('항공우주')
-      applications.push(...await applicationService.getByIndustry('자동차'))
-      applications.push(...await applicationService.getByIndustry('의료/바이오'))
-      applications.push(...await applicationService.getByIndustry('소비재'))
-      applications.push(...await applicationService.getByIndustry('에너지'))
-      applications.push(...await applicationService.getByIndustry('전자/반도체'))
+      // 비인증 사용자: 공개 게시물만 조회
+      applications = await applicationService.getAll()
     }
-
-    // 중복 제거
-    const uniqueApplications = applications.filter((app, index, self) =>
-      index === self.findIndex(t => t.id === app.id)
-    )
 
     return NextResponse.json({
       success: true,
-      data: uniqueApplications
+      data: applications
     })
 
   } catch (error) {
@@ -68,9 +58,9 @@ export async function POST(request: NextRequest) {
     const data = await request.json()
 
     // 필수 필드 검증
-    if (!data.title || !data.industryField || !data.partner || !data.imageUrl) {
+    if (!data.title || !data.partner || !data.imageUrl) {
       return NextResponse.json(
-        { error: 'Title, industry field, partner, and image are required' },
+        { error: 'Title, partner, and image are required' },
         { status: 400 }
       )
     }
