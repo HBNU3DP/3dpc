@@ -2,7 +2,7 @@
 
 import { HeroBackground } from "@/widgets/hero-background";
 import { EduCards } from '@/widgets/education/edu-cards';
-import CreateButton from "@/src/shared/ui/button";
+import CreateButton from "@/shared/ui/button";
 
 
 export default function Education() {

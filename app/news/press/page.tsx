@@ -2,12 +2,12 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from 'next/navigation';
-import { PressFormState, InitializePressForm } from '@/features/press/types';
-import { PressInfoForm } from '@/features/press/ui/press-info-form';
+import { PressFormState, InitializePressForm } from '@/features/news/press/types';
+import { PressInfoForm } from '@/features/news/press/ui/press-info-form';
 import { HeroBackground } from "@/widgets/hero-background";
-import Button from "@/src/shared/ui/button";
-import { PressGuide } from '@/features/press/ui/press-guide';
-import { PressPostConfig } from "@/features/press/ui/press-post-config";
+import Button from "@/shared/ui/button";
+import { PressGuide } from '@/features/news/press/ui/press-guide';
+import { PressPostConfig } from "@/features/news/press/ui/press-post-config";
 
 export default function PressCreate() {
     const router = useRouter();
@@ -42,14 +42,160 @@ export default function PressCreate() {
 
     // MARK: 임시 저장
     const handleSaveDraft = useCallback(async () => {
+        try {
+            setIsLoading(true);
 
+            if (!validateForm()) {
+                setIsLoading(false);
+                return;
+            }
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('로그인이 필요합니다');
+                setIsLoading(false);
+                return;
+            }
+
+            // 이미지 업로드
+            let imageUrl = formData.imageUrl;
+            if (formData.imageFile) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', formData.imageFile);
+                uploadFormData.append('domain', 'press');
+
+                const uploadResponse = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: uploadFormData,
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('이미지 업로드 실패');
+                }
+
+                const uploadResult = await uploadResponse.json();
+                imageUrl = uploadResult.file.url;
+            }
+
+            const payload = {
+                title: formData.title,
+                mediaName: formData.mediaName,
+                publishDate: formData.publishDate,
+                journalistName: formData.journalistName,
+                sourceUrl: formData.originalUrl,
+                summary: formData.summary,
+                content: formData.content,
+                imageUrl,
+                tags: formData.tags.split(',').map(t => t.trim()).filter(t => t),
+                publishStatus: 'draft'
+            };
+
+            const response = await fetch('/api/press', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || '임시저장 실패');
+            }
+
+            await response.json();
+            alert('임시저장되었습니다');
+            router.push('/news');
+
+        } catch (err) {
+            const message = err instanceof Error ? err.message : '오류가 발생했습니다';
+            alert(`오류: ${message}`);
+        } finally {
+            setIsLoading(false);
+        }
     },[formData, router]);
-
-
 
     // MARK: 게시하기
     const handlePublish = useCallback(async () => {
+        try {
+            setIsLoading(true);
 
+            if (!validateForm()) {
+                setIsLoading(false);
+                return;
+            }
+
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('로그인이 필요합니다');
+                setIsLoading(false);
+                return;
+            }
+
+            // 이미지 업로드
+            let imageUrl = formData.imageUrl;
+            if (formData.imageFile) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', formData.imageFile);
+                uploadFormData.append('domain', 'press');
+
+                const uploadResponse = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: uploadFormData,
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('이미지 업로드 실패');
+                }
+
+                const uploadResult = await uploadResponse.json();
+                imageUrl = uploadResult.file.url;
+            }
+
+            const payload = {
+                title: formData.title,
+                mediaName: formData.mediaName,
+                publishDate: formData.publishDate,
+                journalistName: formData.journalistName,
+                sourceUrl: formData.originalUrl,
+                summary: formData.summary,
+                content: formData.content,
+                imageUrl,
+                tags: formData.tags.split(',').map(t => t.trim()).filter(t => t),
+                publishStatus: formData.publishStatus
+            };
+
+            const response = await fetch('/api/press', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || '저장 실패');
+            }
+
+            await response.json();
+            alert('저장되었습니다');
+            router.push('/news');
+
+        } catch (err) {
+            const message = err instanceof Error ? err.message : '오류가 발생했습니다';
+            alert(`오류: ${message}`);
+        } finally {
+            setIsLoading(false);
+        }
     }, [formData, router]);
 
 

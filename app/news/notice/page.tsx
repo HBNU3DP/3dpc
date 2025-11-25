@@ -5,11 +5,11 @@
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { HeroBackground } from "@/widgets/hero-background";
-import { NoticeForm } from '@/src/features/notice/ui/notice-form';
-import { initialNoticeFormState } from '@/src/features/notice/types';
-import { NoticeFormState } from '@/features/notice/types';
-import Button from '@/src/shared/ui/button';
-import { toApiPayload } from '@/src/features/notice/types';
+import { NoticeForm } from '@/features/news/notice/ui/notice-form';
+import { initialNoticeFormState } from '@/features/news/notice/types';
+import { NoticeFormState } from '@/features/news/notice/types';
+import Button from '@/shared/ui/button';
+import { toApiPayload } from '@/features/news/notice/types';
 
 export default function CreateContents() {
     const router = useRouter();
@@ -27,7 +27,7 @@ export default function CreateContents() {
 
     // MARK: 필드 검증
     // TODO: utils로 분리
-    const validateForm = (): boolean => {
+    const validateForm = (isDraft: boolean = false): boolean => {
         if (!formData.title.trim()) {
             alert('제목을 입력해주세요');
             return false;
@@ -41,7 +41,7 @@ export default function CreateContents() {
             alert('내용을 입력해주세요');
             return false;
         }
-        
+
         if (!formData.startDate) {
             alert('게시 시작일을 선택해주세요');
             return false;
@@ -50,6 +50,24 @@ export default function CreateContents() {
             alert('게시 종료일을 선택해주세요');
             return false;
         }
+
+        // 날짜 유효성 검사
+        const startDate = new Date(formData.startDate);
+        const endDate = new Date(formData.endDate);
+        const now = new Date();
+        now.setHours(0, 0, 0, 0); // 시간 제거하고 날짜만 비교
+
+        if (startDate > endDate) {
+            alert('게시 시작일은 종료일보다 이전이어야 합니다');
+            return false;
+        }
+
+        // 게시하기일 때만 종료일 검증 (임시저장은 과거 날짜 허용)
+        if (!isDraft && endDate < now) {
+            alert('게시 종료일이 이미 지났습니다. 종료일을 오늘 이후로 설정해주세요.');
+            return false;
+        }
+
         return true;
     }
 
@@ -60,7 +78,7 @@ export default function CreateContents() {
         try {
             setIsLoading(true);
 
-            if (!validateForm()) {
+            if (!validateForm(true)) { // 임시저장은 과거 날짜 허용
                 setIsLoading(false);
                 return;
             }
@@ -132,7 +150,7 @@ export default function CreateContents() {
         try {
             setIsLoading(true);
 
-            if (!validateForm()) {
+            if (!validateForm(false)) { // 게시하기는 과거 날짜 불허
                 setIsLoading(false);
                 return;
             }

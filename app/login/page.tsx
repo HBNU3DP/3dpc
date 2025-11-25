@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/router";
 import { Container } from '@/shared/ui/container';
 import { LoginForm } from '@/features/auth/login-form';
-import { Login, initialLoginState } from '@/features/auth/types';
+import { Login, initialLoginState } from '@/features/auth/types/types';
 
 
 

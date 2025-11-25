@@ -2,13 +2,13 @@
 
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { ActivityFormState, initialActivityFrom, toApiPayload } from '@/features/activity/types';
+import { ActivityFormState, initialActivityFrom, toApiPayload } from '@/features/news/activity/types';
 import { HeroBackground } from "@/widgets/hero-background";
-import { BasicInput } from '@/features/activity/ui/basic-input';
-import { ActivityContents } from '@/features/activity/ui/contents-input';
-import { ActivityFiles } from '@/features/activity/ui/file-input';
-import { ActivityPostSettings } from '@/features/activity/ui/post-setting';
-import Button from '@/src/shared/ui/button';
+import { BasicInput } from '@/features/news/activity/ui/basic-input';
+import { ActivityContents } from '@/features/news/activity/ui/contents-input';
+import { ActivityFiles } from '@/features/news/activity/ui/file-input';
+import { ActivityPostSettings } from '@/features/news/activity/ui/post-setting';
+import Button from '@/shared/ui/button';
 
 
 export default function CreateActivity() {
@@ -19,7 +19,7 @@ export default function CreateActivity() {
 
 
     // TODO: utils로 분리 가능해 보임 or 커스텀 훅
-    const updateFormField = useCallback((field: keyof ActivityFormState, value: string) => {
+    const updateFormField = useCallback((field: keyof ActivityFormState, value: any) => {
             setFormData(prev => ({
                 ...prev,
                 [field]: value
@@ -47,7 +47,7 @@ export default function CreateActivity() {
             return false;
         }
 
-        if (!formData.mainImage.trim()) {
+        if (!formData.mainImageUrl.trim()) {
             alert('메인 이미지를 등록해주세요.')
             return false;
         }
@@ -60,16 +60,44 @@ export default function CreateActivity() {
         try {
             setIsLoading(true);
 
-            if (!validateForm) {
+            if (!validateForm()) {
                 setIsLoading(false);
                 return;
             }
 
             const token = localStorage.getItem('token');
-            const allFiles = [formData.mainImage, ...formData.subImages];
-            const attachments = [];
+            if (!token) {
+                alert('로그인이 필요합니다');
+                setIsLoading(false);
+                return;
+            }
 
-            for (const file of allFiles) {
+            // 메인 이미지 업로드
+            let mainImageUrl = formData.mainImageUrl;
+            if (formData.mainImageFile) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', formData.mainImageFile);
+                uploadFormData.append('domain', 'activity');
+
+                const uploadResponse = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: uploadFormData,
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('메인 이미지 업로드 실패');
+                }
+
+                const uploadResult = await uploadResponse.json();
+                mainImageUrl = uploadResult.file.url;
+            }
+
+            // 추가 이미지 업로드
+            const additionalImages: string[] = [];
+            for (const file of formData.subImageFiles) {
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', file);
                 uploadFormData.append('domain', 'activity');
@@ -83,25 +111,25 @@ export default function CreateActivity() {
                 });
 
                 if (!uploadResponse.ok) {
-                    throw new Error('파일 업로드 실패');
+                    throw new Error('추가 이미지 업로드 실패');
                 }
 
                 const uploadResult = await uploadResponse.json();
-
-                attachments.push({
-                    fileName: uploadResult.file.name,
-                    fileUrl: uploadResult.file.url,
-                    fileSize: uploadResult.file.size,
-                    fileType: uploadResult.file.type
-                });
+                additionalImages.push(uploadResult.file.url);
             }
 
             const payload = {
-                ...toApiPayload(formData, 'draft'),
-                attachments: attachments,
-            }
+                title: formData.title,
+                content: formData.content,
+                author: formData.author,
+                activityDate: formData.date,
+                location: formData.location,
+                mainImageUrl,
+                additionalImages,
+                publishStatus: 'draft'
+            };
 
-            const response = await fetch('/api/activities', {
+            const response = await fetch('/api/activity', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -119,7 +147,7 @@ export default function CreateActivity() {
             alert('임시저장되었습니다');
             router.push('/news');
 
-            
+
         } catch (err) {
             const message = err instanceof Error ? err.message : '오류가 발생했습니다';
             setError(message);
@@ -131,16 +159,44 @@ export default function CreateActivity() {
         try {
             setIsLoading(true);
 
-            if (!validateForm) {
+            if (!validateForm()) {
                 setIsLoading(false);
                 return;
             }
 
             const token = localStorage.getItem('token');
-            const allFiles = [formData.mainImage, ...formData.subImages];
-            const attachments = [];
+            if (!token) {
+                alert('로그인이 필요합니다');
+                setIsLoading(false);
+                return;
+            }
 
-            for (const file of allFiles) {
+            // 메인 이미지 업로드
+            let mainImageUrl = formData.mainImageUrl;
+            if (formData.mainImageFile) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', formData.mainImageFile);
+                uploadFormData.append('domain', 'activity');
+
+                const uploadResponse = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: uploadFormData,
+                });
+
+                if (!uploadResponse.ok) {
+                    throw new Error('메인 이미지 업로드 실패');
+                }
+
+                const uploadResult = await uploadResponse.json();
+                mainImageUrl = uploadResult.file.url;
+            }
+
+            // 추가 이미지 업로드
+            const additionalImages: string[] = [];
+            for (const file of formData.subImageFiles) {
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', file);
                 uploadFormData.append('domain', 'activity');
@@ -154,25 +210,25 @@ export default function CreateActivity() {
                 });
 
                 if (!uploadResponse.ok) {
-                    throw new Error('파일 업로드 실패');
+                    throw new Error('추가 이미지 업로드 실패');
                 }
 
                 const uploadResult = await uploadResponse.json();
-
-                attachments.push({
-                    fileName: uploadResult.file.name,
-                    fileUrl: uploadResult.file.url,
-                    fileSize: uploadResult.file.size,
-                    fileType: uploadResult.file.type
-                });
+                additionalImages.push(uploadResult.file.url);
             }
 
             const payload = {
-                ...toApiPayload(formData, 'published'),
-                attachments: attachments,
-            }
+                title: formData.title,
+                content: formData.content,
+                author: formData.author,
+                activityDate: formData.date,
+                location: formData.location,
+                mainImageUrl,
+                additionalImages,
+                publishStatus: formData.publishStatus
+            };
 
-            const response = await fetch('/api/activities', {
+            const response = await fetch('/api/activity', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -190,7 +246,7 @@ export default function CreateActivity() {
             alert('저장되었습니다');
             router.push('/news');
 
-            
+
         } catch (err) {
             const message = err instanceof Error ? err.message : '오류가 발생했습니다';
             setError(message);
@@ -206,11 +262,15 @@ export default function CreateActivity() {
                     title="소식 및 자료"
                     description="최신 공지사항, 언론보도, 연구자료를 확인하세요"
                 />
+                <p className='section-title-en mt-14'>ACTIVITY</p>
+                <h1 className='section-title-ko'>연구실 활동 글 작성</h1>
+                <p className='section-description'>교육 사진 및 내용을  등록하고 관리합니다</p>
             </header>
 
-            <main className='flex flex-col gap-[25px]'>
+            <main className='flex flex-col gap-[25px] mt-14'>
                 <BasicInput formData={formData} onUpdateField={updateFormField}/>
                 <ActivityContents formData={formData} onUpdateField={updateFormField}/>
+                <ActivityFiles formData={formData} onUpdatedField={updateFormField}/>
                 <ActivityPostSettings formData={formData} onUpdateField={updateFormField}/>
             </main>
 
@@ -237,6 +297,4 @@ export default function CreateActivity() {
             </footer>
         </>
     );
-
-
 }

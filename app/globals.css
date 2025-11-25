@@ -357,3 +357,42 @@ div.flex.gap-2.items-center.mb-3 > svg {
 div.flex.gap-2.items-center.mb-3 > svg * {
 	vector-effect: non-scaling-stroke;
 }
+
+/* ========================================
+   View Transitions (부드러운 페이지 전환)
+   ======================================== */
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.15s;
+	animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(root) {
+	animation-name: fade-out;
+}
+
+::view-transition-new(root) {
+	animation-name: fade-in;
+}
+
+@keyframes fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0.8;
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0.8;
+	}
+	to {
+		opacity: 1;
+	}
+}

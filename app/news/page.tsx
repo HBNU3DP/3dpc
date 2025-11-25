@@ -2,10 +2,16 @@
 
 import { HeroBackground } from "@/widgets/hero-background";
 import { ActivityCards } from '@/widgets/news/activity-cards';
+import { NoticeCards } from '@/widgets/news/notice-cards';
+import { ResearchCards } from '@/widgets/news/research-cards';
+import { PressCards } from '@/widgets/news/press-cards';
+import { useRouter } from "next/navigation";
+import  Button  from '@/shared/ui/button';
 
 
 
 export default function News() {
+    const router = useRouter();
     return (
         <>
             <div id="news" className="flex flex-col">
@@ -18,8 +24,8 @@ export default function News() {
                 <div className="my-14">
                     <span className="section-title-en">NOTICE</span>
                     <h1 className="section-title-ko">공지사항</h1>
-                    <p className="section-description">사업단의 중요한 소식과 공지사항을 확인하세요</p>
-                    {/* TODO: - 페이지네이션 + 생성 버튼*/}
+                    <p className="section-description mb-20">사업단의 중요한 소식과 공지사항을 확인하세요</p>
+                    <NoticeCards />
                 </div>
 
                 {/* MARK: - ACTIVITY */}
@@ -35,14 +41,16 @@ export default function News() {
                 <div className="my-14">
                     <span className="section-title-en">PRESS</span>
                     <h1 className="section-title-ko">언론보도</h1>
-                    <p className="section-description">사업단의 중요한 언론 보도를 확인하세요</p>
+                    <p className="section-description mb-20">사업단의 중요한 언론 보도를 확인하세요</p>
+                    <PressCards />
                 </div>
 
                 {/* MARK: - DOCUMENTATION */}
                 <div className="my-14">
                     <span className="section-title-en">DOCUMENTATION</span>
                     <h1 className="section-title-ko">연구 자료실</h1>
-                    <p className="section-description">사업단의 중요한 언론 보도를 확인하세요</p>
+                    <p className="section-description mb-20">사업단의 연구 논문, 보고서, 특허 등을 확인하세요</p>
+                    <ResearchCards />
                 </div>
             </div>
         </>

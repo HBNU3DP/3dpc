@@ -3,11 +3,11 @@
 
 import { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { EducationFormState, initialFormState, toApiPayload } from '@/src/features/education/types';
+import { EducationFormState, initialFormState, toApiPayload } from '@/features/education/types';
 import { HeroBackground } from "@/widgets/hero-background";
-import BasicInput from "@/src/features/education/ui/basic-input";
-import { EducationInput } from "@/src/features/education/ui/education-contents";
-import { AdditionalInput } from "@/src/features/education/ui/additional-info";
+import BasicInput from "@/features/education/ui/basic-input";
+import { EducationInput } from "@/features/education/ui/education-contents";
+import { AdditionalInput } from "@/features/education/ui/additional-info";
 import Button from '@/shared/ui/button';
 
 export default function EducationRegister() {
@@ -62,15 +62,11 @@ export default function EducationRegister() {
             alert('강사진을 입력해주세요');
             return false;
         }
-        if (!formData.publishStatus) {
-            alert('게시 상태를 선택해주세요');
-            return false;
-        }
         return true;
     };
 
-    // MARK: - 임시저장 함수 (비공개 상태)
-    const handleSaveDraft = useCallback(async () => {
+    // MARK: - 게시 함수 (publishStatus에 따라 제출)
+    const handleSubmit = useCallback(async (publishStatus: 'draft' | 'published' | 'private') => {
         try {
             setIsLoading(true);
             setError(null);
@@ -86,83 +82,9 @@ export default function EducationRegister() {
             // 이미지가 있으면 S3에 업로드
             let imageUrl = formData.imageUrl;
             if (formData.imageFile) {
-                // File 객체가 있으면 S3에 업로드
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', formData.imageFile);
-                uploadFormData.append('domain', 'education'); 
-
-                const uploadResponse = await fetch('/api/upload', {
-                    method: 'POST',
-                    body: uploadFormData,
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
-                });4
-
-                if (!uploadResponse.ok) {
-                    const errorData = await uploadResponse.json();
-                    throw new Error(errorData.error || '이미지 업로드 실패');
-                }
-
-                const uploadResult = await uploadResponse.json();
-                imageUrl = uploadResult.file.url;
-            }
-
-            const payload = toApiPayload({
-                ...formData,
-                imageUrl: imageUrl,
-                publishStatus: 'close' // 비공개 상태 (관리자만 볼 수 있음)
-            });
-
-            const response = await fetch('/api/education', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(payload)
-            });
-
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || '임시저장 실패');
-            }
-
-            await response.json();
-            alert('임시저장되었습니다');
-            router.push('/education');
-
-        } catch (err) {
-            const message = err instanceof Error ? err.message : '오류가 발생했습니다';
-            setError(message);
-            alert(`오류: ${message}`);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [formData, router]);
-
-    // MARK: - 게시 함수 (공개 상태)
-    const handlePublish = useCallback(async () => {
-        try {
-            setIsLoading(true);
-            setError(null);
-
-            // 필수 필드 검증
-            if (!validateForm()) {
-                setIsLoading(false);
-                return;
-            }
-
-            
-            const token = localStorage.getItem('token') 
-
-            // 이미지가 있으면 S3에 업로드
-            let imageUrl = formData.imageUrl;
-            if (formData.imageFile) {
-                // File 객체가 있으면 S3에 업로드
-                const uploadFormData = new FormData();
-                uploadFormData.append('file', formData.imageFile);
-                uploadFormData.append('domain', 'education');  // ← 도메인 지정
+                uploadFormData.append('domain', 'education');
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
@@ -184,7 +106,7 @@ export default function EducationRegister() {
             const payload = toApiPayload({
                 ...formData,
                 imageUrl: imageUrl,
-                publishStatus: 'open' // 공개 상태 (모두 볼 수 있음)
+                publishStatus: publishStatus // 파라미터로 받은 상태 사용
             });
 
             const response = await fetch('/api/education', {
@@ -198,11 +120,18 @@ export default function EducationRegister() {
 
             if (!response.ok) {
                 const errorData = await response.json();
-                throw new Error(errorData.error || '게시 실패');
+                throw new Error(errorData.error || '등록 실패');
             }
 
             await response.json();
-            alert('교육이 게시되었습니다');
+
+            // 상태에 따라 다른 메시지 표시
+            const messages = {
+                draft: '임시저장되었습니다',
+                published: '공개 게시되었습니다',
+                private: '비공개로 게시되었습니다'
+            };
+            alert(messages[publishStatus]);
             router.push('/education');
 
         } catch (err) {
@@ -249,25 +178,27 @@ export default function EducationRegister() {
 
             <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
                 {/* MARK: - 버튼 위젯 */}
-                <Button 
+                <Button
                     status="cancle"
                     onClick={() => router.push('/education')}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
                     disabled={isLoading}
                 >
                     취소
                 </Button>
-                <Button 
+                <Button
                     status="saveDraft"
-                    onClick={handleSaveDraft}
+                    onClick={() => handleSubmit('draft')}
                     disabled={isLoading}
+                    className="px-[30px] py-[12px]"
                 >
                     {isLoading ? '처리 중...' : '임시저장'}
                 </Button>
-                <Button 
+                <Button
                     status="create"
-                    onClick={handlePublish}
+                    onClick={() => handleSubmit(formData.publishStatus || 'published')}
                     disabled={isLoading}
+                    className="px-[30px] py-[12px]"
                 >
                     {isLoading ? '처리 중...' : '게시하기'}
                 </Button>

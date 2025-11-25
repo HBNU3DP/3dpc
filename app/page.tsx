@@ -133,7 +133,6 @@ export default function Home() {
 				</div>
 			</div>
 			{/* MARK: -  협력사 슬라이더 */}
-			{/* TODO: -  협력사 페이지 링크 */}
 			<div className='full-bleed'>
 				<PartnersLogoSlider speed={40} direction="left" />
 			</div>
