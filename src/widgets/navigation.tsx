@@ -70,16 +70,17 @@ export function Navigation() {
             <div className='hidden sm:block'>
                 <div className='mx-10 md:mx-20 lg:mx-40 flex justify-between items-center py-6 border-b border-white/20'>
                     {/* MARK: - 로고 */}
-                    <Link 
+                    <Link
                         href="/"
                         className='flex text-white items-center justify-center'
-                    >   
+                    >
                         <div className=''>
                             <Image
                                 src={'/logo-3dp.svg'}
                                 alt='logo'
                                 width={42}
                                 height={49}
+                                style={{ width: 'auto', height: 'auto' }}
                             />
                         </div>
                         

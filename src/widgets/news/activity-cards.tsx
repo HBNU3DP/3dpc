@@ -1,124 +1,334 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Pagination } from "@/shared/ui/pagination";
-import gallery_data_2024 from '../../../data/gallery/gallery_data_2024.json';
-import gallery_data_2025 from '../../../data/gallery/gallery_data_2025.json';
-import printing_contents from '../../../data/printing_contents.json';
+import { Dropdown } from "@/shared/ui/dropdown";
+import { GridSkeleton } from "@/shared/ui/skeleton";
 import Image from 'next/image';
-import Button from '@/src/shared/ui/button';
-
-type ActivityItem = {
-    board_id: string;
-    title: string;
-    thumbnail_url: string;
-    date: string;
-    author: string;
-    content: string;
-}
-
-// MARK: - 2024,2025 데이터 통합
-const DATA: ActivityItem[] = [
-    ...(gallery_data_2024 as ActivityItem[]).map((e) => ({
-        board_id: e.board_id,
-        title: e.title,
-        thumbnail_url: e.thumbnail_url,
-        date: e.date,
-        author: e.author,
-        content: e.content,
-    })),
-    ...(gallery_data_2025 as ActivityItem[]).map((e) => ({
-        board_id: e.board_id,
-        title: e.title,
-        thumbnail_url: e.thumbnail_url,
-        date: e.date,
-        author: e.author,
-        content: e.content,
-    })),
-    ...(printing_contents as ActivityItem[]).map((e) => ({
-        board_id: e.board_id,
-        title: e.title,
-        thumbnail_url: e.thumbnail_url,
-        date: e.date,
-        author: e.author,
-        content: e.content
-    }))
-]
+import Button from '@/shared/ui/button';
+import type { Activity } from '@/types';
+import { decodeToken } from '@/shared/lib/auth-utils';
 
 // MARK: - 페이지 컨텐츠 수
 const PAGE_SIZE = 6;
 
+// MARK: - 정렬 옵션
+const SORT_OPTIONS = [
+    { value: 'latest', label: '최신순' },
+    { value: 'oldest', label: '오래된순' }
+];
+
 export function ActivityCards() {
     const router = useRouter();
     const [page, setPage] = useState<number>(1);
-    const totalPages = Math.ceil(DATA.length / PAGE_SIZE) || 1;
+    const [activities, setActivities] = useState<Activity[]>([]);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [isAdmin, setIsAdmin] = useState(false);
+    const [sortOrder, setSortOrder] = useState<string>('latest'); // 정렬 순서
 
-    // 현재 페이지 아이템 추출
-    const items = useMemo(()=>{
-        const start = (page-1) * PAGE_SIZE; // 데이터 시작 인덱스
-        return DATA.slice(start, start + PAGE_SIZE)
-    }, [page]);
+    // 토큰 확인 및 사용자 정보 추출
+    useEffect(() => {
+        const updateAuthState = () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const decoded = decodeToken(token);
+                if (decoded) {
+                    setIsAdmin(decoded.role === 'admin');
+                }
+            } else {
+                setIsAdmin(false);
+            }
+        };
 
-    // 페이지 이동 함수
-    const go = (p: number) => {
-        const clamped = Math.min(Math.max(1,p), totalPages);
-        setPage(clamped);
+        updateAuthState();
+        window.addEventListener('auth:changed', updateAuthState);
+        return () => window.removeEventListener('auth:changed', updateAuthState);
+    }, []);
+
+    // 활동 목록 가져오기
+    const fetchActivities = async () => {
+        try {
+            setIsLoading(true);
+            const response = await fetch('/api/activity');
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch activities');
+            }
+
+            const result = await response.json();
+            setActivities(result.data || []);
+        } catch (err) {
+            console.error('Error fetching activities:', err);
+            setError(err instanceof Error ? err.message : 'Unknown error');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchActivities();
+    }, []);
+
+    // 권한에 따른 활동 필터링
+    const visibleActivities = useMemo(() => {
+        return activities.filter(activity => {
+            // 임시저장 - 관리자만
+            if (activity.publishStatus === 'draft') {
+                return isAdmin;
+            }
+
+            // 비공개 - 관리자만
+            if (activity.publishStatus === 'private') {
+                return isAdmin;
+            }
+
+            // 공개 - 모두
+            return true;
+        });
+    }, [activities, isAdmin]);
+
+    // 정렬 적용
+    const sortedActivities = useMemo(() => {
+        const sorted = [...visibleActivities];
+        if (sortOrder === 'latest') {
+            // 최신순: 최근 날짜가 먼저
+            sorted.sort((a, b) => {
+                const dateA = new Date(a.activityDate || a.createdAt).getTime();
+                const dateB = new Date(b.activityDate || b.createdAt).getTime();
+                return dateB - dateA;
+            });
+        } else if (sortOrder === 'oldest') {
+            // 오래된순: 오래된 날짜가 먼저
+            sorted.sort((a, b) => {
+                const dateA = new Date(a.activityDate || a.createdAt).getTime();
+                const dateB = new Date(b.activityDate || b.createdAt).getTime();
+                return dateA - dateB;
+            });
+        }
+        return sorted;
+    }, [visibleActivities, sortOrder]);
+
+    // MARK: - 페이지네이션 계산 (정렬된 데이터 기준)
+    const totalPages = Math.ceil(sortedActivities.length / PAGE_SIZE);
+    const items = useMemo(() => {
+        const startIndex = (page - 1) * PAGE_SIZE;
+        return sortedActivities.slice(startIndex, startIndex + PAGE_SIZE);
+    }, [sortedActivities, page]);
+
+    const go = (newPage: number) => {
+        setPage(newPage);
+    };
+
+    // 정렬 변경 시 페이지 리셋
+    useEffect(() => {
+        setPage(1);
+    }, [sortOrder]);
+
+    // 삭제 핸들러
+    const handleDelete = async (id: string) => {
+        if (!confirm('정말 삭제하시겠습니까?')) return;
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert('로그인이 필요합니다');
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/activity/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || '삭제 실패');
+            }
+
+            alert('삭제되었습니다');
+            fetchActivities();
+        } catch (err) {
+            console.error('Delete error:', err);
+            alert(err instanceof Error ? err.message : '삭제 중 오류가 발생했습니다');
+        }
+    };
+
+    // 수정 페이지로 이동
+    const handleEdit = (id: string) => {
+        router.push(`/news/activity/${id}`);
+    };
+
+    // 수정/삭제 권한 확인 (Activity는 authorId가 없으므로 관리자만)
+    const canEdit = () => {
+        return isAdmin;
     };
 
     // === JSX ===
     return (
         <>
-            {/* MARK: - 전체 컨테이너 */}
-            <div className='w-full flex flex-col gap-20'>
-                {/* MARK: - 컨텐츠 영역 */}
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7'>
-                    {items.map((item,_) => (
-                        <div className='overflow-hidden card w-full h-auto'>
-                            {/* MARK: - 썸네일 이미지 */}
-                            <div className='relative aspect-[349/169] mb-4'>
-                                <Image 
-                                    src={item.thumbnail_url}
-                                    alt={"image-alt.png"}
-                                    fill
-                                    className='rounded object-cover'
-                                />
-                            </div>
+            {/* MARK: - 로딩 상태 */}
+            {isLoading && (
+                <GridSkeleton count={6} type="activity" />
+            )}
 
-                            {/* MARK: - 텍스트 */}
-                            <>
-                                <h3 className='mb-4'>{item.title}</h3>
-                                <div className='text-[#414141] text-[11px] text-light'>
-                                    <p className='whitespace-pre-line'>{item.content}</p>
-                                    <p className='block'>{item.date} {item.author}</p>
-                                </div>
-                            </>
-                        </div>
-                    ))}
-
+            {/* MARK: - 에러 상태 */}
+            {!isLoading && error && (
+                <div className="flex items-center justify-center py-20">
+                    <div className="text-red-500 text-16">오류가 발생했습니다: {error}</div>
                 </div>
+            )}
 
-                {/* MARK: - 페이지네이션 + 생성 버튼*/}
-                <footer className='flex justify-center relative'>
-                    <Pagination 
-                        page={page}
-                        totalPages={totalPages}
-                        onChange={go}
-                    />
+            {/* MARK: - 빈 상태 */}
+            {!isLoading && !error && activities.length === 0 && (
+                <>
+                    <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
+                        {/* 아이콘 */}
+                        <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+                                <path
+                                    fill="currentColor"
+                                    d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
+                                />
+                            </svg>
+                        </div>
 
-                    {localStorage.getItem("token") && 
-                        <Button status='create' className='absolute right-0' onClick={() => router.push('/news/activity')}>
-                            <div className='vector-icon'>
-                                <svg xmlns="http://www.w3.org/2000/svg" className='w-full h-full' viewBox="0 0 24 24" fill="none">
-                                    <path d="M15.1476 5.17543L18.8452 8.83261M19.2372 3.91428L20.0861 4.76327C20.8672 5.54432 20.8672 6.81065 20.0861 7.5917L8.85031 18.8275C8.63076 19.0471 8.36311 19.2125 8.06856 19.3107L3.94902 20.6839C3.55814 20.8142 3.18627 20.4423 3.31656 20.0514L4.68974 15.9319C4.78793 15.6373 4.95335 15.3697 5.1729 15.1501L16.4087 3.91427C17.1898 3.13323 18.4561 3.13323 19.2372 3.91428Z" stroke="white" stroke-width="1.25" stroke-linecap="round"/>
-                                </svg>
-                            </div>
-                            <p>글 작성</p>
-                        </Button>
-                    }
-                    
-                </footer>
-            </div>
+                        <h3 className="text-text-default text-18 md:text-20 lg:text-24 text-semibold mb-2">
+                            등록된 활동이 없습니다
+                        </h3>
+                        <p className="text-text-description text-14 md:text-16 text-center">
+                            현재 등록된 활동이 없습니다. 관리자에게 문의하세요.
+                        </p>
+                    </div>
+
+                    {/* 빈 상태에서도 글 작성 버튼 표시 */}
+                    {isAdmin && (
+                        <footer className='flex justify-center relative'>
+                            <Button status="create" className='absolute right-0' onClick={() => router.push('/news/activity')}>
+                                <div className='vector-icon'>
+                                    <svg xmlns="http://www.w3.org/2000/svg" className='w-full h-full' viewBox="0 0 24 24" fill="none">
+                                        <path d="M15.1476 5.17543L18.8452 8.83261M19.2372 3.91428L20.0861 4.76327C20.8672 5.54432 20.8672 6.81065 20.0861 7.5917L8.85031 18.8275C8.63076 19.0471 8.36311 19.2125 8.06856 19.3107L3.94902 20.6839C3.55814 20.8142 3.18627 20.4423 3.31656 20.0514L4.68974 15.9319C4.78793 15.6373 4.95335 15.3697 5.1729 15.1501L16.4087 3.91427C17.1898 3.13323 18.4561 3.13323 19.2372 3.91428Z" stroke="white" strokeWidth="1.25" strokeLinecap="round"/>
+                                    </svg>
+                                </div>
+                                <p>글 작성</p>
+                            </Button>
+                        </footer>
+                    )}
+                </>
+            )}
+
+            {/* MARK: - 전체 컨테이너 */}
+            {!isLoading && !error && visibleActivities.length > 0 && (
+                <>
+                    {/* 정렬 드롭다운 */}
+                    <div className='flex justify-start mb-6'>
+                        <div className='w-[140px]'>
+                            <Dropdown
+                                options={SORT_OPTIONS}
+                                value={sortOrder}
+                                onChange={setSortOrder}
+                            />
+                        </div>
+                    </div>
+
+                    <div className='w-full flex flex-col gap-20'>
+                        {/* MARK: - 컨텐츠 영역 */}
+                        <div className='grid grid-cols-1 sm:grid-cols-3  gap-7'>
+                            {items.map((item) => (
+                                <div key={item.id} className='overflow-hidden card w-full h-auto'>
+                                    {/* MARK: - 썸네일 이미지 */}
+                                    <div className='relative aspect-[349/169] mb-4'>
+                                        <Image
+                                            src={item.mainImageUrl}
+                                            alt={item.title}
+                                            fill
+                                            className='rounded object-cover'
+                                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                            priority={false}
+                                            unoptimized={item.mainImageUrl.includes('s3.amazonaws.com')}
+                                        />
+
+                                        {/* 상태 뱃지 */}
+                                        <div className="absolute top-2 right-2 flex flex-col gap-2">
+                                            {/* 임시저장 뱃지 */}
+                                            {item.publishStatus === 'draft' && (
+                                                <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
+                                                    임시저장
+                                                </span>
+                                            )}
+
+                                            {/* 비공개 뱃지 */}
+                                            {item.publishStatus === 'private' && (
+                                                <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
+                                                    비공개
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* MARK: - 텍스트 */}
+                                    <>
+                                        <h3 className='mb-4'>{item.title}</h3>
+                                        <div className='text-[#414141] text-[11px] text-light mb-4'>
+                                            <p className='whitespace-pre-line line-clamp-3'>{item.content}</p>
+                                            <p className='block mt-2'>{item.activityDate} {item.author}</p>
+                                        </div>
+
+                                        {/* 관리자 버튼 */}
+                                        {canEdit() && (
+                                            <div className="flex gap-2 mt-4">
+                                                <Button
+                                                    status="create"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleEdit(item.id);
+                                                    }}
+                                                    className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
+                                                >
+                                                    수정
+                                                </Button>
+                                                <Button
+                                                    status="cancle"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleDelete(item.id);
+                                                    }}
+                                                    className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
+                                                >
+                                                    삭제
+                                                </Button>
+                                            </div>
+                                        )}
+                                    </>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* MARK: - 페이지네이션 + 생성 버튼*/}
+                        <footer className='flex justify-center relative'>
+                            <Pagination
+                                page={page}
+                                totalPages={totalPages}
+                                onChange={go}
+                            />
+
+                            {isAdmin &&
+                                <Button status='create' className='absolute right-0' onClick={() => router.push('/news/activity')}>
+                                    <div className='vector-icon'>
+                                        <svg xmlns="http://www.w3.org/2000/svg" className='w-full h-full' viewBox="0 0 24 24" fill="none">
+                                            <path d="M15.1476 5.17543L18.8452 8.83261M19.2372 3.91428L20.0861 4.76327C20.8672 5.54432 20.8672 6.81065 20.0861 7.5917L8.85031 18.8275C8.63076 19.0471 8.36311 19.2125 8.06856 19.3107L3.94902 20.6839C3.55814 20.8142 3.18627 20.4423 3.31656 20.0514L4.68974 15.9319C4.78793 15.6373 4.95335 15.3697 5.1729 15.1501L16.4087 3.91427C17.1898 3.13323 18.4561 3.13323 19.2372 3.91428Z" stroke="white" strokeWidth="1.25" strokeLinecap="round"/>
+                                        </svg>
+                                    </div>
+                                    <p>글 작성</p>
+                                </Button>
+                            }
+                        </footer>
+                    </div>
+            </>
+            )}
         </>
     );
 };

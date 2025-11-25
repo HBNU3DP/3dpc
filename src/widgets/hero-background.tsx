@@ -8,6 +8,7 @@ interface HeroBackgroundTextProps {
 };
 
 export function HeroBackground({ title, description}: HeroBackgroundTextProps) {
+    // === JSX ===
     return (
         <>
             <div className='relative h-[40svh] md:h-[50svh] full-bleed'>

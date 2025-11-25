@@ -1,7 +1,7 @@
 'use client'
 
 import { Map, MapMarker } from "react-kakao-maps-sdk";
-import useKakaoLoader from "@/src/shared/lib/use-kakao-loader";
+import useKakaoLoader from "@/shared/lib/use-kakao-loader";
 
 export function KakaoMap() {
     useKakaoLoader();
