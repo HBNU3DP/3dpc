@@ -18,21 +18,18 @@ export interface BaseContent {
   content: string
   authorId: string
   authorName?: string
-  status: 'draft' | 'published' // 임시저장 , 게시
+  publishStatus: 'draft' | 'published' | 'private' // 임시저장 | 공개 게시 | 비공개 게시
   tags: string[]
   viewCount: number
   createdAt: string
   updatedAt: string
   publishedAt?: string
-  isPublic: boolean // NOTE: 공개 vs 비공개
-  isPinned: boolean // NOTE: - 메인 노출 여부
-  isImportant: boolean // NOTE: - 중요 개시물 여부
 }
 
 // 1. 공지사항 타입
 export interface Notice extends Omit<BaseContent, 'tags'> {
   type: 'notice'
-  category: "전체"| '연구활동' | '교육' | '산학협력' | '학술발표'| '장비도입' | '인력양성'
+  category: '연구활동' | '교육' | '산학협력' | '학술발표'| '장비도입' | '인력양성'
   startDate?: string
   endDate?: string
   attachments?: Array<{
@@ -43,9 +40,8 @@ export interface Notice extends Omit<BaseContent, 'tags'> {
   }>
 }
 
-// FIXME: isFeature 삭제(메인 노출 여부 결정하는 필드)
 // 2. 교육 타입
-export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned' | 'isImportant' | 'status'> {
+export interface Education extends Omit<BaseContent, 'authorName'> {
   type: 'education'
   courseId: string
   courseName: string
@@ -55,18 +51,14 @@ export interface Education extends Omit<BaseContent,  'authorName'  | 'isPinned'
   instructor: string
   location: string
   imageUrl?: string
-  publishStatus: 'open' | 'close' | 'archived' // NOTE: 공개, 비공개, 임시저장
-  isFeatured: boolean // NOTE: 메인 노출 = 추천 게시물
   publishDate?: string
 }
 
 // 3. 산업별 적용 사례 타입
-export interface Application extends BaseContent {
+export interface Application extends Omit<BaseContent, 'authorName' | 'viewCount'> {
   type: 'application'
-  industryField: '항공우주' | '자동차' | '의료/바이오' | '소비재' | '에너지' | '전자/반도체'
   introduction: string
   keywords: string[]
-  technology: 'DED' | 'PBF' | 'FDM' | 'SLA' | '위상최적화' | '후처리'
   partner: string
   startDate: string
   endDate: string
@@ -75,25 +67,25 @@ export interface Application extends BaseContent {
 
 // 4. 장비 관리 타입
 export interface Equipment {
+  postId: string // POSTS 테이블 Primary Key
   id: string
   type: 'equipment'
   name: string
   model: string
   manufacturer: string
   description?: string
-  category: '금속프린터' | '폴리머프린터' | '기타'
+  category: 'PBF' | 'DED' | 'PLASTIC' | '설계/해석' | '분석'
   specifications: {
     technology: string
     size: string
     layerThickness: string
     material: string
   }
-  applications: string[]
-  customApplication?: string
   purchaseYear: number
   managerName: string
   managerPhone: string
-  status: '운영중' | '점검중' | '보관중' | '폐기'
+  status: '운영중' | '점검중' | '보관중' | '폐기' // 장비 운영 상태
+  publishStatus: 'draft' | 'published' | 'private' // 게시 상태 (임시저장 | 공개 게시 | 비공개 게시)
   notes?: string
   imageUrl: string
   createdAt: string
@@ -101,21 +93,22 @@ export interface Equipment {
 }
 
 // 5. 언론보도 타입
-export interface Press extends Omit<BaseContent, 'authorId' | 'authorName'  | 'isImportant'> {
+export interface Press extends Omit<BaseContent, 'authorId' | 'authorName'> {
   type: 'press'
   mediaName: string // 언론사
   publishDate: string // 보도일자
-  journalistName?: string // 기자명 
+  journalistName?: string // 기자명
   sourceUrl: string // 원문 링크
   summary: string // 요약 내용
   imageUrl?: string
-  featuredOnHomepage: boolean // NOTE: 상단 고정으로 사용  
   scheduledPublishDate?: string
 }
 
 // 6. 연구실 활동 타입
-export interface Activity extends BaseContent {
+export interface Activity extends Omit<BaseContent, 'content' | 'authorId' | 'authorName' | 'tags' | 'viewCount'> {
+  postId: string // POSTS 테이블 Primary Key
   type: 'activity'
+  content: string // 활동 내용
   author: string
   activityDate: string
   location: string
@@ -124,22 +117,18 @@ export interface Activity extends BaseContent {
 }
 
 // 7. 연구자료 타입
-export interface ResearchMaterial extends BaseContent {
+export interface ResearchMaterial extends Pick<BaseContent, 'id' | 'title' | 'publishStatus' | 'createdAt' | 'updatedAt' | 'publishedAt'> {
   type: 'research'
   materialType: '논문' | '보고서' | '특허' | '기술자료'
   firstAuthor: string
-  coAuthors: string[]
+  coAuthors?: string[]
   publication: string
   publishedDate: string
   summary: string
+  contents?: string;
   doi?: string
   issn?: string
   pageCount?: number
-  researchField: string
-  accessLevel: 'public' | 'internal'
-  priority: 'general' | 'important'
-  industries: string[]
-  technologies: string[]
   relatedProject?: string
   fundingAgency?: string
   resourceLink?: string
