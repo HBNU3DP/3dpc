@@ -1,5 +1,6 @@
 import { Activity } from '@/types/index';
 
+// TITLE: 활동 폼 dto 정의
 
 export interface ActivityFormState {
     author: string;
@@ -8,12 +9,12 @@ export interface ActivityFormState {
     location: string;
     content: string;
 
-    mainImage: string; // 메인 이미지
-    subImages: string[]; // 추가 이미지(limit: 5 )
+    mainImageUrl: string; // 메인 이미지
+    mainImageFile: File | null; // 메인 이미지
+    subImageUrls: string[]; // 추가 이미지(limit: 5 )
+    subImageFiles: File[]
 
-    isPublic: boolean;
-    isImportant: boolean;
-    isPinned: boolean;
+    publishStatus: 'draft' | 'published' | 'private'; // 게시 상태
 }
 
 // MARK: - 초기화
@@ -24,29 +25,29 @@ export const initialActivityFrom: ActivityFormState = {
     location: '',
     content: '',
 
-    mainImage: '',
-    subImages: [],
+    mainImageUrl: '',
+    mainImageFile: null,
+    subImageUrls: [],
+    subImageFiles: [],
 
-    isPublic: true,
-    isImportant: false,
-    isPinned: false,
+    publishStatus: 'published',
 }
 
 
-// MARK: api 필드명으로 변환
+// MARK: - API 필드명으로 변환
 export function toApiPayload(form: ActivityFormState, status: 'draft' | 'published') {
     return {
         type: 'activity' as const,
         author: form.author,
         activityDate: form.date,
         location: form.location,
-        mainImageUrl: form.mainImage,
-        additionalImages: form.subImages,
+        mainImageUrl: form.mainImageUrl,
+        additionalImages: form.subImageUrls,
         status: status
     };
 }
 
-// MARK: 역변환
+// MARK: - 역변환
 export function fromApiPayload(activity: Activity) {
     return {
         author: activity.author,
@@ -55,11 +56,9 @@ export function fromApiPayload(activity: Activity) {
         location: activity.location,
         content: activity.content,
 
-        mainImage: activity.mainImageUrl,
-        subImages: activity.additionalImages,
-        isPublic: activity.isPublic,
-        isImportant: activity.isImportant,
-        isPinned: activity.isPinned
+        mainImageUrl: activity.mainImageUrl,
+        subImageUrls: activity.additionalImages,
+        publishStatus: activity.publishStatus
     };
 }
 

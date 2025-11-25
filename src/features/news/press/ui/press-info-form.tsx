@@ -45,6 +45,7 @@ export function PressInfoForm({ formData, onUpdatedField, maxSizeMB = 10 }: Prop
     });
 
     // MARK: - 파일 저장 핸들러
+    // FIXME: 업로드 핸들러여야함
     function handleFile(files: FileList | null) {
         if (!files || files.length == 0) return ;
 
@@ -127,17 +128,21 @@ export function PressInfoForm({ formData, onUpdatedField, maxSizeMB = 10 }: Prop
                 {/* MARK: 기사 제목 */}
                 <section id='press-title'>
                     <label className='form-label'>기사 제목*</label>
-                    <InputField 
+                    <InputField
                         placeholder='언론보도 기사의 제목을 입력하세요'
+                        value={formData.title}
+                        onChange={(e) => onUpdatedField('title', e.target.value)}
                     />
                 </section>
 
                 {/* MARK: 언론사 + 보도일자*/}
                 <div className='flex gap-[25px]'>
                     <section id='media' className='flex-1'>
-                        <label className='form-label'>언론사</label>
+                        <label className='form-label'>언론사 *</label>
                         <InputField
                             placeholder='언론사를 입력해주세요'
+                            value={formData.mediaName}
+                            onChange={(e) => onUpdatedField('mediaName', e.target.value)}
                         />
                     </section>
 
@@ -153,7 +158,7 @@ export function PressInfoForm({ formData, onUpdatedField, maxSizeMB = 10 }: Prop
                                     <span>
                                         {isDate ? format(isDate,'yyyy-MM-dd') : '연도 - 월 - 일'}
                                     </span>
-                                    
+
                                     <div className="relative aspect-[13.5/15] w-[13.5px]">
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 14 15" fill="none">
                                             <path d="M1.5 15C1.0875 15 0.734375 14.8531 0.440625 14.5594C0.146875 14.2656 0 13.9125 0 13.5V3C0 2.5875 0.146875 2.23438 0.440625 1.94063C0.734375 1.64688 1.0875 1.5 1.5 1.5H2.25V0.75C2.25 0.5375 2.32188 0.359375 2.46563 0.215625C2.60938 0.071875 2.7875 0 3 0C3.2125 0 3.39062 0.071875 3.53438 0.215625C3.67813 0.359375 3.75 0.5375 3.75 0.75V1.5H9.75V0.75C9.75 0.5375 9.82188 0.359375 9.96563 0.215625C10.1094 0.071875 10.2875 0 10.5 0C10.7125 0 10.8906 0.071875 11.0344 0.215625C11.1781 0.359375 11.25 0.5375 11.25 0.75V1.5H12C12.4125 1.5 12.7656 1.64688 13.0594 1.94063C13.3531 2.23438 13.5 2.5875 13.5 3V13.5C13.5 13.9125 13.3531 14.2656 13.0594 14.5594C12.7656 14.8531 12.4125 15 12 15H1.5ZM1.5 13.5H12V6H1.5V13.5Z" fill="#1C1B1F"/>
@@ -182,68 +187,16 @@ export function PressInfoForm({ formData, onUpdatedField, maxSizeMB = 10 }: Prop
                     </section>
                 </div>
 
-                {/* MARK: 기자명  + 원문 링크 */}
-                <div className='flex gap-[25px]'>
-                    <section id='press-journalist' className='flex-1'>
-                        <label className='form-label'>기자명</label>
-                        <InputField 
-                            placeholder='기자 이름을 입력하세요'
-                            value={formData.journalistName}
-                            onChange={(e) => onUpdatedField('journalistName',e.target.value)}
-                        />
-                    </section>
-                    <section id='press-url' className='flex-1'>
-                        <label className='form-label'>원문 링크</label>
-                        <InputField 
-                            placeholder='http://...'
-                            value={formData.originalUrl}
-                            onChange={(e) => onUpdatedField('originalUrl', e.target.value)}
-                        />
-                    </section>
-                </div>
-                
-                {/* MARK: 요약 내용 */}
-                <section id='press-summary'>
-                    <label className='form-label'>요약 내용</label>
-                    <textarea className='input-filed h-[200px] resize-none'>
+                {/* MARK: 원문 링크 */}
+                <section id='press-url'>
+                    <label className='form-label'>원문 링크 *</label>
+                    <InputField
+                        placeholder='http://...'
+                        value={formData.originalUrl}
+                        onChange={(e) => onUpdatedField('originalUrl', e.target.value)}
+                    />
+                </section>
 
-                    </textarea>
-                </section>
-                
-                {/* MARK: 기사 내용 */}
-                <section id='press-content'>
-                    <label className='form-label'>기사 내용 *</label>
-                    <div className='border border-[#DDDDDD] rounded-[9px] overflow-hidden '>
-                        { editor && (
-                            <div className='flex gap-1 p-2 border-b border-[#DDDDDD]'>
-                                <button 
-                                    onClick={() => editor.chain().focus().toggleBold().run()}
-                                    className={`px-3 py-1 rounded font-bold ${editor.isActive('bold') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
-                                >
-                                    B
-                                </button>
-                                <button 
-                                    onClick={() => editor.chain().focus().toggleItalic().run()}
-                                    className={`px-3 py-1 rounded italic ${editor.isActive('italic') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
-                                >
-                                    I
-                                </button>
-                                <button 
-                                    type="button"
-                                    onClick={() => editor.chain().focus().toggleBulletList().run()}
-                                    className={`px-3 py-1 rounded ${editor.isActive('bulletList') ? 'bg-gray-300' : 'hover:bg-gray-200'}`}
-                                >
-                                    •
-                                </button>
-                            </div>
-                        )}
-                        <EditorContent 
-                            editor={editor}
-                            className='p-3 h-[300px] overflow-y-auto prose prose-sm max-w-none [&_.ProseMirror:focus]:outline-none [&_ul]:list-disc [&_ul]:ml-6 [&_ol]:list-decimal [&_ol]:ml-6'
-                        />
-                    </div>
-                </section>
-                
                 {/* MARK: 이미지 업로드 */}
                 <section>
                     <label className='form-label'>이미지 업로드</label>

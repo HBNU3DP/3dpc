@@ -1,9 +1,9 @@
 
 'use client';
 
-import { InputField } from '@/src/shared/ui/input';
+import { InputField } from '@/shared/ui/input';
 import { NoticeFormState } from '../types';
-import Dropdown from '@/shared/ui/dropdown';
+import { Dropdown } from '@/shared/ui/dropdown';
 import { useState, DragEvent, ChangeEvent, useRef } from "react";
 import  Button  from '@/shared/ui/button'; 
 import { Popover } from '@/shared/ui/popover';
@@ -15,13 +15,12 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 
 const categoryOptions = [
-    { value: 'all', label: '전체'},
-    { value: 'research', label: '연구활동'},
-    { value: 'edu', label: '교육'},
-    { value: 'industry', label: '산학협력'},
-    { value: 'academic', label: '학술발표'},
-    { value: 'equipment', label: '장비도입'},
-    { value: 'talent', label: '인력양성'}
+    { value: '연구활동', label: '연구활동'},
+    { value: '교육', label: '교육'},
+    { value: '산학협력', label: '산학협력'},
+    { value: '학술발표', label: '학술발표'},
+    { value: '장비도입', label: '장비도입'},
+    { value: '인력양성', label: '인력양성'}
 ]
 
 const publicOptions = [
@@ -157,8 +156,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                         <label>카테고리</label>
                         <Dropdown
                             options={categoryOptions}
-                            defaultValue='all'
-                            value={formData.category || '전체'}
+                            value={formData.category}
                             onChange={(value) => onUpdatedField('category', value)}
                         />
                     </section>
@@ -167,8 +165,8 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                         <Dropdown
                             options={publicOptions}
                             defaultValue='open'
-                            value={formData.isPublic ? 'open' : 'close'}
-                            onChange={(value) => onUpdatedField('isPublic', value === 'open')}
+                            value={formData.publishStatus === 'published' ? 'open' : 'close'}
+                            onChange={(value) => onUpdatedField('publishStatus', value === 'open' ? 'published' : 'private')}
                         />
                     </section>
                 </div>
@@ -310,7 +308,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                         <PopoverContent>
                             <Calendar
                                 mode='single'
-                                selected={formData.startDate}
+                                selected={formData.startDate ? new Date(formData.startDate) : undefined}
                                 onSelect={(date) => {
                                     onUpdatedField('startDate', date ? format(date, 'yyyy-MM-dd') : '');
                                 }}
@@ -320,7 +318,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                                         backgroundColor: 'transparent',
                                     }
                                 }}
-                                initialFocus />
+                                />
                         </PopoverContent>
                         </Popover>
                     </div>
@@ -349,7 +347,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                         <PopoverContent>
                             <Calendar
                                 mode='single'
-                                selected={formData.endDate}
+                                selected={formData.endDate ? new Date(formData.endDate) : undefined}
                                 onSelect={(date) => {
                                     onUpdatedField('endDate', date ? format(date, 'yyyy-MM-dd') : '');
                                 }}
@@ -359,7 +357,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                                         backgroundColor: 'transparent',
                                     }
                                 }}
-                                initialFocus />
+                                />
                         </PopoverContent>
                         </Popover>
                     </div>

@@ -10,15 +10,12 @@ export interface PressFormState {
     originalUrl: string // 원문 링크
     summary?: string; // 요약 내용
     content?: string; // 기사 내용
-    imageUrl?: string[]; // 이미지 업로드
+    imageUrl?: string; // 이미지 URL
     imageFile: File | null; // 이미지 파일
 
     // MARK: 게시 설정
     tags: string; // 태그
-    isPublic: boolean; // 공개 설정
-    isPinned: boolean; // 매인페이지 노출
-    featuredOnHomepage: boolean; // NOTE: 상단 고정
-    scheduledPublishDate?: string; // 예약 발행 일자
+    publishStatus: 'draft' | 'published' | 'private'; // 게시 상태
 }
 
 export const InitializePressForm:PressFormState = {
@@ -29,19 +26,16 @@ export const InitializePressForm:PressFormState = {
     originalUrl: '',
     summary: '',
     content: '',
-    imageUrl: [],
+    imageUrl: '',
     imageFile: null,
 
     tags: '',
-    isPublic: true,
-    isPinned: false,
-    featuredOnHomepage: false,
-    scheduledPublishDate: '',
+    publishStatus: 'published',
 }
 
 
-// MARK: api 필드로 변경
-export function toApiPayload(form:PressFormState , status: 'draft' | 'published') {
+// MARK: - API 필드명으로 변환
+export function toApiPayload(form:PressFormState) {
     return {
         type: 'press' as const,
         title: form.title,
@@ -52,33 +46,24 @@ export function toApiPayload(form:PressFormState , status: 'draft' | 'published'
         summary: form.summary,
         content: form.content,
         imageUrl: form.imageUrl,
-        featuredOnHomepage: form.featuredOnHomepage,
-        scheduledPublishDate:form.scheduledPublishDate,
-        tags: form.tags.split(','),
-        isPublic: form.isPublic,
-        isPinned: form.isPinned,
-        status: status
+        tags: form.tags.split(',').map(t => t.trim()).filter(t => t),
+        publishStatus: form.publishStatus
     }
 }
 
-
-
-// MARK: 역변환
-export function fromApiPayload(press: Press) {
+// MARK: - 역변환
+export function fromApiPayload(press: Press): PressFormState {
     return {
         title: press.title,
         mediaName: press.mediaName,
         publishDate: press.publishDate,
         journalistName: press.journalistName,
         originalUrl: press.sourceUrl,
-        summary: press.summary,
-        content: press.content,
-        imageUrl: press.imageUrl,
-
-        tags: press.tags.join(','),
-        isPublic: press.isPublic,
-        isPinned: press.isPinned,
-        featuredOnHomepage: press.featuredOnHomepage,
-        scheduledPublishDate: press.scheduledPublishDate,
+        summary: press.summary || '',
+        content: press.content || '',
+        imageUrl: press.imageUrl || '',
+        imageFile: null,
+        tags: press.tags?.join(', ') || '',
+        publishStatus: press.publishStatus
     };
 }

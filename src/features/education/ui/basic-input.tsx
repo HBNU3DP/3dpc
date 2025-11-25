@@ -1,16 +1,16 @@
 
 'use client';
 
-import { InputField } from "@/src/shared/ui/input";
-import { Popover } from "../../../shared/ui/popover";
+import { InputField } from "@/shared/ui/input";
+import { Popover } from "@/shared/ui/popover";
 import { useState, DragEvent, ChangeEvent, useRef } from "react";
 import { format } from "date-fns";
-import { PopoverContent, PopoverTrigger } from "../../../shared/ui/popover";
-import { Calendar } from "../../../shared/ui/calendar";
+import { PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
+import { Calendar } from "@/shared/ui/calendar";
 import { ko } from 'date-fns/locale';
 import  Button  from '@/shared/ui/button';
 import Image from 'next/image';
-import { EducationFormState } from "@/src/features/education/types";
+import { EducationFormState } from "@/features/education/types";
 
 interface Props {
     formData: EducationFormState;
@@ -31,13 +31,17 @@ export default function BasicInput({
     const inputRef = useRef<HTMLInputElement>(null);
     const [isDragging, setIsDragging] = useState<boolean>(false);
 
-    const [imageFile, setImageFile] = useState<File | null>(null);
-    const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+    const [imageFile, setImageFile] = useState<File | null>(formData.imageFile || null);
+    const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(formData.imageUrl || null);
 
     const [isUploading, setIsUploading] = useState<boolean>(false);
 
-    const [startDate, setIstStartDate] = useState<Date | undefined>(undefined);
-    const [endDate, setIsEndDate] = useState<Date | undefined>(undefined);
+    const [startDate, setIstStartDate] = useState<Date | undefined>(
+        formData.startDate ? new Date(formData.startDate) : undefined
+    );
+    const [endDate, setIsEndDate] = useState<Date | undefined>(
+        formData.endDate ? new Date(formData.endDate) : undefined
+    );
     const [startDateOpen, setIstStartDateOpen] = useState<boolean>(false);
     const [endDateOpen, setIstEndDateOpen] = useState<boolean>(false);
 
@@ -248,7 +252,7 @@ export default function BasicInput({
                                     <div className="relative aspect-square w-[100px]">
                                     <Image
                                         src={imagePreviewUrl}
-                                        alt={imageFile?.name}
+                                        alt={imageFile?.name || '교육 이미지'}
                                         fill
                                         className="object-cover"
                                     />

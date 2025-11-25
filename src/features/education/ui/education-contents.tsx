@@ -2,9 +2,8 @@
 'use client';
 
 import { useState } from "react";
-import { InputField } from "@/src/shared/ui/input";
-import { EducationFormState } from "@/src/features/education/types";
-import { keyof } from "typescript";
+import { InputField } from "@/shared/ui/input";
+import { EducationFormState } from "@/features/education/types";
 
 interface Props {
     formData: EducationFormState;

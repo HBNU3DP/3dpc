@@ -3,7 +3,7 @@
 import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/shared/ui/button';
-import { logoutClient } from './logout';
+import { logoutClient } from './types/logout';
 
 interface LogoutButtonProps {
 	redirectTo?: string;

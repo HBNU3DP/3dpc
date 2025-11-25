@@ -2,10 +2,10 @@
 
 import type { ChangeEvent, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { Login } from './types';
+import { Login } from './types/types';
 import { InputField } from '@/shared/ui/input';
-import Button from "@/src/shared/ui/button";
-import { emitAuthChanged } from './logout';
+import Button from "@/shared/ui/button";
+import { emitAuthChanged } from './types/logout';
 
 interface LoginProps {
     formData: Login;

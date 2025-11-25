@@ -31,12 +31,17 @@ export function BasicInput({ formData, onUpdateField}: Props) {
 
                 <section id='activity-title'>
                     <label className="form-label">제목</label>
-                    <InputField placeholder="활동 제목을 입력하세요"/>
+                    <InputField
+                        placeholder="활동 제목을 입력하세요"
+                        value={formData.title}
+                        onChange={(e) => onUpdateField('title', e.target.value)}
+                    />
                 </section>
 
 
                 <div className="grid grid-cols-2 gap-[25px]">
                     <section id='activity-date'>
+                        <label>활동 일시</label>
                         <Popover>
                             <PopoverTrigger asChild>
                                 <button className="relative input-filed flex justify-between items-center">
@@ -49,11 +54,12 @@ export function BasicInput({ formData, onUpdateField}: Props) {
                                         </svg>
                                     </div>
                                 </button>
+                                
                             </PopoverTrigger>
                             <PopoverContent>
-                                <Calendar 
+                                <Calendar
                                     mode="single"
-                                    selected={formData.date}
+                                    selected={formData.date ? new Date(formData.date) : undefined}
                                     onSelect={(date) => {
                                         onUpdateField('date', date ? format(date, 'yyyy-MM-dd') : '');
                                     }}
@@ -63,13 +69,13 @@ export function BasicInput({ formData, onUpdateField}: Props) {
                                             backgroundColor: 'transparent',
                                         }
                                     }}
-                                    initialFocus
                                 />
                             </PopoverContent>
                         </Popover>
                     </section>
 
                     <section id='activity-location' className="flex-1">
+                        <label>활동 장소</label>
                         <InputField
                             placeholder="활동이 진행된 장소를 입력하세요"
                             value={formData.location}
