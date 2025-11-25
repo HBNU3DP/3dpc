@@ -15,6 +15,7 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 
 const categoryOptions = [
+    { value: '전체', label: '전체'},
     { value: '연구활동', label: '연구활동'},
     { value: '교육', label: '교육'},
     { value: '산학협력', label: '산학협력'},

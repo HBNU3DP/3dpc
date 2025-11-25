@@ -53,15 +53,15 @@ export function toApiPayload(form:PressFormState) {
 
 // MARK: - 역변환
 export function fromApiPayload(press: Press): PressFormState {
-    return {
-        title: press.title,
-        mediaName: press.mediaName,
-        publishDate: press.publishDate,
-        journalistName: press.journalistName,
-        originalUrl: press.sourceUrl,
-        summary: press.summary || '',
-        content: press.content || '',
-        imageUrl: press.imageUrl || '',
+	return {
+		title: press.title,
+		mediaName: press.mediaName,
+		publishDate: press.publishDate,
+		journalistName: press.journalistName ?? '',
+		originalUrl: press.sourceUrl,
+		summary: press.summary || '',
+		content: press.content || '',
+		imageUrl: press.imageUrl || '',
         imageFile: null,
         tags: press.tags?.join(', ') || '',
         publishStatus: press.publishStatus

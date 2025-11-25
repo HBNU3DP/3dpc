@@ -1,9 +1,9 @@
 
-import { Notice } from '@/types/index';
+import { Notice, type NoticeCategory } from '@/types/index';
 
 // TITLE: 사용자 기반 공지사항 작성 페이지 dto 정의
 
-export type CategoryType = '연구활동' | '교육' | '산학협력' | '학술발표'| '장비도입' | '인력양성'
+export type CategoryType = NoticeCategory;
 
 export interface NoticeFormState {
     category: CategoryType;

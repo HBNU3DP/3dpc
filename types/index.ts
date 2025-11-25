@@ -27,9 +27,11 @@ export interface BaseContent {
 }
 
 // 1. 공지사항 타입
+export type NoticeCategory = '전체' | '연구활동' | '교육' | '산학협력' | '학술발표' | '장비도입' | '인력양성'
+
 export interface Notice extends Omit<BaseContent, 'tags'> {
   type: 'notice'
-  category: '연구활동' | '교육' | '산학협력' | '학술발표'| '장비도입' | '인력양성'
+  category: NoticeCategory
   startDate?: string
   endDate?: string
   attachments?: Array<{
@@ -206,4 +208,3 @@ export interface SearchFilters {
   author?: string
   tags?: string[]
 }
-

@@ -299,14 +299,14 @@ export function ApplicaionForm({formData, onUpdatedField, maxSizeMB = 10}: Props
                     <div className="flex items-center justify-between border rounded-[10px] border-[#DDDDDD] py-2 px-3">
                         {/* MARK: 이미지 + 파일명 */}
                         <div className="flex gap-3 items-center">
-                            <div className="relative aspect-square w-[100px]">
-                            <Image
-                                src={imagePreviewUrl}
-                                alt={formData.imageFile?.name}
-                                fill
-                                className="object-cover"
-                            />
-                            </div>
+							<div className="relative aspect-square w-[100px]">
+							<Image
+								src={imagePreviewUrl}
+								alt={formData.imageFile?.name ?? '프로젝트 이미지 미리보기'}
+								fill
+								className="object-cover"
+							/>
+							</div>
 
                             <div>
                                 <p>{imageFile?.name}</p>
