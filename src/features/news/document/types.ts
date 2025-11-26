@@ -25,7 +25,7 @@ export interface DocumentFormState {
 }
 
 export const initialDocumentForm: DocumentFormState = {
-    materialType: null,
+    materialType: '논문',
     title: '',
     firstAuthor: '',
     coAuthors: [],
