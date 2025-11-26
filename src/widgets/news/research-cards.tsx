@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Pagination } from "@/shared/ui/pagination";
+import { Dropdown } from "@/shared/ui/dropdown";
 import { GridSkeleton } from "@/shared/ui/skeleton";
 import Button from '@/shared/ui/button';
 import type { ResearchMaterial } from '@/types';
@@ -11,6 +12,12 @@ import { decodeToken } from '@/shared/lib/auth-utils';
 // MARK: - 페이지 컨텐츠 수
 const PAGE_SIZE = 10;
 
+// MARK: - 정렬 옵션
+const SORT_OPTIONS = [
+    { value: 'latest', label: '최신순' },
+    { value: 'oldest', label: '오래된순' }
+];
+
 export function ResearchCards() {
     const router = useRouter();
     const [page, setPage] = useState<number>(1);
@@ -18,6 +25,8 @@ export function ResearchCards() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [userId, setUserId] = useState<string | null>(null);
+    const [sortOrder, setSortOrder] = useState<string>('latest'); // 정렬 순서
 
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
@@ -27,9 +36,11 @@ export function ResearchCards() {
                 const decoded = decodeToken(token);
                 if (decoded) {
                     setIsAdmin(decoded.role === 'admin');
+                    setUserId(decoded.userId);
                 }
             } else {
                 setIsAdmin(false);
+                setUserId(null);
             }
         };
 
@@ -65,9 +76,9 @@ export function ResearchCards() {
     // 권한에 따른 연구자료 필터링
     const visibleMaterials = useMemo(() => {
         return materials.filter(material => {
-            // 임시저장 - 관리자만
+            // 임시저장 - 작성자 본인만
             if (material.publishStatus === 'draft') {
-                return isAdmin;
+                return material.authorId === userId;
             }
 
             // 비공개 - 관리자만
@@ -78,14 +89,24 @@ export function ResearchCards() {
             // 공개 - 모두
             return true;
         });
-    }, [materials, isAdmin]);
+    }, [materials, isAdmin, userId]);
+
+    // 정렬 적용
+    const sortedMaterials = useMemo(() => {
+        const sorted = [...visibleMaterials];
+        if (sortOrder === 'latest') {
+            return sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        } else {
+            return sorted.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+        }
+    }, [visibleMaterials, sortOrder]);
 
     // MARK: - 페이지네이션 계산
-    const totalPages = Math.ceil(visibleMaterials.length / PAGE_SIZE);
+    const totalPages = Math.ceil(sortedMaterials.length / PAGE_SIZE);
     const items = useMemo(() => {
         const startIndex = (page - 1) * PAGE_SIZE;
-        return visibleMaterials.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [visibleMaterials, page]);
+        return sortedMaterials.slice(startIndex, startIndex + PAGE_SIZE);
+    }, [sortedMaterials, page]);
 
     const go = (newPage: number) => {
         setPage(newPage);
@@ -148,7 +169,18 @@ export function ResearchCards() {
 
             {/* MARK: - 연구자료 목록 */}
             {!isLoading && !error && visibleMaterials.length > 0 && (
-                <div className='w-full flex flex-col gap-20'>
+                <div className='w-full flex flex-col'>
+                    {/* 정렬 드롭다운 */}
+                    <div className="flex gap-4 items-center mb-6">
+                        <div className='w-[140px]'>
+                            <Dropdown
+                                options={SORT_OPTIONS}
+                                value={sortOrder}
+                                onChange={(value) => setSortOrder(value)}
+                            />
+                        </div>
+                    </div>
+
                     {/* 연구자료 카드 */}
                     <div className="w-full flex gap-[30px]">
                         {/* 연구논문 섹션 */}
@@ -197,6 +229,7 @@ export function ResearchCards() {
                                                 <div className='text-[13px] text-[#6B7280] space-y-0.5'>
                                                     <p>{paper.publication}, {new Date(paper.publishedDate).getFullYear()}</p>
                                                     <p>{paper.firstAuthor}</p>
+                                                    <p className='text-[12px] text-[#9CA3AF]'>등록일: {new Date(paper.createdAt).toLocaleDateString('ko-KR')}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -264,6 +297,7 @@ export function ResearchCards() {
                                                 <div className='text-[13px] text-[#6B7280] space-y-0.5'>
                                                     <p>{patent.publication}, {new Date(patent.publishedDate).getFullYear()}</p>
                                                     <p>{patent.firstAuthor}</p>
+                                                    <p className='text-[12px] text-[#9CA3AF]'>등록일: {new Date(patent.createdAt).toLocaleDateString('ko-KR')}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -279,15 +313,16 @@ export function ResearchCards() {
                         </section>
                     </div>
 
-                    {/* MARK: - 페이지네이션 + 생성 버튼*/}
-                    <footer className='flex justify-center relative'>
-                        <Pagination
-                            page={page}
-                            totalPages={totalPages}
-                            onChange={go}
-                        />
+                    {/* 페이지네이션 */}
+                    {totalPages > 0 && (
+                        <div className="flex justify-center mt-8">
+                            <Pagination page={page} totalPages={totalPages} onChange={go} />
+                        </div>
+                    )}
 
-                        {isAdmin &&
+                    {/* 글 작성 버튼 */}
+                    {isAdmin && (
+                        <footer className='flex justify-center relative mt-8'>
                             <Button status='create' className='absolute right-0' onClick={() => router.push('/news/document')}>
                                 <div className='vector-icon'>
                                     <svg xmlns="http://www.w3.org/2000/svg" className='w-full h-full' viewBox="0 0 24 24" fill="none">
@@ -296,8 +331,8 @@ export function ResearchCards() {
                                 </div>
                                 <p>글 작성</p>
                             </Button>
-                        }
-                    </footer>
+                        </footer>
+                    )}
                 </div>
             )}
         </>
