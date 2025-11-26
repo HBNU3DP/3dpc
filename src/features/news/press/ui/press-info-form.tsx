@@ -7,8 +7,6 @@ import { Calendar } from '@/shared/ui/calendar';
 import { useState, DragEvent, ChangeEvent, useRef } from "react";
 import { format } from "date-fns";
 import { ko } from 'date-fns/locale';
-import { useEditor, EditorContent } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit';
 import  Button   from '@/shared/ui/button';
 import Image from 'next/image';
 
@@ -31,18 +29,6 @@ export function PressInfoForm({ formData, onUpdatedField, maxSizeMB = 10 }: Prop
 
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
-
-
-    const editor = useEditor({
-        extensions: [
-            StarterKit,
-        ],
-        content: formData.content,
-        immediatelyRender: false,
-        onUpdate: ({ editor }) => {
-            onUpdatedField('content', editor.getHTML());
-        },
-    });
 
     // MARK: - 파일 저장 핸들러
     // FIXME: 업로드 핸들러여야함
