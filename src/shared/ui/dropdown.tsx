@@ -19,10 +19,9 @@ interface DropdownProps {
 
 export function Dropdown({options, value, defaultValue, placeholder, onChange, className=''} : DropdownProps) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    const [internalValue, setInternalValue] = useState<string>(defaultValue || '');
-    const currentValue = value !== undefined && value !== null ? value : internalValue; // null 처리
+    const [internalValue, setInternalValue] = useState<string>(defaultValue || options[0]?.value || '');
+    const currentValue = value !== undefined && value !== null ? value : internalValue;
     const selectedOption = options.find(opt => opt.value === currentValue);
-    const displayOption = selectedOption || options.find(opt => opt.value === defaultValue);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
 
@@ -53,15 +52,18 @@ export function Dropdown({options, value, defaultValue, placeholder, onChange, c
         onChange?.(optionValue);
         setIsOpen(false);
     }
+
+    // === JSX ===
     return (
         <>
             <div className='relative' ref={dropdownRef}>
                 <button
+                    type="button"
                     onClick={() => setIsOpen(!isOpen)}
                     className="w-full flex items-center justify-between input-filed rounded-[9px] focus:outline-none focus:ring-1 focus:ring-[#039CB9] transition-colors"
                 >
-                    <p className={!selectedOption && !displayOption ? 'text-[#979797]' : ''}>
-                        {displayOption?.label || selectedOption?.label || placeholder || '선택하세요'}
+                    <p className={!selectedOption ? 'text-[#979797]' : ''}>
+                        {selectedOption?.label || placeholder || '선택하세요'}
                     </p>
                     <div className='aspect-[11/6] w-[11px]'>
                         <svg xmlns="http://www.w3.org/2000/svg" className='object-cover' viewBox="0 0 11 6" fill="none">
