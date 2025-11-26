@@ -27,13 +27,16 @@ export default function PressCreate() {
             alert('제목을 입력해주세요');
             return false;
         }
+        if (!formData.mediaName.trim()) {
+            alert('언론사를 입력해주세요');
+            return false;
+        }
         if (!formData.publishDate.trim()) {
             alert('보도일자를 지정해주세요');
             return false;
         }
-
-        if (!formData.content?.trim()) {
-            alert('기사 내용을 입력해주세요');
+        if (!formData.originalUrl.trim()) {
+            alert('원문 링크를 입력해주세요');
             return false;
         }
         return true;
