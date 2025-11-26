@@ -63,12 +63,12 @@ export function LoginForm({ formData, onUpdateField}: LoginProps) {
 		await handleLogin();
 	}
 
-
+	// === JSX ===
 	return (
 		<>
 			<form className="form-section w-full" onSubmit={handleSubmit}>
 				<h1>로그인</h1>
-				
+
 				<section className="login-id">
 					<InputField
 						placeholder="아이디를 입력해주세요"
@@ -87,8 +87,14 @@ export function LoginForm({ formData, onUpdateField}: LoginProps) {
                     />
                 </section>
 
-				<footer className="flex justify-end">
-					<Button 
+				<footer className="flex justify-between items-center">
+					<a
+						href="/register"
+						className="text-14 text-text-description hover:text-text-point transition-colors"
+					>
+						회원가입
+					</a>
+					<Button
 						status="create"
 						type="submit"
 						className="py-[12px] px-[40px]">
