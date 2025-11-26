@@ -68,8 +68,32 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
         });
     }, [activities, isAdmin]);
 
+    // 빈 상태 처리
+    if (visibleActivities.length === 0) {
+        return (
+            <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
+                <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+                        <path
+                            fill="currentColor"
+                            d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
+                        />
+                    </svg>
+                </div>
+                <h3 className="text-text-default text-18 md:text-20 lg:text-24 text-semibold mb-2">
+                    등록된 활동이 없습니다
+                </h3>
+                <p className="text-text-description text-14 md:text-16 text-center">
+                    현재 등록된 활동이 없습니다.
+                </p>
+            </div>
+        );
+    }
+
     // 캐러셀을 위해 데이터 4번 복제
     const DATAS = [...visibleActivities, ...visibleActivities, ...visibleActivities, ...visibleActivities];
+
+    // === JSX ===
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}

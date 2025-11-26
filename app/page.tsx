@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { PartnersLogoSlider } from '@/shared/ui/partners-logo-slider';
 import { ActivityCard } from '@/widgets/home/activity-card';
 import { FlipCard } from '@/widgets/home/technology-card';
@@ -7,9 +8,38 @@ import { InstanceSlider } from '@/widgets/home/instance-slider';
 import { AchivementCards } from '@/widgets/home/achivements-card';
 import { Container } from '@/shared/ui/container';
 import { KakaoMap } from '@/widgets/introduce/kakao-maps';
+import type { Notice } from '@/types';
 
 
 export default function Home() {
+	const [notices, setNotices] = useState<Notice[]>([]);
+	const [isLoading, setIsLoading] = useState(true);
+
+	useEffect(() => {
+		const fetchNotices = async () => {
+			try {
+				const response = await fetch('/api/notices');
+				const result = await response.json();
+				if (result.success) {
+					const sortedNotices = (result.data || [])
+						.filter((notice: Notice) => notice.publishStatus === 'published')
+						.sort((a: Notice, b: Notice) => {
+							const dateA = new Date(a.publishedAt || a.createdAt).getTime();
+							const dateB = new Date(b.publishedAt || b.createdAt).getTime();
+							return dateB - dateA;
+						})
+						.slice(0, 3);
+					setNotices(sortedNotices);
+				}
+			} catch (err) {
+				console.error('Error fetching notices:', err);
+			} finally {
+				setIsLoading(false);
+			}
+		};
+
+		fetchNotices();
+	}, []);
 	return (
 		<>
 			{/* MARK: - 전체 컨테이너 */}
@@ -119,13 +149,64 @@ export default function Home() {
 				</div>
 
 				{/* MARK: - 뉴스 */}
-				<>
-					<div className='flex-1 flex-col justify-start'>
-						<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>NEWS</span>
-						<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default'>공지사항</h1>
-						
+				<div className='flex-1 flex-col'>
+					<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>NEWS</span>
+					<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default mb-4'>공지사항</h1>
+
+					<div className='flex justify-end items-center mb-6'>
+						<a href='/news' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
+							<p className='font-[400] text-[#9F9F9F] text-[15px]'>전체보기</p>
+							<div className='aspect-square max-w-[18px]'>
+								<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 18 18" fill="none">
+									<path d="M6.48076 12.9598L10.8008 8.63984L6.48076 4.31984" stroke="#9F9F9F" strokeWidth="1.44" strokeLinecap="round" strokeLinejoin="round"/>
+								</svg>
+							</div>
+						</a>
 					</div>
-				</>
+
+					{isLoading ? (
+						<div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+							{Array.from({ length: 3 }).map((_, index) => (
+								<div key={index} className="animate-pulse">
+									<div className="h-6 w-3/4 bg-gray-200 rounded mb-3"></div>
+									<div className="h-4 w-1/2 bg-gray-200 rounded"></div>
+								</div>
+							))}
+						</div>
+					) : notices.length === 0 ? (
+						<div className="flex flex-col items-center justify-center py-10 md:py-14 lg:py-16">
+							<div className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4 text-[#DDDDDD]">
+								<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+									<path
+										fill="currentColor"
+										d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
+									/>
+								</svg>
+							</div>
+							<h3 className="text-text-default text-16 md:text-18 lg:text-20 text-semibold mb-1">
+								등록된 공지사항이 없습니다
+							</h3>
+							<p className="text-text-description text-12 md:text-14 text-center">
+								현재 등록된 공지사항이 없습니다.
+							</p>
+						</div>
+					) : (
+						<div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+							{notices.map((notice) => (
+								<a
+									key={notice.id}
+									href={`/news/notice/${notice.id}`}
+									className='flex flex-col gap-[11px] cursor-pointer hover:opacity-70 transition-opacity'
+								>
+									<h1 className='line-clamp-2 text-text-default text-16 font-semibold'>{notice.title}</h1>
+									<p className='text-[#C7C7C7] font-[300] text-[11px]'>
+										{new Date(notice.publishedAt || notice.createdAt).toLocaleDateString('ko-KR')}
+									</p>
+								</a>
+							))}
+						</div>
+					)}
+				</div>
 
 				<div className='mb-12 text-center'>
 					<span className='text-text-point mb-3 text-semibold text-28 lg:text-32 xl:36'>협력사 바로가기</span>
