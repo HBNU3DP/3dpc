@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 type HistoryEvent = { date: string; text: string };
 type HistoryItem = { year: string; events: HistoryEvent[]; };
 
@@ -85,6 +87,150 @@ interface HistorySliderProps {
 }
 
 export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
+    const [currentPage, setCurrentPage] = useState(0);
+
+    // 모바일: 수평 타임라인 + 전체 연혁 카드
+	if (mobile) {
+		const totalSlides = HISTORY_ITEMS.length;
+		const lastSlideIndex = Math.max(totalSlides - 1, 0);
+
+		const handleNext = () => setCurrentPage(prev => Math.min(prev + 1, lastSlideIndex));
+		const handlePrev = () => setCurrentPage(prev => Math.max(prev - 1, 0));
+
+		return (
+			<div className="w-full py-8">
+				{/* 타임라인 (카드 밖) - 슬라이드 */}
+				<div className="relative px-4 pt-8 pb-6 mb-8 overflow-hidden">
+					{/* 슬라이딩 타임라인 */}
+					<div
+						className="flex transition-all duration-700 ease-in-out"
+						style={{ transform: `translateX(-${currentPage * 100}%)` }}
+					>
+						{HISTORY_ITEMS.map((item, idx) => (
+							<div
+								key={idx}
+								className="flex-[0_0_100%] flex justify-center px-3"
+							>
+								<div className="relative flex flex-col items-center w-full max-w-[320px]">
+									{/* 좌측 레일 */}
+									{idx > 0 && (
+										<div className="absolute top-[6px] right-1/2 w-[200px] h-px bg-[#039CB9]/60" />
+									)}
+
+									{/* 우측 레일 */}
+									{idx < HISTORY_ITEMS.length - 1 && (
+										<div className="absolute top-[6px] left-1/2 w-[200px] h-px bg-[#039CB9]/60" />
+									)}
+
+									{/* 노드 */}
+									<div
+										className={`relative z-10 flex items-center justify-center ${
+											idx > 0 && idx < HISTORY_ITEMS.length - 1 ? 'rounded-full ring-4 ring-primary-400/40' : ''
+										}`}
+									>
+										<div className="relative flex items-center justify-center">
+											<div
+												className={`rounded-full ${
+													idx === 0 || idx === HISTORY_ITEMS.length - 1
+														? 'w-5 h-5 bg-[#039CB9] border-2 border-white shadow-md'
+														: 'w-4 h-4 bg-primary-500'
+												}`}
+											/>
+											<div
+												className={`absolute -top-1 -left-1 rounded-full animate-ping ${
+													idx === 0 || idx === HISTORY_ITEMS.length - 1
+														? 'w-7 h-7 bg-[#039CB9]/20'
+														: 'w-6 h-6 bg-primary-500/20'
+												}`}
+											/>
+										</div>
+									</div>
+
+									{/* 연도 */}
+									<span className="mt-3 text-[#039CB9] font-bold text-20">
+										{item.year}
+									</span>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+
+				{/* 카드 컨테이너 - 고정 높이, 슬라이드 */}
+				<div className="relative h-[400px] overflow-hidden px-4">
+					{/* 슬라이드 트랙 */}
+					<div
+						className="flex h-full transition-all duration-700 ease-in-out"
+						style={{ transform: `translateX(-${currentPage * 100}%)` }}
+					>
+						{HISTORY_ITEMS.map((item, idx) => (
+							<div
+								key={idx}
+								className="flex-[0_0_100%] h-full flex justify-center px-3"
+							>
+								{/* 카드 */}
+								<div className="w-full max-w-[340px] h-full border border-[#DDDDDD] rounded-lg p-5 bg-white shadow-sm flex flex-col">
+									{/* 이벤트 목록 - 스크롤 가능 */}
+									<div className="flex-1 overflow-y-auto pr-2">
+										<ul className="space-y-3">
+											{item.events.map((event, i) => (
+												<li key={i} className="flex gap-2 text-[13px] text-[#374151]">
+													<span className="text-[#039CB9] font-semibold shrink-0">{event.date}</span>
+													<span className="text-regular leading-relaxed">{event.text}</span>
+												</li>
+											))}
+										</ul>
+									</div>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+
+				{/* 화살표 네비게이션 */}
+				<div className="flex justify-center items-center gap-4 mt-6">
+					{/* 이전 버튼 */}
+					<button
+						onClick={handlePrev}
+						disabled={currentPage === 0}
+						className={`p-2 transition-all duration-200 ${currentPage === 0 ? 'opacity-30 cursor-not-allowed' : 'opacity-100 hover:scale-110'}`}
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+							<path d="M15 18L9 12L15 6" stroke="#039CB9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+						</svg>
+					</button>
+
+					{/* 페이지 인디케이터 */}
+					<div className="flex gap-2">
+						{HISTORY_ITEMS.map((_, idx) => (
+							<button
+								key={idx}
+								onClick={() => setCurrentPage(idx)}
+								className={`h-2 rounded-full transition-all duration-300 ${
+									idx === currentPage
+										? 'bg-[#039CB9] w-6'
+										: 'bg-[#039CB9]/30 w-2 hover:bg-[#039CB9]/50'
+								}`}
+							/>
+						))}
+					</div>
+
+					{/* 다음 버튼 */}
+					<button
+						onClick={handleNext}
+						disabled={currentPage === lastSlideIndex}
+						className={`p-2 transition-all duration-200 ${currentPage === lastSlideIndex ? 'opacity-30 cursor-not-allowed' : 'opacity-100 hover:scale-110'}`}
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+							<path d="M9 18L15 12L9 6" stroke="#039CB9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+						</svg>
+					</button>
+				</div>
+			</div>
+		);
+	}
+
+    // 데스크톱: 기존 타임라인
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
@@ -94,13 +240,13 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                     {/* MARK: - 스크롤 컨텐츠 */}
                     <ul
                         className="flex flex-col transform-gpu will-change-transform gap-4 animate-scroll-up"
-                        style={{['--scroll-duration' as any]:  `${ mobile ? 100 : speed }s`, }}
+                        style={{['--scroll-duration' as any]:  `${speed}s`, }}
                     >
                         {TRACK.map((sec,idx) => {
                             const isDup = idx >= HISTORY_ITEMS.length;
                             const leftSide = (idx % HISTORY_ITEMS.length) % 2 === 0;
                             return (
-                                <li aria-hidden={isDup} className="grid grid-cols-[1fr_24px_1fr] items-center gap-4 py-3">
+                                <li key={`${sec.year}-${idx}`} aria-hidden={isDup} className="grid grid-cols-[1fr_24px_1fr] items-center gap-4 py-3">
 
                                     {/* MARK: - 좌측 */}
                                     <div className={`relative ${leftSide ? '' : 'opacity-0'}`}>
@@ -111,7 +257,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                                                     {/* MARK: 날짜(mm/dd) + 텍스트 */}
                                                     <ul>
                                                         { sec.events.map((ev, i) => (
-                                                            <li className="history-slider-contents">{ev.text} {ev.date}</li>
+                                                            <li key={i} className="history-slider-contents">{ev.text} {ev.date}</li>
                                                         ))}
                                                     </ul>
                                                     {/* MARK: 연도 */}
@@ -135,11 +281,11 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                                                     <span className="history-slider-year pr-0 pl-1 lg:pl-2">{sec.year}</span>
                                                     <ul>
                                                         { sec.events.map((ev, i) => (
-                                                            <li className="history-slider-contents">{ev.date} {ev.text}</li>
+                                                            <li key={i} className="history-slider-contents">{ev.date} {ev.text}</li>
                                                         ))}
                                                     </ul>
-                                                    
-                                                    
+
+
                                                 </div>
 
                                             </>
