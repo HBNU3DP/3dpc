@@ -17,6 +17,7 @@ export function PressCards() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [userId, setUserId] = useState<string | null>(null);
 
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
@@ -26,9 +27,11 @@ export function PressCards() {
                 const decoded = decodeToken(token);
                 if (decoded) {
                     setIsAdmin(decoded.role === 'admin');
+                    setUserId(decoded.userId);
                 }
             } else {
                 setIsAdmin(false);
+                setUserId(null);
             }
         };
 
@@ -64,9 +67,9 @@ export function PressCards() {
     // 권한에 따른 언론보도 필터링
     const visiblePress = useMemo(() => {
         return pressList.filter(press => {
-            // 임시저장 - 관리자만
+            // 임시저장 - 작성자 본인만
             if (press.publishStatus === 'draft') {
-                return isAdmin;
+                return press.authorId === userId;
             }
 
             // 비공개 - 관리자만
@@ -77,7 +80,7 @@ export function PressCards() {
             // 공개 - 모두
             return true;
         });
-    }, [pressList, isAdmin]);
+    }, [pressList, isAdmin, userId]);
 
     // MARK: - 페이지네이션 계산
     const totalPages = Math.ceil(visiblePress.length / PAGE_SIZE);
@@ -95,8 +98,26 @@ export function PressCards() {
         <>
             {/* MARK: - 로딩 상태 */}
             {isLoading && (
-                <div className="flex items-center justify-center py-20">
-                    <div className="text-text-description text-16">언론보도를 불러오는 중...</div>
+                <div className='grid grid-cols-2 gap-[26px]'>
+                    {[...Array(6)].map((_, index) => (
+                        <div key={index} className='flex border border-[#E5E7EB] px-4 py-3 rounded-[10px] gap-4 animate-pulse'>
+                            {/* 이미지 스켈레톤 */}
+                            <div className='w-[120px] h-[120px] bg-gray-200 rounded-[8px]' />
+
+                            {/* 내용 스켈레톤 */}
+                            <div className='flex flex-col flex-1 justify-between'>
+                                <div>
+                                    <div className='flex gap-2 items-center mb-2'>
+                                        <div className='w-16 h-6 bg-gray-200 rounded-[2px]' />
+                                        <div className='w-20 h-4 bg-gray-200 rounded' />
+                                    </div>
+                                    <div className='w-full h-5 bg-gray-200 rounded mb-2' />
+                                    <div className='w-3/4 h-5 bg-gray-200 rounded' />
+                                </div>
+                                <div className='w-1/2 h-4 bg-gray-200 rounded' />
+                            </div>
+                        </div>
+                    ))}
                 </div>
             )}
 
@@ -152,18 +173,62 @@ export function PressCards() {
                 <>
                     <div className='grid grid-cols-2 gap-[26px]'>
                         {items.map((press) => (
-                            <div key={press.id} className='flex border border-[#1A7AA4] px-4 py-3 rounded-[10px] gap-4 relative'>
-                                {/* 상태 뱃지 */}
-                                <div className="absolute top-2 right-2 flex flex-col gap-2">
-                                    {press.publishStatus === 'draft' && (
-                                        <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
-                                            임시저장
-                                        </span>
-                                    )}
-                                    {press.publishStatus === 'private' && (
-                                        <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
-                                            비공개
-                                        </span>
+                            <div
+                                key={press.id}
+                                className='flex border border-[#1A7AA4] px-4 py-3 rounded-[10px] gap-4 relative'
+                            >
+                                {/* 상태 뱃지 + 삭제 버튼 */}
+                                <div className="absolute top-2 right-2 flex flex-col gap-2 items-end">
+                                    <div className="flex gap-2">
+                                        {press.publishStatus === 'draft' && (
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
+                                                임시저장
+                                            </span>
+                                        )}
+                                        {press.publishStatus === 'private' && (
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
+                                                비공개
+                                            </span>
+                                        )}
+                                    </div>
+                                    {/* 삭제 버튼 */}
+                                    {isAdmin && (
+                                        <button
+                                            onClick={async (e) => {
+                                                e.stopPropagation();
+                                                if (!confirm('정말 삭제하시겠습니까?')) return;
+
+                                                try {
+                                                    const token = localStorage.getItem('token');
+                                                    if (!token) {
+                                                        alert('로그인이 필요합니다');
+                                                        return;
+                                                    }
+
+                                                    const response = await fetch(`/api/press/${press.id}`, {
+                                                        method: 'DELETE',
+                                                        headers: {
+                                                            'Authorization': `Bearer ${token}`
+                                                        }
+                                                    });
+
+                                                    if (!response.ok) {
+                                                        const errorData = await response.json();
+                                                        throw new Error(errorData.error || '삭제 실패');
+                                                    }
+
+                                                    alert('삭제되었습니다');
+                                                    fetchPress(); // 목록 새로고침
+                                                } catch (err) {
+                                                    alert(err instanceof Error ? err.message : '삭제 중 오류가 발생했습니다');
+                                                }
+                                            }}
+                                            className="aspect-square w-[24px] hover:opacity-70 transition-opacity"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 24 24">
+                                                <path fill="none" stroke="#979797" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 6L6 18M6 6l12 12" />
+                                            </svg>
+                                        </button>
                                     )}
                                 </div>
 
@@ -202,15 +267,18 @@ export function PressCards() {
                                         <h1 className='text-[#1A7AA4] font-[700] text-[16px] mb-1 line-clamp-2'>{press.title}</h1>
                                     </div>
 
-                                    {press.sourceUrl && (
+                                    {press.sourceUrl ? (
                                         <a
                                             href={press.sourceUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className='text-[#4B5563] font-[400] text-[14px] hover:underline truncate'
+                                            onClick={(e) => e.stopPropagation()}
                                         >
-                                            {press.sourceUrl}
+                                            원문 보기 →
                                         </a>
+                                    ) : (
+                                        <p className='text-[#9CA3AF] font-[400] text-[14px]'>원문 링크 없음</p>
                                     )}
                                 </div>
                             </div>

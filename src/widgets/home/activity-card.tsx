@@ -13,6 +13,7 @@ interface ActivityCardProps {
 export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
     const [activities, setActivities] = useState<Activity[]>([]);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [userId, setUserId] = useState<string | null>(null);
 
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
@@ -22,9 +23,11 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                 const decoded = decodeToken(token);
                 if (decoded) {
                     setIsAdmin(decoded.role === 'admin');
+                    setUserId(decoded.userId);
                 }
             } else {
                 setIsAdmin(false);
+                setUserId(null);
             }
         };
 
@@ -53,9 +56,9 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
     // 권한에 따른 활동 필터링
     const visibleActivities = useMemo(() => {
         return activities.filter(activity => {
-            // 임시저장 - 관리자만
+            // 임시저장 - 작성자 본인만
             if (activity.publishStatus === 'draft') {
-                return isAdmin;
+                return activity.authorId === userId;
             }
 
             // 비공개 - 관리자만
@@ -66,7 +69,7 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
             // 공개 - 모두
             return true;
         });
-    }, [activities, isAdmin]);
+    }, [activities, isAdmin, userId]);
 
     // 빈 상태 처리
     if (visibleActivities.length === 0) {

@@ -828,23 +828,24 @@ export const pressService = {
 
 // 6. 연구실 활동 관리
 export const activityService = {
-  // 활동 생성
-  async create(data: Partial<Activity>): Promise<Activity> {
-    const now = new Date().toISOString()
-    const id = data.id || require('uuid').v4()
+	// 활동 생성
+	async create(data: Partial<Activity>, authorId: string): Promise<Activity> {
+		const now = new Date().toISOString()
+		const id = data.id || require('uuid').v4()
 
-    const activity: Activity = {
-      postId: id,
-      id,
-      type: 'activity',
-      title: data.title!,
-      content: data.content || '',
-      author: data.author!,
-      activityDate: data.activityDate!,
-      location: data.location!,
-      mainImageUrl: data.mainImageUrl!,
-      additionalImages: data.additionalImages || [],
-      publishStatus: data.publishStatus || 'published',
+		const activity: Activity = {
+			postId: id,
+			id,
+			type: 'activity',
+			title: data.title!,
+			content: data.content || '',
+			author: data.author!,
+			authorId,
+			activityDate: data.activityDate!,
+			location: data.location!,
+			mainImageUrl: data.mainImageUrl!,
+			additionalImages: data.additionalImages || [],
+			publishStatus: data.publishStatus || 'published',
       createdAt: now,
       updatedAt: now,
       publishedAt: data.publishStatus === 'published' ? now : undefined,
@@ -1254,22 +1255,22 @@ export const postService = {
   async create(data: any, authorId: string): Promise<Post> {
     const type = data.type || 'notice'
 
-    switch (type) {
-      case 'notice':
-        return await noticeService.create(data, authorId)
-      case 'education':
-        return await educationService.create(data, authorId)
-      case 'application':
-        return await applicationService.create(data, authorId)
-      case 'press':
-        return await pressService.create(data, authorId)
-      case 'activity':
-        return await activityService.create(data)
-      case 'research':
-        return await researchService.create(data, authorId)
-      default:
-        throw new Error(`Unsupported post type: ${type}`)
-    }
+		switch (type) {
+			case 'notice':
+				return await noticeService.create(data, authorId)
+			case 'education':
+				return await educationService.create(data, authorId)
+			case 'application':
+				return await applicationService.create(data, authorId)
+			case 'press':
+				return await pressService.create(data, authorId)
+			case 'activity':
+				return await activityService.create(data, authorId)
+			case 'research':
+				return await researchService.create(data, authorId)
+			default:
+				throw new Error(`Unsupported post type: ${type}`)
+		}
   },
 
   // 게시물 수정

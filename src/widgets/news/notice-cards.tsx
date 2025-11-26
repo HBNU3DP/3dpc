@@ -37,6 +37,7 @@ export function NoticeCards() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [userId, setUserId] = useState<string | null>(null);
     const [sortOrder, setSortOrder] = useState<string>('latest'); // 정렬 순서
     const [selectedCategory, setSelectedCategory] = useState<string>('all'); // 카테고리 필터
 
@@ -48,9 +49,11 @@ export function NoticeCards() {
                 const decoded = decodeToken(token);
                 if (decoded) {
                     setIsAdmin(decoded.role === 'admin');
+                    setUserId(decoded.userId);
                 }
             } else {
                 setIsAdmin(false);
+                setUserId(null);
             }
         };
 
@@ -89,9 +92,9 @@ export function NoticeCards() {
         now.setHours(0, 0, 0, 0); // 시간 제거하고 날짜만 비교
 
         return notices.filter(notice => {
-            // 임시저장 - 관리자만
+            // 임시저장 - 작성자 본인만
             if (notice.publishStatus === 'draft') {
-                return isAdmin;
+                return notice.authorId === userId;
             }
 
             // 비공개 - 관리자만
@@ -115,20 +118,14 @@ export function NoticeCards() {
             // 공개 - 모두
             return true;
         });
-    }, [notices, isAdmin]);
+    }, [notices, isAdmin, userId]);
 
     // 카테고리 필터링
     const categoryFilteredNotices = useMemo(() => {
         if (selectedCategory === 'all') {
             return visibleNotices;
         }
-        return visibleNotices.filter(notice => {
-            // "전체" 카테고리로 저장된 공지사항도 모든 필터에서 표시
-            if (notice.category === '전체' || !notice.category) {
-                return true;
-            }
-            return notice.category === selectedCategory;
-        });
+        return visibleNotices.filter(notice => notice.category === selectedCategory);
     }, [visibleNotices, selectedCategory]);
 
     // 정렬 적용
@@ -234,7 +231,10 @@ export function NoticeCards() {
                                 <Dropdown
                                     options={CATEGORY_OPTIONS}
                                     value={selectedCategory}
-                                    onChange={setSelectedCategory}
+                                    onChange={(value) => {
+                                        console.log('카테고리 변경:', value);
+                                        setSelectedCategory(value);
+                                    }}
                                     placeholder="카테고리 선택"
                                 />
                             </div>
@@ -245,12 +245,34 @@ export function NoticeCards() {
                             <Dropdown
                                 options={SORT_OPTIONS}
                                 value={sortOrder}
-                                onChange={setSortOrder}
+                                onChange={(value) => {
+                                    console.log('정렬 변경:', value);
+                                    setSortOrder(value);
+                                }}
                             />
                         </div>
                     </div>
 
-                    <div className='grid grid-cols-3 gap-[49px]'>
+                    {/* MARK: - 필터링 결과 없음 */}
+                    {items.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
+                            <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+                                    <path
+                                        fill="currentColor"
+                                        d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
+                                    />
+                                </svg>
+                            </div>
+                            <h3 className="text-text-default text-18 md:text-20 lg:text-24 text-semibold mb-2">
+                                해당 카테고리에 공지사항이 없습니다
+                            </h3>
+                            <p className="text-text-description text-14 md:text-16 text-center">
+                                선택한 카테고리에 등록된 공지사항이 없습니다.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className='grid grid-cols-3 gap-[49px]'>
                         {items.map((notice) => (
                             <div
                                 key={notice.id}
@@ -318,7 +340,8 @@ export function NoticeCards() {
                                 </div>
                             </div>
                         ))}
-                    </div>
+                        </div>
+                    )}
 
                     {/* 페이지네이션 */}
                     {totalPages > 0 && (

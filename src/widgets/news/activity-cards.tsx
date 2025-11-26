@@ -26,6 +26,7 @@ export function ActivityCards() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
+    const [userId, setUserId] = useState<string | null>(null);
     const [sortOrder, setSortOrder] = useState<string>('latest'); // 정렬 순서
 
     // 토큰 확인 및 사용자 정보 추출
@@ -36,9 +37,11 @@ export function ActivityCards() {
                 const decoded = decodeToken(token);
                 if (decoded) {
                     setIsAdmin(decoded.role === 'admin');
+                    setUserId(decoded.userId);
                 }
             } else {
                 setIsAdmin(false);
+                setUserId(null);
             }
         };
 
@@ -74,9 +77,9 @@ export function ActivityCards() {
     // 권한에 따른 활동 필터링
     const visibleActivities = useMemo(() => {
         return activities.filter(activity => {
-            // 임시저장 - 관리자만
+            // 임시저장 - 작성자 본인만
             if (activity.publishStatus === 'draft') {
-                return isAdmin;
+                return activity.authorId === userId;
             }
 
             // 비공개 - 관리자만
@@ -87,7 +90,7 @@ export function ActivityCards() {
             // 공개 - 모두
             return true;
         });
-    }, [activities, isAdmin]);
+    }, [activities, isAdmin, userId]);
 
     // 정렬 적용
     const sortedActivities = useMemo(() => {

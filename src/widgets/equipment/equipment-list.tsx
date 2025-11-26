@@ -29,6 +29,7 @@ export function EquipmentList() {
 	const [page, setPage] = useState<number>(1);
 	const [hasToken, setHasToken] = useState(false);
 	const [isAdmin, setIsAdmin] = useState(false);
+	const [userId, setUserId] = useState<string | null>(null);
 	const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
 	// 토큰 확인 및 사용자 정보 추출
@@ -41,9 +42,11 @@ export function EquipmentList() {
 				const decoded = decodeToken(token);
 				if (decoded) {
 					setIsAdmin(decoded.role === 'admin');
+					setUserId(decoded.userId);
 				}
 			} else {
 				setIsAdmin(false);
+				setUserId(null);
 			}
 		};
 
@@ -79,9 +82,9 @@ export function EquipmentList() {
 	// 권한에 따른 장비 필터링
 	const visibleEquipments = useMemo(() => {
 		return equipments.filter(equipment => {
-			// 임시저장 - 관리자만 (Equipment는 authorId가 없으므로 관리자만 볼 수 있음)
+			// 임시저장 - 작성자 본인만
 			if (equipment.publishStatus === 'draft') {
-				return isAdmin;
+				return equipment.authorId === userId;
 			}
 
 			// 비공개 - 관리자(로그인한 사용자)만
@@ -92,7 +95,7 @@ export function EquipmentList() {
 			// 공개 - 모두
 			return true;
 		});
-	}, [equipments, isAdmin]);
+	}, [equipments, isAdmin, userId]);
 
 	// 카테고리 필터링된 장비 목록
 	const filteredEquipments = useMemo(() => {
