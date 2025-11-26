@@ -202,8 +202,8 @@ body {
     @apply
     relative aspect-[253/189] w-full
     min-h-[170px]
-    md:w-[210px] md:aspect-auto
-    lg:min-w-[253px] lg:min-h-[189px]
+    md:w-[210px] md:h-[157px]
+    lg:w-[253px] lg:h-[189px]
   }
 
   .footer-title {
