@@ -1,17 +1,25 @@
 'use client';
 
-import { useCallback, useState } from "react";
-import { useRouter } from "next/router";
+import { useCallback, useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Container } from '@/shared/ui/container';
 import { LoginForm } from '@/features/auth/login-form';
 import { Login, initialLoginState } from '@/features/auth/types/types';
-
-
-
-
+import { getValidToken } from '@/shared/lib/auth-utils';
 
 export default function LoginPage() {
+    const router = useRouter();
     const [formData, setFormData] = useState<Login>(initialLoginState);
+
+    // 로그인 상태 체크
+    useEffect(() => {
+        const token = getValidToken();
+        if (token) {
+            // 이미 로그인된 상태면 홈으로 리다이렉트
+            router.push('/');
+        }
+    }, [router]);
+
     const updateFormField = useCallback((field: keyof Login, value: string) => {
         setFormData(prev => ({
             ...prev,
