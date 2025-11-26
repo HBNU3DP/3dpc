@@ -8,7 +8,7 @@ import { KakaoMap } from '@/widgets/introduce/kakao-maps';
 import { useMediaQuery } from '@/shared/lib/use-media-query';
 
 export default function Intro() {
-	const isMobile = useMediaQuery('(min-width: 600px)');
+	const isMobile = useMediaQuery('(max-width: 600px)');
 
     return (
         <>
@@ -76,7 +76,7 @@ export default function Intro() {
                     <h1 className='section-title-ko'>연혁</h1>
                     <p className='text-[#9F9F9F] text-regular'>History & Milestones</p>
                     
-                    <HistorySlider speed={55} mobile={ isMobile === false} />
+                    <HistorySlider speed={55} mobile={isMobile === true} />
                 </div>
 
                 {/* MARK: - 조직 및 구성원 */}

@@ -23,7 +23,7 @@ export default function Equipment() {
                 </div>
 
                 {/* MARK: - FACILITY */}
-                <div className="my-14">
+                <div className="mt-14">
                     <span className='section-title-en'>FACILITY</span>
                     <h1 className="section-title-ko">연구 및 실험 시설</h1>
                     <p className="section-description mb-12.5">체계적인 연구개발을 위한 전문 시설 운영</p>
