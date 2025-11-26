@@ -3,6 +3,10 @@ import { applicationService } from '@/lib/db-domain'
 import { verifyToken } from '@/lib/auth-middleware'
 import type { Application } from '@/types'
 
+// 동적 렌더링 강제 (캐싱 방지)
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 // GET: 산업별 적용 사례 목록 조회
 export async function GET(request: NextRequest) {
   try {

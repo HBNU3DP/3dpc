@@ -3,6 +3,10 @@ import { activityService } from '@/lib/db-domain'
 import { verifyToken } from '@/lib/auth-middleware'
 import type { Activity } from '@/types'
 
+// 동적 렌더링 강제 (캐싱 방지)
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 // GET: 활동 목록 조회
 export async function GET(request: NextRequest) {
   try {

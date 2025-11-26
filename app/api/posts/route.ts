@@ -3,6 +3,10 @@ import { postService } from '@/lib/db-domain'
 import { verifyToken } from '@/lib/auth-middleware'
 import type { Post } from '@/types'
 
+// 동적 렌더링 강제 (캐싱 방지)
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)

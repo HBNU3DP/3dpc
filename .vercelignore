@@ -1,0 +1,11 @@
+# Vercel ignore file
+node_modules
+.next
+.git
+.DS_Store
+*.log
+.env.local
+.vscode
+.idea
+dummy
+
