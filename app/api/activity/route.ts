@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     }
 
     console.log('Creating activity with data:', JSON.stringify(data, null, 2))
-    const activity = await activityService.create(data)
+		const activity = await activityService.create(data, decoded.userId)
     console.log('Activity created successfully:', activity.id)
 
     return NextResponse.json({
@@ -72,4 +72,3 @@ export async function POST(request: NextRequest) {
     )
   }
 }
-

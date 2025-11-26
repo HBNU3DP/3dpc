@@ -89,7 +89,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const activity = await activityService.create(data)
+		const activity = await activityService.create(data, decoded.userId)
 
     return NextResponse.json({
       success: true,
