@@ -88,6 +88,7 @@ export interface Equipment {
   managerPhone: string
   status: '운영중' | '점검중' | '보관중' | '폐기' // 장비 운영 상태
   publishStatus: 'draft' | 'published' | 'private' // 게시 상태 (임시저장 | 공개 게시 | 비공개 게시)
+  authorId: string // 작성자 ID
   notes?: string
   imageUrl: string
   createdAt: string
@@ -95,7 +96,7 @@ export interface Equipment {
 }
 
 // 5. 언론보도 타입
-export interface Press extends Omit<BaseContent, 'authorId' | 'authorName'> {
+export interface Press extends Omit<BaseContent, 'authorName'> {
   type: 'press'
   mediaName: string // 언론사
   publishDate: string // 보도일자
@@ -107,7 +108,7 @@ export interface Press extends Omit<BaseContent, 'authorId' | 'authorName'> {
 }
 
 // 6. 연구실 활동 타입
-export interface Activity extends Omit<BaseContent, 'content' | 'authorId' | 'authorName' | 'tags' | 'viewCount'> {
+export interface Activity extends Omit<BaseContent, 'content' | 'authorName' | 'tags' | 'viewCount'> {
   postId: string // POSTS 테이블 Primary Key
   type: 'activity'
   content: string // 활동 내용
@@ -119,7 +120,7 @@ export interface Activity extends Omit<BaseContent, 'content' | 'authorId' | 'au
 }
 
 // 7. 연구자료 타입
-export interface ResearchMaterial extends Pick<BaseContent, 'id' | 'title' | 'publishStatus' | 'createdAt' | 'updatedAt' | 'publishedAt'> {
+export interface ResearchMaterial extends Pick<BaseContent, 'id' | 'title' | 'publishStatus' | 'authorId' | 'createdAt' | 'updatedAt' | 'publishedAt'> {
   type: 'research'
   materialType: '논문' | '보고서' | '특허' | '기술자료'
   firstAuthor: string
