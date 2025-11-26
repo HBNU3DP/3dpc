@@ -148,8 +148,15 @@ export function ApplicationCards() {
 
 	if (isLoading) {
 		return (
-			<div className="flex justify-center items-center py-20">
-				<p className="text-[#9F9F9F]">로딩 중...</p>
+			<div className="grid grid-cols-1 sm:grid-cols-3 gap-7">
+				{Array.from({ length: 9 }).map((_, index) => (
+					<div key={index} className="card animate-pulse">
+						<div className="relative aspect-[355/200] mb-4 bg-gray-200 rounded"></div>
+						<div className="h-6 w-3/4 bg-gray-200 rounded mb-3"></div>
+						<div className="h-4 w-full bg-gray-200 rounded mb-2"></div>
+						<div className="h-4 w-5/6 bg-gray-200 rounded"></div>
+					</div>
+				))}
 			</div>
 		);
 	}
@@ -164,24 +171,42 @@ export function ApplicationCards() {
 
 	if (applications.length === 0) {
 		return (
-			<div className="flex flex-col items-center justify-center py-20">
-				<p className="text-[#9F9F9F] mb-8">등록된 적용 사례가 없습니다</p>
+			<>
+				<div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
+					<div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
+						<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+							<path
+								fill="currentColor"
+								d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
+							/>
+						</svg>
+					</div>
+					<h3 className="text-text-default text-18 md:text-20 lg:text-24 text-semibold mb-2">
+						등록된 적용 사례가 없습니다
+					</h3>
+					<p className="text-text-description text-14 md:text-16 text-center">
+						현재 등록된 적용 사례가 없습니다.
+					</p>
+				</div>
+
 				{hasToken && (
-					<Button status="create" onClick={() => router.push('/solution/application')}>
-						<div className="vector-icon">
-							<svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 24 24" fill="none">
-								<path
-									d="M15.1476 5.17543L18.8452 8.83261M19.2372 3.91428L20.0861 4.76327C20.8672 5.54432 20.8672 6.81065 20.0861 7.5917L8.85031 18.8275C8.63076 19.0471 8.36311 19.2125 8.06856 19.3107L3.94902 20.6839C3.55814 20.8142 3.18627 20.4423 3.31656 20.0514L4.68974 15.9319C4.78793 15.6373 4.95335 15.3697 5.1729 15.1501L16.4087 3.91427C17.1898 3.13323 18.4561 3.13323 19.2372 3.91428Z"
-									stroke="white"
-									strokeWidth="1.25"
-									strokeLinecap="round"
-								/>
-							</svg>
-						</div>
-						<p>글 작성</p>
-					</Button>
+					<footer className='flex justify-center relative'>
+						<Button status="create" className='absolute right-0' onClick={() => router.push('/solution/application')}>
+							<div className="vector-icon">
+								<svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 24 24" fill="none">
+									<path
+										d="M15.1476 5.17543L18.8452 8.83261M19.2372 3.91428L20.0861 4.76327C20.8672 5.54432 20.8672 6.81065 20.0861 7.5917L8.85031 18.8275C8.63076 19.0471 8.36311 19.2125 8.06856 19.3107L3.94902 20.6839C3.55814 20.8142 3.18627 20.4423 3.31656 20.0514L4.68974 15.9319C4.78793 15.6373 4.95335 15.3697 5.1729 15.1501L16.4087 3.91427C17.1898 3.13323 18.4561 3.13323 19.2372 3.91428Z"
+										stroke="white"
+										strokeWidth="1.25"
+										strokeLinecap="round"
+									/>
+								</svg>
+							</div>
+							<p>글 작성</p>
+						</Button>
+					</footer>
 				)}
-			</div>
+			</>
 		);
 	}
 
