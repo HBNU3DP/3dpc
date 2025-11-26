@@ -84,7 +84,20 @@ export function DefaultInfo({ formData, onUpdatedField }: Props) {
                             placeholder='공저자 이름 (쉼표로 구분)'
                             value={formData.coAuthors?.join(', ') || ''}
                             onChange={(e) => {
-                                const authors = e.target.value.split(',').map(s => s.trim()).filter(s => s);
+                                const value = e.target.value;
+                                // 입력값을 ", "로 분리 (표시 형식과 동일하게)
+                                const authors = value.split(', ');
+                                onUpdatedField('coAuthors', authors);
+                            }}
+                            onBlur={(e) => {
+                                // blur 시점에 trim 처리하여 정리
+                                const value = e.target.value;
+                                if (!value.trim()) {
+                                    onUpdatedField('coAuthors', []);
+                                    return;
+                                }
+                                // 쉼표 기준으로 분리하고 trim
+                                const authors = value.split(',').map(s => s.trim()).filter(s => s);
                                 onUpdatedField('coAuthors', authors);
                             }}
                         />
