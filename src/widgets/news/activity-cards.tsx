@@ -55,40 +55,37 @@ export function ActivityCards() {
         setIsLoading(true);
         setError(null);
 
-        const endpoints = ['/api/activity', '/api/activities?status=published'];
+        try {
+            setIsLoading(true);
+            setError(null);
 
-        for (const endpoint of endpoints) {
-            try {
-                const response = await fetch(endpoint, { cache: 'no-store' });
+            const response = await fetch('/api/activities?status=published', { cache: 'no-store' });
 
-                if (!response.ok) {
-                    console.warn(`Activity fetch failed at ${endpoint}:`, response.status);
-                    continue;
-                }
-
-                const result = await response.json();
-                const list = Array.isArray(result.data)
-                    ? result.data
-                    : Array.isArray(result.items)
-                        ? result.items
-                        : Array.isArray(result?.data?.items)
-                            ? result.data.items
-                            : null;
-
-                if (list) {
-                    setActivities(list);
-                    setIsLoading(false);
-                    return;
-                }
-            } catch (err) {
-                console.warn(`Activity fetch error at ${endpoint}:`, err);
-                continue;
+            if (!response.ok) {
+                throw new Error('Failed to fetch activities');
             }
-        }
 
-        setActivities([]);
-        setIsLoading(false);
-        setError('활동 데이터를 불러오지 못했습니다');
+            const result = await response.json();
+            const list = Array.isArray(result.data)
+                ? result.data
+                : Array.isArray(result.items)
+                    ? result.items
+                    : Array.isArray(result?.data?.items)
+                        ? result.data.items
+                        : null;
+
+            if (list) {
+                setActivities(list);
+            } else {
+                setActivities([]);
+            }
+        } catch (err) {
+            console.error('Error fetching activities:', err);
+            setError(err instanceof Error ? err.message : 'Unknown error');
+            setActivities([]);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     useEffect(() => {
@@ -99,12 +96,11 @@ export function ActivityCards() {
     const visibleActivities = useMemo(() => {
         return activities.filter((activity) => {
             if (activity.publishStatus === 'draft') {
-                if (isAdmin) return true;
-                return activity.authorId === userId;
+                return isAdmin;
             }
 
             if (activity.publishStatus === 'private') {
-                return isAdmin;
+                return false;
             }
 
             return true;
