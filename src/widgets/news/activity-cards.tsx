@@ -52,27 +52,43 @@ export function ActivityCards() {
 
     // 활동 목록 가져오기
     const fetchActivities = async () => {
-        try {
-            setIsLoading(true);
-            const response = await fetch('/api/activity', { cache: 'no-store' });
+        setIsLoading(true);
+        setError(null);
 
-            if (!response.ok) {
-                throw new Error('Failed to fetch activities');
-            }
+        const endpoints = ['/api/activity', '/api/activities?status=published'];
 
-            const result = await response.json();
-            if (Array.isArray(result.data)) {
-                setActivities(result.data);
-            } else {
-                setActivities([]);
-                console.warn('Unexpected activity payload shape:', result);
+        for (const endpoint of endpoints) {
+            try {
+                const response = await fetch(endpoint, { cache: 'no-store' });
+
+                if (!response.ok) {
+                    console.warn(`Activity fetch failed at ${endpoint}:`, response.status);
+                    continue;
+                }
+
+                const result = await response.json();
+                const list = Array.isArray(result.data)
+                    ? result.data
+                    : Array.isArray(result.items)
+                        ? result.items
+                        : Array.isArray(result?.data?.items)
+                            ? result.data.items
+                            : null;
+
+                if (list) {
+                    setActivities(list);
+                    setIsLoading(false);
+                    return;
+                }
+            } catch (err) {
+                console.warn(`Activity fetch error at ${endpoint}:`, err);
+                continue;
             }
-        } catch (err) {
-            console.error('Error fetching activities:', err);
-            setError(err instanceof Error ? err.message : 'Unknown error');
-        } finally {
-            setIsLoading(false);
         }
+
+        setActivities([]);
+        setIsLoading(false);
+        setError('활동 데이터를 불러오지 못했습니다');
     };
 
     useEffect(() => {
