@@ -5,10 +5,10 @@ import { PartnersLogoSlider } from '@/shared/ui/partners-logo-slider';
 import { ActivityCard } from '@/widgets/home/activity-card';
 import { FlipCard } from '@/widgets/home/technology-card';
 import { InstanceSlider } from '@/widgets/home/instance-slider';
-import { AchivementCards } from '@/widgets/home/achivements-card';
 import { Container } from '@/shared/ui/container';
-import { KakaoMap } from '@/widgets/introduce/kakao-maps';
+import { EquipmentCountWidget } from '@/widgets/equipment/equipment-count';
 import type { Notice } from '@/types';
+
 
 
 export default function Home() {
@@ -66,9 +66,9 @@ export default function Home() {
 					{/* MARK: - 텍스트 */}
 					<div className='absolute inset-0 z-10 text-white flex flex-col items-start justify-center text-start md:gap-1 lg:gap-5'>
 						<Container className='text-10 md:text-12 lg:text-15 text-white text-default'>
-							<p>한밭대학교 3D프린팅 사업단</p>
+							<p>한밭대학교 스마트 3D프린팅 연구소</p>
 							<h1 className='text-extrabold text-30 md:text-35 lg:text-45 leading-tight'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
-							<p>미래 제조 기술의 혁신을 한밭대학교 3D프린팅 사업단이 함께합니다</p>
+							<p>미래 제조 기술의 혁신을 한밭대학교 스마트 3D프린팅 연구소가 함께합니다</p>
 						</Container>
 					</div>
 				</div>
@@ -144,7 +144,7 @@ export default function Home() {
 					<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>ACHIEVEMENT</span>
 					<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default'>숫자로 보는 성과</h1>
 					<p className='text-text-description text-light mb-13 text-18 lg:text-20 xl:text-22'>지속적인 성장과 혁신의 결과</p>
-					<AchivementCards />
+					<EquipmentCountWidget />
 
 				</div>
 
