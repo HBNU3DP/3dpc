@@ -1121,8 +1121,10 @@ export const projectService = {
   // 프로젝트 생성
   async create(data: Partial<Project>): Promise<Project> {
     const now = new Date().toISOString()
+    const id = data.id || require('uuid').v4()
     const project = {
-      id: data.id || require('uuid').v4(),
+      postId: data.postId || id,
+      id,
       type: 'project',
       title: data.title || '',
       fundingAgency: data.fundingAgency || '',
@@ -1172,6 +1174,64 @@ export const projectService = {
 
     const result = await dynamoDb.send(new ScanCommand(params))
     return result.Items as Project[]
+  },
+
+  async getById(id: string): Promise<Project | null> {
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id }
+    }
+
+    const result = await dynamoDb.send(new GetCommand(params))
+    return result.Item as Project || null
+  },
+
+  async update(id: string, data: Partial<Project>): Promise<Project> {
+    const updateExpressions: string[] = []
+    const expressionAttributeNames: Record<string, string> = {}
+    const expressionAttributeValues: Record<string, any> = {}
+
+    Object.entries(data).forEach(([key, value]) => {
+      if (
+        value === undefined ||
+        value === null ||
+        key === 'id' ||
+        key === 'postId' ||
+        key === 'type' ||
+        key === 'createdAt'
+      ) {
+        return
+      }
+
+      updateExpressions.push(`#${key} = :${key}`)
+      expressionAttributeNames[`#${key}`] = key
+      expressionAttributeValues[`:${key}`] = value
+    })
+
+    updateExpressions.push('#updatedAt = :updatedAt')
+    expressionAttributeNames['#updatedAt'] = 'updatedAt'
+    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
+
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id },
+      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
+      ExpressionAttributeNames: expressionAttributeNames,
+      ExpressionAttributeValues: expressionAttributeValues,
+      ReturnValues: ReturnValue.ALL_NEW
+    }
+
+    const result = await dynamoDb.send(new UpdateCommand(params))
+    return result.Attributes as Project
+  },
+
+  async delete(id: string): Promise<void> {
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id }
+    }
+
+    await dynamoDb.send(new DeleteCommand(params))
   },
 
   // 상태별 프로젝트 조회

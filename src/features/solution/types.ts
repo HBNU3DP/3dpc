@@ -1,4 +1,4 @@
-import { Application } from '@/types/index';
+import type { Application, Project } from '@/types/index';
 
 // TITLE: 산학협력 신청 폼 dto 정의
 
@@ -70,3 +70,72 @@ export function fromApiPayload(application: Application): ApplicaionFormState {
 }
 
 export const initialApplicationFormState = InitializeApplicationForm;
+
+// TITLE: 주요 R&D 프로젝트 폼 dto 정의
+
+export interface ProjectFormState {
+	title: string;
+	fundingAgency: string;
+	startYear: string;
+	endYear: string;
+	totalBudget: string;
+	status: Project['status'];
+	description: string;
+	coreTechnologies: string;
+	applications: string;
+	developedMaterials: string;
+}
+
+export const initialProjectFormState: ProjectFormState = {
+	title: '',
+	fundingAgency: '',
+	startYear: '',
+	endYear: '',
+	totalBudget: '',
+	status: '진행중',
+	description: '',
+	coreTechnologies: '',
+	applications: '',
+	developedMaterials: '',
+};
+
+export function projectToApiPayload(form: ProjectFormState) {
+	const parseList = (value: string) =>
+		value
+			.split(',')
+			.map((item) => item.trim())
+			.filter(Boolean);
+
+	const nowYear = new Date().getFullYear();
+	const startYear = Number.parseInt(form.startYear, 10);
+	const endYear = Number.parseInt(form.endYear, 10);
+
+	return {
+		type: 'project' as const,
+		title: form.title.trim(),
+		fundingAgency: form.fundingAgency.trim(),
+		startYear: Number.isNaN(startYear) ? nowYear : startYear,
+		endYear: Number.isNaN(endYear) ? nowYear : endYear,
+		totalBudget: form.totalBudget.trim() || '0',
+		description: form.description.trim(),
+		status: form.status,
+		coreTechnologies: parseList(form.coreTechnologies),
+		applications: parseList(form.applications),
+		developedMaterials: parseList(form.developedMaterials),
+	};
+}
+
+export function projectFromApi(project: Project): ProjectFormState {
+	return {
+		title: project.title,
+		fundingAgency: project.fundingAgency,
+		startYear: project.startYear ? String(project.startYear) : '',
+		endYear: project.endYear ? String(project.endYear) : '',
+		totalBudget: project.totalBudget && project.totalBudget !== '0' ? project.totalBudget : '',
+		status: project.status,
+		description: project.description ?? '',
+		coreTechnologies: (project.coreTechnologies || []).join(', '),
+		applications: (project.applications || []).join(', '),
+		developedMaterials: (project.developedMaterials || []).join(', '),
+	};
+}
