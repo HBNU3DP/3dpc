@@ -1,17 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import { format } from 'date-fns';
-import { ko } from 'date-fns/locale';
-import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
-import { Calendar } from '@/shared/ui/calendar';
+import { useState, useEffect } from 'react';
 import { DocumentFormState } from '../types';
 import { Dropdown } from '@/shared/ui/dropdown';
 import { InputField } from '@/shared/ui/input';
 
 const docomentType = [
     { value: '논문', label: '논문' },
-    { value: '특허', label: '특허'}
+    { value: '특허', label: '특허' }
 ]
 
 const publicOptions = [
@@ -25,9 +21,58 @@ interface Props {
 }
 
 export function DefaultInfo({ formData, onUpdatedField }: Props) {
-    const [publishDate, setPublishDate] = useState<Date | undefined>(
-        formData.publishedDate ? new Date(formData.publishedDate) : undefined
-    ); // 발행일 상태
+    // 연도와 월을 별도 관리
+    const [year, setYear] = useState<number>(() => {
+        if (formData.publishedDate) {
+            return new Date(formData.publishedDate).getFullYear();
+        }
+        return new Date().getFullYear();
+    });
+
+    const [month, setMonth] = useState<number>(() => {
+        if (formData.publishedDate) {
+            return new Date(formData.publishedDate).getMonth() + 1; // 0-based to 1-based
+        }
+        return new Date().getMonth() + 1;
+    });
+
+    // 연도 옵션 생성 (현재 연도부터 과거 10년)
+    const currentYear = new Date().getFullYear();
+    const yearOptions = Array.from({ length: 11 }, (_, i) => {
+        const y = currentYear - i; // 현재 연도부터 과거로
+        return { value: y.toString(), label: y.toString() };
+    });
+
+    // 월 옵션 생성
+    const monthOptions = Array.from({ length: 12 }, (_, i) => {
+        const m = i + 1;
+        return { value: m.toString(), label: m.toString().padStart(2, '0') };
+    });
+
+
+    const handleYearChange = (value: string) => {
+        const newYear = parseInt(value);
+        setYear(newYear);
+        // yyyy-MM-01 형식으로 저장
+        const dateString = `${newYear}-${month.toString().padStart(2, '0')}-01`;
+        onUpdatedField('publishedDate', dateString);
+    };
+
+    const handleMonthChange = (value: string) => {
+        const newMonth = parseInt(value);
+        setMonth(newMonth);
+        // yyyy-MM-01 형식으로 저장
+        const dateString = `${year}-${newMonth.toString().padStart(2, '0')}-01`;
+        onUpdatedField('publishedDate', dateString);
+    };
+
+    
+    useEffect(() => {
+        if (!formData.publishedDate) {
+            const dateString = `${year}-${month.toString().padStart(2, '0')}-01`;
+            onUpdatedField('publishedDate', dateString);
+        }
+    }, []); 
 
     return (
         <>
@@ -104,42 +149,28 @@ export function DefaultInfo({ formData, onUpdatedField }: Props) {
                     </div>
                 </section>
 
+                {/* MARK: - 발행일 및 학술지 */}
                 <section id="doc-info-publish" className="w-full flex gap-[25px]">
                     <div className='flex-1'>
                         <label>자료 발행일 *</label>
-                        <Popover>
-                            <PopoverTrigger asChild>
-                                <button className="relative input-filed flex justify-between items-center">
-                                    <span>
-                                        {publishDate ? format(publishDate, 'yyyy-MM-dd') : '연도 - 월 - 일'}
-                                    </span>
-
-                                    <div className="relative aspect-[13.5/15] w-[13.5px]">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 14 15" fill="none">
-                                            <path d="M12.25 1.5H11.375V0.625C11.375 0.458333 11.3177 0.317708 11.2031 0.203125C11.0885 0.0885417 10.9479 0.03125 10.7812 0.03125C10.6146 0.03125 10.474 0.0885417 10.3594 0.203125C10.2448 0.317708 10.1875 0.458333 10.1875 0.625V1.5H3.0625V0.625C3.0625 0.458333 3.00521 0.317708 2.89062 0.203125C2.77604 0.0885417 2.63542 0.03125 2.46875 0.03125C2.30208 0.03125 2.16146 0.0885417 2.04688 0.203125C1.93229 0.317708 1.875 0.458333 1.875 0.625V1.5H1C0.729167 1.5 0.494792 1.59896 0.296875 1.79688C0.0989583 1.99479 0 2.22917 0 2.5V13.5C0 13.7708 0.0989583 14.0052 0.296875 14.2031C0.494792 14.401 0.729167 14.5 1 14.5H12.25C12.5208 14.5 12.7552 14.401 12.9531 14.2031C13.151 14.0052 13.25 13.7708 13.25 13.5V2.5C13.25 2.22917 13.151 1.99479 12.9531 1.79688C12.7552 1.59896 12.5208 1.5 12.25 1.5ZM12.0625 13.3125H1.1875V5.5H12.0625V13.3125Z" fill="#1C1B1F"/>
-                                        </svg>
-                                    </div>
-                                </button>
-                            </PopoverTrigger>
-
-                            <PopoverContent className='w-auto p-0' align='start'>
-                                <Calendar
-                                    mode='single'
-                                    selected={publishDate}
-                                    onSelect={(date) => {
-                                        setPublishDate(date);
-                                        onUpdatedField('publishedDate', date ? format(date, 'yyyy-MM-dd') : '');
-                                    }}
-                                    locale={ko}
-                                    modifiersStyles={{
-                                        today: {
-                                            backgroundColor: 'transparent',
-                                        }
-                                    }}
-                                    initialFocus
+                        <div className="flex gap-2">
+                            <div className="flex-1">
+                                <Dropdown
+                                    options={yearOptions}
+                                    value={year.toString()}
+                                    placeholder="연도"
+                                    onChange={handleYearChange}
                                 />
-                            </PopoverContent>
-                        </Popover>
+                            </div>
+                            <div className="flex-1">
+                                <Dropdown
+                                    options={monthOptions}
+                                    value={month.toString()}
+                                    placeholder="월"
+                                    onChange={handleMonthChange}
+                                />
+                            </div>
+                        </div>
                     </div>
 
                     <div className='flex-1'>
