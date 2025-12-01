@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import type { KeyboardEvent, MouseEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import type { Equipment } from '@/types';
@@ -17,7 +18,7 @@ const CATEGORIES = [
 	{ value: 'PBF', label: 'PBF' },
 	{ value: 'DED', label: 'DED' },
 	{ value: 'PLASTIC', label: 'PLASTIC' },
-	{ value: '설계/해석', label: '설계/해석' },
+	{ value: '설계/해석', label: '분석시험평가' },
 	{ value: '분석', label: '분석' },
 ] as const;
 
@@ -120,6 +121,17 @@ export function EquipmentList() {
 	// 권한 확인
 	const canEdit = () => {
 		return isAdmin;
+	};
+
+	const openDetail = (id: string) => {
+		router.push(`/equipment/${id}`);
+	};
+
+	const handleCardKeyDown = (event: KeyboardEvent<HTMLDivElement>, id: string) => {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			openDetail(id);
+		}
 	};
 
 	// 수정 핸들러
@@ -243,7 +255,15 @@ export function EquipmentList() {
 				<>
 					<div className="grid grid-cols-1 sm:grid-cols-3 gap-7">
 						{paginatedEquipments.map((equipment) => (
-							<div key={equipment.id} className="card overflow-hidden">
+							<div
+								key={equipment.id}
+								className="card overflow-hidden cursor-pointer transition hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+								role="button"
+								tabIndex={0}
+								onClick={() => openDetail(equipment.id)}
+								onKeyDown={(event) => handleCardKeyDown(event, equipment.id)}
+								aria-label={`${equipment.name} 상세 정보 보기`}
+							>
 								{/* 장비 이미지 */}
 								<div className="relative aspect-[325/300] mb-4 bg-gray-100">
 									{equipment.imageUrl ? (
@@ -304,14 +324,20 @@ export function EquipmentList() {
 										<div className="flex justify-between gap-2 mt-4">
 											<Button
 												status="create"
-												onClick={() => handleEdit(equipment.id)}
+												onClick={(event: MouseEvent<HTMLButtonElement>) => {
+													event.stopPropagation();
+													handleEdit(equipment.id);
+												}}
 												className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
 											>
 												수정
 											</Button>
 											<Button
 												status="cancle"
-												onClick={() => handleDelete(equipment.id)}
+												onClick={(event: MouseEvent<HTMLButtonElement>) => {
+													event.stopPropagation();
+													handleDelete(equipment.id);
+												}}
 												className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
 											>
 												삭제
@@ -346,4 +372,3 @@ export function EquipmentList() {
 		</div>
 	);
 }
-

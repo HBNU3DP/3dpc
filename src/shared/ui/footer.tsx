@@ -20,7 +20,7 @@ export function Footer() {
                             />
                         </div>
                         
-                        <h1 className="text-semibold footer-title">국립한밭대학교 3D프린팅 사업단</h1>
+                        <h1 className="text-semibold footer-title">국립한밭대학교 스마트 3D프린팅 연구소</h1>
                     </div>
                     <p className='footer-description text-white/78 lg:mb-14'>Additive Manufacturing for a Better Future</p>
                     
@@ -55,7 +55,7 @@ export function Footer() {
                             <h2 className='text-default footer-title gap-2'>Quick Links</h2>
                             {/* MARK: - 링크 */}
                             <div className='grid grid-cols-2 footer-description text-16 underline mb-2 lg:mb-3'>
-                                <Link href="/introduce" >사업단 소개</Link>
+                                <Link href="/introduce" >연구소 소개</Link>
                                 <a>문의하기</a>
                             </div>
                             

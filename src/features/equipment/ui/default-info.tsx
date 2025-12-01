@@ -9,7 +9,7 @@ const categoryOptions: Array<{ value: Equipment['category']; label: string }> = 
 	{ value: 'PBF', label: 'PBF' },
 	{ value: 'DED', label: 'DED' },
 	{ value: 'PLASTIC', label: 'PLASTIC' },
-	{ value: '설계/해석', label: '설계/해석' },
+	{ value: '설계/해석', label: '분석시험평가' },
 	{ value: '분석', label: '분석' },
 ];
 

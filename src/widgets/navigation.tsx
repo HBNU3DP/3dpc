@@ -84,13 +84,13 @@ export function Navigation() {
                             />
                         </div>
                         
-                        <h1 className='text-semibold text-[16px] lg:text-[26px] ml-1 lg:ml-3'>스마트 3D프린팅 센터</h1>
+                        <h1 className='text-semibold text-[16px] lg:text-[26px] ml-1 lg:ml-3'>스마트 3D프린팅 연구소</h1>
                     </Link>
                     {/* MARK: - 데스크탑 버튼 */}
                     <nav className='hidden sm:flex gap-9 text-[12px] lg:text-16 text-text-default items-center'>
                         
                         <div className='flex text-white justify-center'>
-                            <Link href="/introduce">사업단 소개</Link>
+                            <Link href="/introduce">연구소 소개</Link>
                         </div>
 
                         <div className='flex text-white justify-center'>
@@ -157,7 +157,7 @@ export function Navigation() {
                 {/* MARK: - 판넬 */}
                 <div id='mobile-nav-panel' ref={panelRef} className={`${open ? 'block' : 'hidden'} w-full h-fit rounded-bl rounded-br`}> 
                     <nav className='mx-6 py-3 grid gap-2 text-white'>
-                        <Link href='/introduce' className='px-1 py-2' onClick={close}>사업단 소개</Link>
+                        <Link href='/introduce' className='px-1 py-2' onClick={close}>연구소 소개</Link>
                         <Link href='/tech' className='px-1 py-2' onClick={close}>핵심 기술</Link>
                         <Link href='/solution' className='px-1 py-2' onClick={close}>솔루션 및 사례</Link>
                         <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>

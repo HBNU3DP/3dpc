@@ -15,7 +15,7 @@ export default function Intro() {
             {/* MARK: - 전체 컨테이너 */}
             <div id="introduce" className='flex flex-col'>
                 <HeroBackground 
-                    title='사업단 소개'
+                    title='연구소 소개'
                     description='About Hanbat University 3D Printing Business Division'
                 />
                 {/* MARK: - 센터장 인사말 */}
@@ -26,8 +26,8 @@ export default function Intro() {
                         <h1 className="section-title-ko mb-3 lg:mb-6">센터장 인사말</h1>
 
                         <div className="director-message">
-                            <p>안녕하십니까,<br/>한밭대학교 3D프린팅 사업단 센터장 최균석입니다.</p>
-                            <p>4차 산업혁명의 핵심 기술인 3D프린팅 분야에서 우리 사업단은 혁신적인 연구개발과<br/>실용적인 기술이전 을 통해 국가 제조업 경쟁력 강화에 기여하고 있습니다.</p>
+                            <p>안녕하십니까,<br/>한밭대학교 스마트 3D프린팅 연구소 연구소장 최균석입니다.</p>
+                            <p>4차 산업혁명의 핵심 기술인 3D프린팅 분야에서 우리 연구소는 혁신적인 연구개발과<br/>실용적인 기술이전 을 통해 국가 제조업 경쟁력 강화에 기여하고 있습니다.</p>
                             <p>특히 금속 및 폴리머 적층제조 기술의 선도적 연구를 바탕으로, 항공우주, 자동차, 의료기기 등<br/>다양한 산업 분야의 혁신을 지원하며, 미래 제조업의 새로운 패러다임을 제시하고 있습 니다.</p>
                             <p>앞으로도 산학협력을 통한 기술 혁신과 전문인력 양성에 최선을 다하겠습니다.</p>
 
@@ -38,7 +38,7 @@ export default function Intro() {
                             <p>최균석</p>
                             <p>CHOI, KYUNSUK</p>
                         </div>
-                        <p className='text-16 text-default'>한밭대학교 3D프린팅 사업단 센터장</p>
+                        <p className='text-16 text-default'>국립한밭대학교 스마트 3D프린팅 연구소 연구소장</p>
                     </div>
                     {/* 센터장 이미지 */}
                     <div className='relative aspect-[323/431] w-[220px] h-[295px] md:min-w-[270px] md:min-h-[360px] lg:min-w-[323px] lg:min-h-[431px]'>
@@ -66,7 +66,7 @@ export default function Intro() {
 
                 {/* MARK: - 디자인 문구 */}
                 <div className='py-6 border-y text-center border-[#E5E7EB] mt-5'>
-                    <p className='text-bold text-20'>한밭대학교 스마트 3D 프린팅 연구소는 언제나 <span className='text-[#1A7AA4]'>도전</span>과 <span className='text-[#1A7AA4]'>변화</span>를 두려워하지 않고, 끊임없이 발전해 나가는 연구소로서의 역할을 다할 것입니다.</p>
+                    <p className='text-bold text-20'>국립한밭대학교 스마트 3D프린팅 연구소는 언제나 <span className='text-[#1A7AA4]'>도전</span>과 <span className='text-[#1A7AA4]'>변화</span>를 두려워하지 않고, 끊임없이 발전해 나가는 연구소로서의 역할을 다할 것입니다.</p>
                     <p className='text-text-point text-regular text-18'>The HBNU 3D Printing Laboratory will always embrace challenges and change, fulfilling its role as a leading research institution.</p>
                 </div>
 
@@ -127,11 +127,11 @@ export default function Intro() {
                                             width={16}
                                             height={20}
                                         />
-                                        <h3 className='text-semibold text-18'>국립 한밭대학교 3D 프린팅 사업단 본부</h3>
+                                        <h3 className='text-semibold text-18'>국립한밭대학교 스마트 3D프린팅 연구소 본부</h3>
                                     </div>
                                     <div className='text-[#374151] text-regular text-15'>
                                         <p>대전광역시 유성구 동서대로 125</p>
-                                        <p>한밭대학교 S5동 111호 3D프린팅 사업단</p>
+                                        <p>한밭대학교 S5동 111호 스마트 3D프린팅 연구소</p>
                                     </div>
 
                                 </div>
