@@ -110,7 +110,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                 <section id="doc-summary" className='flex-1'>
                     <label>요약 *</label>
                     <textarea
-                        className='w-full aspect-[1061/94] min-h-[94px] input-filed resize-none'
+                        className='w-full aspect-[1061/94] min-h-[117.5px] input-filed resize-none'
                         placeholder='연구의 목적, 방법, 주요 결과를 간략히 요약해주세요 (300자 이내)'
                         value={formData.summary}
                         onChange={(e) => {
@@ -124,7 +124,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
 
                     {/* MARK: 글자 수 트래킹 */}
                     <div className='flex justify-end items-center mt-1'>
-                        <p className={`text-[14px] ${isOverLimit ? 'text-red-500' : 'text-[#737373]'}`}>
+                        <p className={`text-[17.5px] ${isOverLimit ? 'text-red-500' : 'text-[#737373]'}`}>
                             {summaryLength} / {MAX_SUMMARY_LENGTH}자
                         </p>
                     </div>
@@ -134,7 +134,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                 <section id="doc-detail-contents" className='flex-1'>
                     <label>상세 내용</label>
                     <textarea
-                        className='w-full aspect-[1061/200] min-h-[200px] input-filed resize-none'
+                        className='w-full aspect-[1061/200] min-h-[250px] input-filed resize-none'
                         placeholder='연구의 배경, 방법론, 결과, 결론 등 상세히 기술해주세요'
                         value={formData.contents}
                         onChange={(e)=>onUpdatedField('contents', e.target.value)}
@@ -142,7 +142,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                 </section>
 
                 {/* MARK: - DOI, ISSN 정보 등 */}
-                <section id="doc-info-meta" className='flex flex-1 gap-[25px]'>
+                <section id="doc-info-meta" className='flex flex-1 gap-[31.25px]'>
                     <div className='flex-1'>
                         <label>DOI 번호</label>
                         <InputField
@@ -174,7 +174,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                     <label>파일 첨부</label>
                     <div
                         id="drop-zone"
-                        className={`relative flex flex-col items-center justify-center border border-dashed border-[#DDDDDD] rounded-[9px] py-6`}
+                        className={`relative flex flex-col items-center justify-center border border-dashed border-[#DDDDDD] rounded-[11.25px] py-6`}
                         onDragEnter={onDragEnter}
                         onDragOver={onDragOver}
                         onDragLeave={onDragLeave}
@@ -193,7 +193,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                         />
 
                         {/* MARK: 아이콘 */}
-                        <div className="w-[65.3px] h-[47.5px] mb-[5px]">
+                        <div className="w-[81.625px] h-[59.375px] mb-[6.25px]">
                             <svg xmlns="http://www.w3.org/2000/svg" className="object-cover" viewBox="0 0 66 48" fill="none">
                                 <path d="M16.3352 47.5205C11.8306 47.5205 7.98196 45.9612 4.78918 42.8427C1.59639 39.7242 0 35.9126 0 31.4081C0 27.547 1.16326 24.1068 3.48979 21.0872C5.81631 18.0677 8.86059 16.1372 12.6226 15.2957C13.8601 10.7416 16.3352 7.05383 20.0477 4.2323C23.7603 1.41077 27.9678 0 32.6703 0C38.4619 0 43.3748 2.01715 47.4091 6.05144C51.4434 10.0857 53.4606 14.9987 53.4606 20.7902C56.8761 21.1862 59.71 22.6589 61.9623 25.2081C64.2146 27.7574 65.3407 30.7398 65.3407 34.1554C65.3407 37.8679 64.0413 41.0236 61.4425 43.6223C58.8438 46.2211 55.6881 47.5205 51.9756 47.5205H35.6404V26.2848L38.3134 28.8836C38.8579 29.4281 39.5385 29.7003 40.3553 29.7003C41.1721 29.7003 41.8774 29.4033 42.4715 28.8093C43.016 28.2648 43.2882 27.5718 43.2882 26.7303C43.2882 25.8888 43.016 25.1958 42.4715 24.6513L34.7494 16.9292C34.1554 16.3352 33.4624 16.0382 32.6703 16.0382C31.8783 16.0382 31.1853 16.3352 30.5913 16.9292L22.8692 24.6513C22.3247 25.1958 22.0401 25.8764 22.0154 26.6932C21.9906 27.5099 22.2752 28.2153 22.8692 28.8093C23.4137 29.3538 24.0944 29.6384 24.9111 29.6632C25.7279 29.6879 26.4333 29.4281 27.0273 28.8836L29.7003 26.2848V47.5205H16.3352Z" fill="#979797"/>
                             </svg>
@@ -207,7 +207,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
 
                     {/* MARK: 업로드된 파일 목록 */}
                     {uploadedFiles.length > 0 && (
-                        <div className="mt-4 p-4 bg-gray-50 rounded-[9px]">
+                        <div className="mt-4 p-4 bg-gray-50 rounded-[11.25px]">
                             <h3 className="font-semibold mb-3">업로드된 파일 ({uploadedFiles.length})</h3>
                             <ul className="space-y-2">
                                 {uploadedFiles.map((file, index) => (
@@ -219,7 +219,7 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                                         <button
                                             type="button"
                                             onClick={() => removeFile(index)}
-                                            className="ml-2 px-3 py-1 aspect-square w-[32px] hover:bg-[#7D7D7D]/10 rounded rounded-[99px] transition-colors"
+                                            className="ml-2 px-3 py-1 aspect-square w-[40px] hover:bg-[#7D7D7D]/10 rounded rounded-[123.75px] transition-colors"
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" className='w-full h-full' viewBox="0 0 12 12" fill="none">
                                                 <path d="M0.75 11.236L5.993 5.993L11.236 11.236M11.236 0.75L5.992 5.993L0.75 0.75" stroke="#979797" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

@@ -12,7 +12,7 @@ export function Footer() {
             <div className='w-full bg-[#02545E] py-9'>
                 <Container className=''>
                     <div className='flex gap-1 mb-1 lg:gap-3 '>
-                        <div className='relative asepct-[32/40] w-[24px] sm:min-w-[32px]'>
+                        <div className='relative asepct-[32/40] w-[30px] sm:min-w-[40px]'>
                             <Image 
                                 src={LOGO_3DP}
                                 fill

@@ -18,13 +18,13 @@ export function ActivityContents({ formData, onUpdateField}: Props) {
                 <section id='activity-contents'>
                     <textarea
                         placeholder="어떤 활동이었는지, 참여자는 누구인지, 어떤 성과가 있었는지 등을 포함한 활동의 상세 내용을 작성해주세요"
-                        className="input-filed h-[300px] resize-none"
+                        className="input-filed h-[375px] resize-none"
                         minLength={50}
                         value={formData.content}
                         onChange={(e) => onUpdateField('content',e.target.value)}
                     />
                     {/* TODO:  */}
-                    <p className="text-[14px] text-[#737373]">최소 50자 이상 작성해주세요</p>
+                    <p className="text-[17.5px] text-[#737373]">최소 50자 이상 작성해주세요</p>
                 </section>
             </div>
         </>

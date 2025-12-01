@@ -23,7 +23,7 @@ export function InstanceSlider({ speed = 30 }: InstanceSliderProps) {
                     {SLIDES.map((slide, index) => {
                         return (
                             <div key={`${slide.image}-${index}`} className='relative w-full'>
-                                <div className='relative aspect-square min-w-[200px] shrink-0'>
+                                <div className='relative aspect-square min-w-[250px] shrink-0'>
                                     <Image
                                         src={slide.image}
                                         fill
@@ -37,7 +37,7 @@ export function InstanceSlider({ speed = 30 }: InstanceSliderProps) {
 
                                 {/* MARK: - 텍스트  */}
                                 <div className='absolute inset-0 z-10 flex flex-col items-center justify-end px-6 text-center py-4 sm:py-6 md:py-8 lg:py-10 '>
-                                    <h2 className='text-white text-[18px] lg:text-30 text-semibold'>{slide.title}</h2>
+                                    <h2 className='text-white text-[22.5px] lg:text-30 text-semibold'>{slide.title}</h2>
                                     <p className='text-[#FFFFFF] text-12 lg:text-13'>{slide.description}</p>
                                 </div>
                             </div>

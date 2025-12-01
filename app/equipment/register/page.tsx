@@ -198,33 +198,33 @@ export default function EquipmentRegister() {
 				/>
 			</header>
 
-			<div className='mt-14 mb-[50px]'>
+			<div className='mt-14 mb-[62.5px]'>
 				<p className="section-title-en">MANAGEMENT</p>
 				<h1 className="section-title-ko">새로운 장비 추가</h1>
 				<p className="section-description">3D프린팅 장비 정보를 체계적으로 관리하세요</p>
 			</div>
 
 
-			<main className='flex gap-[31px]'>
-                <section className="flex flex-col gap-[25px]">
+			<main className='flex gap-[38.75px]'>
+                <section className="flex flex-col gap-[31.25px]">
                     <DefaultInfo formData={formData} onUpdatedField={updateFormField} />
                     <Specifications formData={formData} onUpdatedField={updateFormField} />
                     <ImageUpload formData={formData} onUpdatedField={updateFormField} />
                     <AdditionalInfo formData={formData} onUpdatedField={updateFormField} />
-					<footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
+					<footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
 						{/* MARK: - 버튼 위젯 */}
 						<Button
 							status="cancle"
 							onClick={() => router.push('/equipment')}
-							className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+							className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
 							disabled={isLoading}
 						>
 							취소
 						</Button>
-						<Button status="saveDraft" onClick={handleSaveDraft} disabled={isLoading} className="px-[30px] py-[12px]">
+						<Button status="saveDraft" onClick={handleSaveDraft} disabled={isLoading} className="px-[37.5px] py-[15px]">
 							{isLoading ? '처리 중...' : '임시저장'}
 						</Button>
-						<Button status="create" onClick={handlePublish} disabled={isLoading} className="px-[30px] py-[12px]">
+						<Button status="create" onClick={handlePublish} disabled={isLoading} className="px-[37.5px] py-[15px]">
 							{isLoading ? '처리 중...' : '등록하기'}
 						</Button>
 					</footer>	

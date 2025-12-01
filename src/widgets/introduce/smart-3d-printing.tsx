@@ -82,7 +82,7 @@ export function SubjectIntroduction() {
                                 <span className="text-primary-500">{section.id} </span>
                                 <>{section.title}</>
                             </h2>
-                            <div className="bg-gradient-to-r from-[#039CB9] to-[#039CB900] h-[3px] mb-1.5"/>
+                            <div className="bg-gradient-to-r from-[#039CB9] to-[#039CB900] h-[3.75px] mb-1.5"/>
                             <h3 className="smart-subTitle">{section.subTitle}</h3>
 
                             {/* 설명 */}

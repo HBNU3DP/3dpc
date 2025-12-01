@@ -217,16 +217,16 @@ export default function PressCreate() {
                 </div>
             </header>
 
-            <main className="flex gap-[30px] mt-[50px]">
+            <main className="flex gap-[37.5px] mt-[62.5px]">
                 {/* MARK: 메인 콘텐츠 작성 */}
                 <section id='press-main' className="flex-1">
                     <PressInfoForm formData={formData} onUpdatedField={onUpdatedField} maxSizeMB={10}/>
-                    <section id='press-create-btn' className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
+                    <section id='press-create-btn' className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
                         {/* MARK: - 버튼 위젯 */}
                         <Button 
                             status="cancle"
                             onClick={() => router.push('/news')}
-                            className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                            className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                             disabled={isLoading}
                         >
                             취소
@@ -235,7 +235,7 @@ export default function PressCreate() {
                             status="saveDraft"
                             onClick={handleSaveDraft}
                             disabled={isLoading}
-                            className='px-[30px] py-[12px]'
+                            className='px-[37.5px] py-[15px]'
                         >
                             {isLoading ? '처리 중...' : '임시저장'}
                         </Button>
@@ -243,7 +243,7 @@ export default function PressCreate() {
                             status="create"
                             onClick={handlePublish}
                             disabled={isLoading}
-                            className='px-[30px] py-[12px]'
+                            className='px-[37.5px] py-[15px]'
                         >
                             {isLoading ? '처리 중...' : '게시하기'}
                         </Button>
@@ -251,7 +251,7 @@ export default function PressCreate() {
                 </section>
 
                 {/* MARK: 우측 사이드 */}
-                <section id='press-side' className="flex flex-col gap-[20px]">
+                <section id='press-side' className="flex flex-col gap-[25px]">
                     <PressPostConfig formData={formData} onUpdatedField={onUpdatedField}/>
                     <PressGuide />
                 </section>

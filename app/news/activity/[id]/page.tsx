@@ -230,19 +230,19 @@ export default function ActivityEdit() {
                 <p className='section-description'>활동 내용을 수정합니다</p>
             </header>
 
-            <main className='flex flex-col gap-[25px] mt-14'>
+            <main className='flex flex-col gap-[31.25px] mt-14'>
                 <BasicInput formData={formData} onUpdateField={updateFormField}/>
                 <ActivityContents formData={formData} onUpdateField={updateFormField}/>
                 <ActivityFiles formData={formData} onUpdatedField={updateFormField}/>
                 <ActivityPostSettings formData={formData} onUpdateField={updateFormField}/>
             </main>
 
-            <footer className='flex gap-[26px] justify-end mt-[25px] mb-[85px]'>
+            <footer className='flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]'>
                 <Button
                     status="cancle"
                     onClick={handleCancel}
                     disabled={isLoading}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                 >
                     취소
                 </Button>
@@ -250,7 +250,7 @@ export default function ActivityEdit() {
                     status="create"
                     onClick={handleUpdate}
                     disabled={isLoading}
-                    className='px-[30px] py-[12px]'
+                    className='px-[37.5px] py-[15px]'
                 >
                     {isLoading ? '수정 중...' : '수정 완료'}
                 </Button>

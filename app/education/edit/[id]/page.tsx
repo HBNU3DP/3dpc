@@ -253,12 +253,12 @@ export default function EducationEdit() {
                 />
 
                 {/* 버튼 그룹 */}
-                <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
+                <footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
                     <Button
                         status="cancle"
                         onClick={handleCancel}
                         disabled={isLoading}
-                        className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                        className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                     >
                         취소
                     </Button>
@@ -266,7 +266,7 @@ export default function EducationEdit() {
                         status="create"
                         onClick={handleUpdate}
                         disabled={isLoading}
-                        className="px-[30px] py-[12px]"
+                        className="px-[37.5px] py-[15px]"
                     >
                         {isLoading ? '수정 중...' : '수정 완료'}
                     </Button>

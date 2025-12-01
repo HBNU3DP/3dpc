@@ -254,23 +254,23 @@ export default function EditApplicationPage() {
             />
 
             {/* MARK: 하단 버튼 */}
-            <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
+            <footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
                 <Button
                     status='cancle'
                     onClick={() => router.push('/solution')}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                     disabled={isLoading}
                 >취소</Button>
                 <Button
                     status='saveDraft'
                     onClick={handleSaveDraft}
-                    className='px-[30px] py-[12px]'
+                    className='px-[37.5px] py-[15px]'
                     disabled={isLoading}
                 >임시저장</Button>
                 <Button
                     status='create'
                     onClick={handlePublish}
-                    className='px-[30px] py-[12px]'
+                    className='px-[37.5px] py-[15px]'
                     disabled={isLoading}
                 >수정 완료</Button>
             </footer>

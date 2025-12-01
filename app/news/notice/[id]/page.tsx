@@ -120,26 +120,26 @@ export default function NoticeDetailPage() {
                 {/* 카테고리 + 상태 뱃지 */}
                 <div className="flex gap-2 mb-6">
                     {/* 카테고리별 색상 적용 */}
-                    <span className={`inline-block px-4 py-2 rounded-[4px] text-[14px] font-semibold ${getCategoryColor(notice.category).bg} ${getCategoryColor(notice.category).text}`}>
+                    <span className={`inline-block px-4 py-2 rounded-[5px] text-[17.5px] font-semibold ${getCategoryColor(notice.category).bg} ${getCategoryColor(notice.category).text}`}>
                         {getCategoryLabel(notice.category)}
                     </span>
                     {notice.publishStatus === 'draft' && (
-                        <span className="inline-flex items-center justify-center px-3 py-1.5 rounded-[4px] text-[12px] font-semibold bg-orange-500 text-white">
+                        <span className="inline-flex items-center justify-center px-3 py-1.5 rounded-[5px] text-[15px] font-semibold bg-orange-500 text-white">
                             임시저장
                         </span>
                     )}
                     {notice.publishStatus === 'private' && (
-                        <span className="inline-flex items-center justify-center px-3 py-1.5 rounded-[4px] text-[12px] font-semibold bg-gray-500 text-white">
+                        <span className="inline-flex items-center justify-center px-3 py-1.5 rounded-[5px] text-[15px] font-semibold bg-gray-500 text-white">
                             비공개
                         </span>
                     )}
                 </div>
 
                 {/* 제목 */}
-                <h1 className="text-[32px] font-bold text-[#111827] mb-6 leading-tight">{notice.title}</h1>
+                <h1 className="text-[40px] font-bold text-[#111827] mb-6 leading-tight">{notice.title}</h1>
 
                 {/* 메타 정보 */}
-                <div className="flex items-center gap-6 text-[14px] text-[#6B7280] pb-6 mb-8 border-b-[1px] border-[#E5E7EB]">
+                <div className="flex items-center gap-6 text-[17.5px] text-[#6B7280] pb-6 mb-8 border-b-[1.25px] border-[#E5E7EB]">
                     <div className="flex items-center gap-2">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -172,7 +172,7 @@ export default function NoticeDetailPage() {
                 {/* 첨부파일 */}
                 {notice.attachments && notice.attachments.length > 0 && (
                     <div className="mb-12 p-6 bg-gray-50 rounded-lg border border-gray-200">
-                        <h3 className="text-[16px] font-semibold text-[#111827] mb-4 flex items-center gap-2">
+                        <h3 className="text-[20px] font-semibold text-[#111827] mb-4 flex items-center gap-2">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                             </svg>
@@ -191,7 +191,7 @@ export default function NoticeDetailPage() {
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                         </svg>
                                         <span>{file.fileName}</span>
-                                        <span className="text-[12px] text-gray-500">({(file.fileSize / 1024).toFixed(1)}KB)</span>
+                                        <span className="text-[15px] text-gray-500">({(file.fileSize / 1024).toFixed(1)}KB)</span>
                                     </a>
                                 </li>
                             ))}
@@ -200,11 +200,11 @@ export default function NoticeDetailPage() {
                 )}
 
                 {/* 버튼 영역 */}
-                <div className="flex justify-between items-center pt-8 border-t-[1px] border-[#E5E7EB]">
+                <div className="flex justify-between items-center pt-8 border-t-[1.25px] border-[#E5E7EB]">
                     <Button
                         status="cancle"
                         onClick={() => router.push('/news')}
-                        className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                        className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                     >
                         목록으로
                     </Button>
@@ -214,14 +214,14 @@ export default function NoticeDetailPage() {
                             <Button
                                 status="create"
                                 onClick={() => router.push(`/news/notice/edit/${id}`)}
-                                className="px-[30px] py-[12px]"
+                                className="px-[37.5px] py-[15px]"
                             >
                                 수정
                             </Button>
                             <Button
                                 status="cancle"
                                 onClick={handleDelete}
-                                className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                                className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                             >
                                 삭제
                             </Button>

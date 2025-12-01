@@ -228,7 +228,7 @@ export function ActivityCards() {
                 <>
                     {/* 정렬 드롭다운 */}
                     <div className='flex justify-start mb-6'>
-                        <div className='w-[140px]'>
+                        <div className='w-[175px]'>
                             <Dropdown
                                 options={SORT_OPTIONS}
                                 value={sortOrder}
@@ -258,14 +258,14 @@ export function ActivityCards() {
                                         <div className="absolute top-2 right-2 flex flex-col gap-2">
                                             {/* 임시저장 뱃지 */}
                                             {item.publishStatus === 'draft' && (
-                                                <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
+                                                <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-orange-500 text-white">
                                                     임시저장
                                                 </span>
                                             )}
 
                                             {/* 비공개 뱃지 */}
                                             {item.publishStatus === 'private' && (
-                                                <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
+                                                <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-gray-500 text-white">
                                                     비공개
                                                 </span>
                                             )}
@@ -275,7 +275,7 @@ export function ActivityCards() {
                                     {/* MARK: - 텍스트 */}
                                     <>
                                         <h3 className='mb-4'>{item.title}</h3>
-                                        <div className='text-[#414141] text-[11px] text-light mb-4'>
+                                        <div className='text-[#414141] text-[13.75px] text-light mb-4'>
                                             <p className='whitespace-pre-line line-clamp-3'>{item.content}</p>
                                             <p className='block mt-2'>{item.activityDate} {item.author}</p>
                                         </div>
@@ -289,7 +289,7 @@ export function ActivityCards() {
                                                         e.stopPropagation();
                                                         handleEdit(item.id);
                                                     }}
-                                                    className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
+                                                    className="flex-1 px-4 py-2 text-[15px] items-center justify-center"
                                                 >
                                                     수정
                                                 </Button>
@@ -299,7 +299,7 @@ export function ActivityCards() {
                                                         e.stopPropagation();
                                                         handleDelete(item.id);
                                                     }}
-                                                    className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
+                                                    className="flex-1 px-4 py-2 text-[15px] items-center justify-center"
                                                 >
                                                     삭제
                                                 </Button>

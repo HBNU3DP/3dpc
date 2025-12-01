@@ -13,7 +13,7 @@ export function Specifications({formData,onUpdatedField} : Props) {
         <div className='form-section'>
             <h1>주요 사양</h1>
 
-            <div className='flex-1 flex gap-[25px]'>
+            <div className='flex-1 flex gap-[31.25px]'>
                 <section id="equip-skills" className='flex-1'>
                     <label>기술 방식</label>
                     <InputField
@@ -38,7 +38,7 @@ export function Specifications({formData,onUpdatedField} : Props) {
                 </section>
             </div>
 
-            <div className='flex-1 flex gap-[25px]'>
+            <div className='flex-1 flex gap-[31.25px]'>
                 <section className='flex-1'>
                     <label>제작 크기</label>
                     <InputField

@@ -38,7 +38,7 @@ export function FacilityImageGrid() {
                             fill
                             alt={item.title}
                             className='object-cover'
-                            sizes='(min-width:1440px) 25vw, (min-width:860px) 50vw, 100vw'
+							sizes='(min-width:1800px) 25vw, (min-width:1075px) 50vw, 100vw'
                         />
 
                         <div className='absolute inset-0 vignette-bottom-overlay'></div>

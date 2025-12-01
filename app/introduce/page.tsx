@@ -41,12 +41,12 @@ export default function Intro() {
                         <p className='text-16 text-default'>한밭대학교 3D프린팅 사업단 센터장</p>
                     </div>
                     {/* 센터장 이미지 */}
-                    <div className='relative aspect-[323/431] w-[220px] h-[295px] md:min-w-[270px] md:min-h-[360px] lg:min-w-[323px] lg:min-h-[431px]'>
+                    <div className='relative aspect-[323/431] w-[275px] h-[368.75px] md:min-w-[337.5px] md:min-h-[450px] lg:min-w-[403.75px] lg:min-h-[538.75px]'>
                             <Image 
                                 src={'/intro/professor.png'}
                                 alt='image'
                                 fill
-                                className='bg-gradient-to-r from-[#848484] to-[#B4B3B1] rounded-[15px]'
+                                className='bg-gradient-to-r from-[#848484] to-[#B4B3B1] rounded-[18.75px]'
                             />
                     </div>
                 </div>
@@ -96,7 +96,7 @@ export default function Intro() {
 					{/* MARK: - 사진 및 지도 */}
 					<div className='flex flex-col md:flex-row md:items-stretch pb-14'>
 						{/* MARK: - 지도 */}
-						<div className='w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[360px] lg:min-h-[420px]'>
+						<div className='w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[450px] lg:min-h-[525px]'>
 							<KakaoMap />
 						</div>
 						
@@ -115,7 +115,7 @@ export default function Intro() {
                                         src={'/intro/hanbat-01.png'}
                                         alt='image'
                                         fill
-                                        className='rounded-[15px]'
+                                        className='rounded-[18.75px]'
                                     />
                                 </div>
                                 {/* 텍스트(위치정보) */}
@@ -144,7 +144,7 @@ export default function Intro() {
                                         src={'/intro/hanbat-02.png'}
                                         alt='image'
                                         fill
-                                        className='rounded-[15px]'
+                                        className='rounded-[18.75px]'
                                     />
                                 </div>
                                 {/* 텍스트(위치정보) */}

@@ -203,13 +203,13 @@ export default function DocumentPage() {
                     title="소식 및 자료"
                     description="최신 공지사항, 언론보도, 연구자료를 확인하세요"
                 />
-                {/* TODO: 스타일 유틸 폰트 사이즈 수정(text-[20px]적용되도록) */}
-                <p className='section-title-en mt-14 text-[20px]'>Documentation</p>
+                {/* TODO: 스타일 유틸 폰트 사이즈 수정(text-[25px]적용되도록) */}
+                <p className='section-title-en mt-14 text-[25px]'>Documentation</p>
                 <h1 className='section-title-ko'>연구자료 작성</h1>
                 <p className='section-description'>연구 성과를 체계적으로 관리하고 공유할 수 있습니다</p>
             </header>
 
-            <main className='flex-1 flex flex-col gap-[25px]'>
+            <main className='flex-1 flex flex-col gap-[31.25px]'>
                 <DefaultInfo
                     formData={formData}
                     onUpdatedField={handleUpdateField}
@@ -224,23 +224,23 @@ export default function DocumentPage() {
                 />
             </main>
 
-            <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
+            <footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
                 <Button
                     status='cancle'
                     onClick={() => router.push('/news')}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
                     disabled={isLoading}
                 >취소</Button>
                 <Button
                     status='saveDraft'
                     onClick={handleSaveDraft}
-                    className='px-[30px] py-[12px]'
+                    className='px-[37.5px] py-[15px]'
                     disabled={isLoading}
                 >임시저장</Button>
                 <Button
                     status='create'
                     onClick={handlePublish}
-                    className='px-[30px] py-[12px]'
+                    className='px-[37.5px] py-[15px]'
                     disabled={isLoading}
                 >게시하기</Button>
 

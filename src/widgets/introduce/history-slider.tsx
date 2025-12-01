@@ -111,15 +111,15 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
 								key={idx}
 								className="flex-[0_0_100%] flex justify-center px-3"
 							>
-								<div className="relative flex flex-col items-center w-full max-w-[320px]">
+								<div className="relative flex flex-col items-center w-full max-w-[400px]">
 									{/* 좌측 레일 */}
 									{idx > 0 && (
-										<div className="absolute top-[6px] right-1/2 w-[200px] h-px bg-[#039CB9]/60" />
+										<div className="absolute top-[7.5px] right-1/2 w-[250px] h-px bg-[#039CB9]/60" />
 									)}
 
 									{/* 우측 레일 */}
 									{idx < HISTORY_ITEMS.length - 1 && (
-										<div className="absolute top-[6px] left-1/2 w-[200px] h-px bg-[#039CB9]/60" />
+										<div className="absolute top-[7.5px] left-1/2 w-[250px] h-px bg-[#039CB9]/60" />
 									)}
 
 									{/* 노드 */}
@@ -157,7 +157,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
 				</div>
 
 				{/* 카드 컨테이너 - 고정 높이, 슬라이드 */}
-				<div className="relative h-[400px] overflow-hidden px-4">
+				<div className="relative h-[500px] overflow-hidden px-4">
 					{/* 슬라이드 트랙 */}
 					<div
 						className="flex h-full transition-all duration-700 ease-in-out"
@@ -169,12 +169,12 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
 								className="flex-[0_0_100%] h-full flex justify-center px-3"
 							>
 								{/* 카드 */}
-								<div className="w-full max-w-[340px] h-full border border-[#DDDDDD] rounded-lg p-5 bg-white shadow-sm flex flex-col">
+								<div className="w-full max-w-[425px] h-full border border-[#DDDDDD] rounded-lg p-5 bg-white shadow-sm flex flex-col">
 									{/* 이벤트 목록 - 스크롤 가능 */}
 									<div className="flex-1 overflow-y-auto pr-2">
 										<ul className="space-y-3">
 											{item.events.map((event, i) => (
-												<li key={i} className="flex gap-2 text-[13px] text-[#374151]">
+												<li key={i} className="flex gap-2 text-[16.25px] text-[#374151]">
 													<span className="text-[#039CB9] font-semibold shrink-0">{event.date}</span>
 													<span className="text-regular leading-relaxed">{event.text}</span>
 												</li>
@@ -234,7 +234,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div className="relative overflow-hidden min-h-[480px] max-h-[70vh]">
+            <div className="relative overflow-hidden min-h-[600px] max-h-[70vh]">
                 {/* MARK: - 중앙 레일 */}
                 <div className="absolute left-1/2 inset-0 bg-[#039CB9] w-px" />
                     {/* MARK: - 스크롤 컨텐츠 */}
@@ -253,7 +253,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                                         {leftSide && (
                                             <>
                                                 <div className="flex flex-col-reverse items-center justify-end gap-3 text-right">
-                                                    <span className="absolute right-[-16px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
+                                                    <span className="absolute right-[-20px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
                                                     {/* MARK: 날짜(mm/dd) + 텍스트 */}
                                                     <ul>
                                                         { sec.events.map((ev, i) => (
@@ -268,7 +268,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                                     </div>
 
                                     {/* MARK: - 중앙 마커*/}
-                                    <div className="relative flex items-start justify-center pt-[6px]">
+                                    <div className="relative flex items-start justify-center pt-[7.5px]">
                                         <span className="block w-2.5 h-2.5 rounded-full bg-primary-500 ring-4 ring-primary-400/40" />
                                     </div>
 
@@ -277,7 +277,7 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                                         {!leftSide && (
                                             <>
                                                 <div className="flex flex-col items-center justify-start gap-3 text-left">
-                                                    <span className="absolute left-[-16px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
+                                                    <span className="absolute left-[-20px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
                                                     <span className="history-slider-year pr-0 pl-1 lg:pl-2">{sec.year}</span>
                                                     <ul>
                                                         { sec.events.map((ev, i) => (

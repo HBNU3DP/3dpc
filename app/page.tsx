@@ -155,8 +155,8 @@ export default function Home() {
 
 					<div className='flex justify-end items-center mb-6'>
 						<a href='/news' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
-							<p className='font-[400] text-[#9F9F9F] text-[15px]'>전체보기</p>
-							<div className='aspect-square max-w-[18px]'>
+							<p className='font-[400] text-[#9F9F9F] text-[18.75px]'>전체보기</p>
+							<div className='aspect-square max-w-[22.5px]'>
 								<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 18 18" fill="none">
 									<path d="M6.48076 12.9598L10.8008 8.63984L6.48076 4.31984" stroke="#9F9F9F" strokeWidth="1.44" strokeLinecap="round" strokeLinejoin="round"/>
 								</svg>
@@ -196,10 +196,10 @@ export default function Home() {
 								<a
 									key={notice.id}
 									href={`/news/notice/${notice.id}`}
-									className='flex flex-col gap-[11px] cursor-pointer hover:opacity-70 transition-opacity'
+									className='flex flex-col gap-[13.75px] cursor-pointer hover:opacity-70 transition-opacity'
 								>
 									<h1 className='line-clamp-2 text-text-default text-16 font-semibold'>{notice.title}</h1>
-									<p className='text-[#C7C7C7] font-[300] text-[11px]'>
+									<p className='text-[#C7C7C7] font-[300] text-[13.75px]'>
 										{new Date(notice.publishedAt || notice.createdAt).toLocaleDateString('ko-KR')}
 									</p>
 								</a>

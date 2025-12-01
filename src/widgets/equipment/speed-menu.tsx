@@ -6,10 +6,10 @@ import Button from '@/shared/ui/button';
 export function SpeedMenu() {
     const router = useRouter();
     return (
-        <div className="input-filed w-full px-[34px] py-[41px]">
-            <h1 className='mb-[41px]'>빠른 작업</h1>
+        <div className="input-filed w-full px-[42.5px] py-[51.25px]">
+            <h1 className='mb-[51.25px]'>빠른 작업</h1>
 
-            <div className='flex flex-col gap-[10px]'>
+            <div className='flex flex-col gap-[12.5px]'>
                 <Button status="create" className='justify-between items-center w-full' onClick={() => router.push('/equipment')}>
                     <p>장비 목록 보기</p>
                     <div>

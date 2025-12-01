@@ -65,7 +65,7 @@ export default function RegisterPage() {
                     <h1 className="section-title-ko mb-3 lg:mb-6">회원가입</h1>
                 </section>
 
-                <div className="w-[581px] mx-auto mt-5 mb-[137px]">
+                <div className="w-[726.25px] mx-auto mt-5 mb-[171.25px]">
                     <RegisterForm formData={formData} onUpdateField={updateFormField} />
                 </div>
             </main>

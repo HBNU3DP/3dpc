@@ -97,7 +97,7 @@ export function LoginForm({ formData, onUpdateField}: LoginProps) {
 					<Button
 						status="create"
 						type="submit"
-						className="py-[12px] px-[40px]">
+						className="py-[15px] px-[50px]">
 						<p>로그인</p>
 					</Button>
 				</footer>

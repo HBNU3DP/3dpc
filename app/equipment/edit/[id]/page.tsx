@@ -161,7 +161,7 @@ export default function EquipmentEditPage() {
 			{/* 카운트 위젯 (폼 위에 배치) */}
 			<EquipmentCountWidget />
 			
-			<div className='mt-21 mb-[50px]'>
+			<div className='mt-21 mb-[62.5px]'>
 				<p className="section-title-en">MANAGEMENT</p>
 				<h1 className="section-title-ko">새로운 장비 추가</h1>
 				<p className="section-description">3D프린팅 장비 정보를 체계적으로 관리하세요</p>	
@@ -192,12 +192,12 @@ export default function EquipmentEditPage() {
 						)}
 
 						{/* 버튼 그룹 */}
-						<footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
+						<footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
 							<Button
 								status="cancle"
 								onClick={() => router.push('/equipment')}
 								disabled={isLoading}
-								className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
+								className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
 							>
 								취소
 							</Button>
@@ -205,7 +205,7 @@ export default function EquipmentEditPage() {
 								status="create"
 								onClick={handleUpdate}
 								disabled={isLoading}
-								className="px-[30px] py-[12px]"
+								className="px-[37.5px] py-[15px]"
 							>
 								{isLoading ? '수정 중...' : '수정 완료'}
 							</Button>

@@ -16,13 +16,13 @@ export function ActivityPostSettings({formData, onUpdateField}: Props) {
                 <h1>게시 설정</h1>
 
                 <section id='activity-publishStatus'>
-                    <label className="form-label mb-[18px]">공개 설정</label>
+                    <label className="form-label mb-[22.5px]">공개 설정</label>
                     <div className="flex gap-2 items-center">
                         <Switch
                             checked={formData.publishStatus === 'published'}
                             onCheckedChange={(checked) => onUpdateField('publishStatus', checked ? 'published' : 'private')}
                         />
-                        <p className="text-[#979797] text-[14px] text-light">
+                        <p className="text-[#979797] text-[17.5px] text-light">
                             {formData.publishStatus === 'published' ? '공개' : '비공개'}
                         </p>
                     </div>

@@ -110,7 +110,7 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                             <div
                                 key={`${data.id}-${index}`}
                                 id={data.id}
-                                className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[355/375] w-[260px] lg:max-w-[355px] lg:max-h-[375px] flex flex-col"
+                                className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[355/375] w-[325px] lg:max-w-[443.75px] lg:max-h-[468.75px] flex flex-col"
                             >
                                 {/* MARK: thumnail 이미지 */}
                                 <div className='w-full aspect-[329/165] relative mb-4'>
@@ -126,10 +126,10 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                                 {/* MARK: 텍스트 */}
                                 <div className='flex flex-col flex-1'>
                                     <>
-                                        <h2 className="text-default text-16 text-[16px] lg:text-20 mb-1 lg:mb-4 xl:mb-8">{data.title}</h2>
-                                        <p className="text-text-description text-light line-clamp-2 text-[10px] lg:text-[12px] whitespace-pre-line">{data.content}</p>
+                                        <h2 className="text-default text-16 text-[20px] lg:text-20 mb-1 lg:mb-4 xl:mb-8">{data.title}</h2>
+                                        <p className="text-text-description text-light line-clamp-2 text-[12.5px] lg:text-[15px] whitespace-pre-line">{data.content}</p>
                                     </>
-                                    <p className="mt-auto text-text-description text-light text-[10px] lg:text-[12px]">{data.activityDate} {data.author}</p>
+                                    <p className="mt-auto text-text-description text-light text-[12.5px] lg:text-[15px]">{data.activityDate} {data.author}</p>
                                 </div>
 
                             </div>

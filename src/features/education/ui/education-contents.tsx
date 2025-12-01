@@ -25,7 +25,7 @@ export function EducationInput({ formData, onUpdateField }: Props) {
                     />
                 </section>
 
-                <div className="flex gap-[25px]">
+                <div className="flex gap-[31.25px]">
                     <section id="edu-instructor" className="flex-1">
                         <label className="form-label">강사진</label>
                         <InputField 

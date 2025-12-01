@@ -5,12 +5,12 @@ const maskStyle = { maskType: 'alpha' } satisfies CSSProperties;
 export function EquipmentHelper() {
     // === JSX ===
     return (
-        <div className="input-filed w-full px-[34px] py-[41px]">
-            <h1 className="mb-[40px]">도움말</h1>
+        <div className="input-filed w-full px-[42.5px] py-[51.25px]">
+            <h1 className="mb-[50px]">도움말</h1>
 
             <section>
                 <div className="flex items-center">
-                    <div className="aspect-square max-w-[20px]">
+                    <div className="aspect-square max-w-[25px]">
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 20 20" fill="none">
                             <mask id="mask0_705_3766" style={maskStyle} maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
                                 <rect width="20" height="20" fill="#D9D9D9"/>
@@ -22,12 +22,12 @@ export function EquipmentHelper() {
                     </div>
                     <h2>이미지 최적화</h2>
                 </div>
-                <p className="text-[14px] text-[#979797] pl-[20px]">장비 이미지는 1200 X 800 해상대로 업로드하시면 최상의 품질로 표시됩니다</p>
+                <p className="text-[17.5px] text-[#979797] pl-[25px]">장비 이미지는 1200 X 800 해상대로 업로드하시면 최상의 품질로 표시됩니다</p>
             </section>
 
             <section>
                 <div className="flex items-center">
-                    <div className="aspect-square max-w-[20px]">
+                    <div className="aspect-square max-w-[25px]">
                         <svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 20 20" fill="none">
                             <mask id="mask0_705_3769" style={maskStyle} maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
                                 <rect width="20" height="20" fill="#D9D9D9"/>
@@ -39,12 +39,12 @@ export function EquipmentHelper() {
                     </div>
                     <h2>필수 정보</h2>
                 </div>
-                <p className="text-[14px] text-[#979797] pl-[20px]">장비명, 모델명, 제조사, 카테고리는 반드시 입력해주세요</p>
+                <p className="text-[17.5px] text-[#979797] pl-[25px]">장비명, 모델명, 제조사, 카테고리는 반드시 입력해주세요</p>
             </section>
 
             <section>
                 <div className="flex items-center">
-                    <div className="aspect-square max-w-[20px]">
+                    <div className="aspect-square max-w-[25px]">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <mask id="mask0_705_3772" style={maskStyle} maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
                                 <rect width="20" height="20" fill="#D9D9D9"/>
@@ -56,7 +56,7 @@ export function EquipmentHelper() {
                     </div>
                     <h2>문의사항</h2>
                 </div>
-                <p className="text-[14px] text-[#979797] pl-[20px]">장비명, 모델명, 제조사, 카테고리는 반드시 입력해주세요</p>
+                <p className="text-[17.5px] text-[#979797] pl-[25px]">장비명, 모델명, 제조사, 카테고리는 반드시 입력해주세요</p>
             </section>
         </div>
     )

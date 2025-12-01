@@ -230,13 +230,13 @@ export function ApplicationCards() {
 							<div className="absolute top-2 right-2 flex gap-1">
 								{/* 임시저장 배지 */}
 								{item.publishStatus === 'draft' && (
-									<div className="bg-yellow-500 text-white px-2 py-1 rounded text-[10px] font-semibold">
+									<div className="bg-yellow-500 text-white px-2 py-1 rounded text-[12.5px] font-semibold">
 										임시저장
 									</div>
 								)}
 								{/* 비공개 배지 */}
 								{item.publishStatus === 'private' && (
-									<div className="bg-gray-600 text-white px-2 py-1 rounded text-[10px] font-semibold">
+									<div className="bg-gray-600 text-white px-2 py-1 rounded text-[12.5px] font-semibold">
 										비공개
 									</div>
 								)}
@@ -246,15 +246,15 @@ export function ApplicationCards() {
 						{/* 텍스트 */}
 						<div>
 							<h3 className="mb-2 line-clamp-2">{item.title}</h3>
-							<p className="text-[#979797] text-[14px] mb-3 line-clamp-2">{item.introduction}</p>
-							<div className="text-[#414141] text-[11px] text-light">
+							<p className="text-[#979797] text-[17.5px] mb-3 line-clamp-2">{item.introduction}</p>
+							<div className="text-[#414141] text-[13.75px] text-light">
 								<span className="block">협력사: {item.partner}</span>
 								<span className="block">
 									기간: {item.startDate} ~ {item.endDate}
 								</span>
 								<div className="flex gap-1 flex-wrap mt-1">
 									{item.keywords.map((keyword, idx) => (
-										<span key={idx} className="px-2 py-1 bg-[#F5F5F5] rounded text-[10px]">
+										<span key={idx} className="px-2 py-1 bg-[#F5F5F5] rounded text-[12.5px]">
 											#{keyword}
 										</span>
 									))}
@@ -267,14 +267,14 @@ export function ApplicationCards() {
 									<Button
 										status="create"
 										onClick={() => handleEdit(item.id)}
-										className="flex-1 py-2 text-[12px] items-center justify-center"
+										className="flex-1 py-2 text-[15px] items-center justify-center"
 									>
 										수정
 									</Button>
 									<Button
 										status="cancle"
 										onClick={() => handleDelete(item.id)}
-										className="flex-1 py-2 text-[12px] items-center justify-center"
+										className="flex-1 py-2 text-[15px] items-center justify-center"
 									>
 										삭제
 									</Button>
