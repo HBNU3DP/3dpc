@@ -246,21 +246,21 @@ export function EduCards() {
                                     <div className="absolute top-2 right-2 flex flex-col gap-2">
                                         {/* 예약 게시 뱃지 */}
                                         {isScheduled(education) && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-blue-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-blue-500 text-white">
                                                 예약 게시 ({education.publishDate})
                                             </span>
                                         )}
 
                                         {/* 임시저장 뱃지 */}
                                         {education.publishStatus === 'draft' && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-orange-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
                                                 임시저장
                                             </span>
                                         )}
 
                                         {/* 비공개 뱃지 */}
                                         {education.publishStatus === 'private' && !isScheduled(education) && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-gray-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
                                                 비공개
                                             </span>
                                         )}
@@ -271,7 +271,7 @@ export function EduCards() {
                                 <h3 className='mb-4 text-16 font-semibold text-text-default line-clamp-2'>
                                     {education.title}
                                 </h3>
-                                <div className='text-[#414141] text-[13.75px] text-light mb-4'>
+                                <div className='text-[#414141] text-[11px] text-light mb-4'>
                                     <span className='block'>{education.courseName}</span>
                                     <span className='block'>{education.startDate} ~ {education.endDate}</span>
                                     <span className='block'>수료 인원: {education.completionCount}명</span>
@@ -283,14 +283,14 @@ export function EduCards() {
                                         <Button
                                             status="create"
                                             onClick={() => handleEdit(education.id)}
-                                            className="flex-1 px-4 py-2 text-[15px] items-center justify-center"
+                                            className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
                                         >
                                             수정
                                         </Button>
                                         <Button
                                             status="cancle"
                                             onClick={() => handleDelete(education.id)}
-                                            className="flex-1 px-4 py-2 text-[15px] items-center justify-center"
+                                            className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
                                         >
                                             삭제
                                         </Button>

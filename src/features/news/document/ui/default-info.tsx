@@ -44,7 +44,7 @@ export function DefaultInfo({ formData, onUpdatedField }: Props) {
                 </section>
 
                 {/* MARK: 제목 및 공개여부 */}
-                <section id="doc-title-and-public" className='flex-1 flex gap-[31.25px]'>
+                <section id="doc-title-and-public" className='flex-1 flex gap-[25px]'>
                     <div className='flex-1'>
                         <label>제목 *</label>
                         <InputField
@@ -66,7 +66,7 @@ export function DefaultInfo({ formData, onUpdatedField }: Props) {
                 </section>
 
                 {/* MARK: - 저자 정보 */}
-                <section id="doc-authors" className="w-full flex gap-[31.25px]">
+                <section id="doc-authors" className="w-full flex gap-[25px]">
                     {/* MARK: 주저자 */}
                     <div className='flex-1'>
                         <label>주저자 *</label>
@@ -104,7 +104,7 @@ export function DefaultInfo({ formData, onUpdatedField }: Props) {
                     </div>
                 </section>
 
-                <section id="doc-info-publish" className="w-full flex gap-[31.25px]">
+                <section id="doc-info-publish" className="w-full flex gap-[25px]">
                     <div className='flex-1'>
                         <label>자료 발행일 *</label>
                         <Popover>
@@ -114,7 +114,7 @@ export function DefaultInfo({ formData, onUpdatedField }: Props) {
                                         {publishDate ? format(publishDate, 'yyyy-MM-dd') : '연도 - 월 - 일'}
                                     </span>
 
-                                    <div className="relative aspect-[13.5/15] w-[16.875px]">
+                                    <div className="relative aspect-[13.5/15] w-[13.5px]">
                                         <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 14 15" fill="none">
                                             <path d="M12.25 1.5H11.375V0.625C11.375 0.458333 11.3177 0.317708 11.2031 0.203125C11.0885 0.0885417 10.9479 0.03125 10.7812 0.03125C10.6146 0.03125 10.474 0.0885417 10.3594 0.203125C10.2448 0.317708 10.1875 0.458333 10.1875 0.625V1.5H3.0625V0.625C3.0625 0.458333 3.00521 0.317708 2.89062 0.203125C2.77604 0.0885417 2.63542 0.03125 2.46875 0.03125C2.30208 0.03125 2.16146 0.0885417 2.04688 0.203125C1.93229 0.317708 1.875 0.458333 1.875 0.625V1.5H1C0.729167 1.5 0.494792 1.59896 0.296875 1.79688C0.0989583 1.99479 0 2.22917 0 2.5V13.5C0 13.7708 0.0989583 14.0052 0.296875 14.2031C0.494792 14.401 0.729167 14.5 1 14.5H12.25C12.5208 14.5 12.7552 14.401 12.9531 14.2031C13.151 14.0052 13.25 13.7708 13.25 13.5V2.5C13.25 2.22917 13.151 1.99479 12.9531 1.79688C12.7552 1.59896 12.5208 1.5 12.25 1.5ZM12.0625 13.3125H1.1875V5.5H12.0625V13.3125Z" fill="#1C1B1F"/>
                                         </svg>

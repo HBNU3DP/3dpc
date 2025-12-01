@@ -15,7 +15,7 @@ export default function Button({
 	...props
 }: ButtonProps) {
     // MARK: - 공통 스타일
-    const baseStyles = "flex rounded-[12.5px] text-[15px] md:text-[20px] font-regular py-[8.75px] px-[18.75px] gap-[6.25px]"
+    const baseStyles = "flex rounded-[10px] text-[12px] md:text-[16px] font-regular py-[7px] px-[15px] gap-[5px]"
 
     const variantStyles = {
         create: "bg-text-point hover:bg-primary-500 transition-colors text-white",

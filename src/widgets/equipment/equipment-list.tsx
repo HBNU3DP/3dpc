@@ -168,7 +168,7 @@ export function EquipmentList() {
 						<button
 							key={category.value}
 							onClick={() => setSelectedCategory(category.value)}
-							className={`px-6 py-2.5 rounded-[12.5px] text-14 font-medium transition-all ${
+							className={`px-6 py-2.5 rounded-[10px] text-14 font-medium transition-all ${
 								selectedCategory === category.value
 									? 'bg-text-point text-white'
 									: 'bg-white text-text-description border border-border hover:border-text-point hover:text-text-point'
@@ -268,13 +268,13 @@ export function EquipmentList() {
 									<div className="absolute top-2 right-2 flex gap-2">
 										{/* 게시 상태 배지 (임시저장/비공개만 표시) */}
 										{equipment.publishStatus === 'draft' && (
-											<span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-orange-500 text-white">
+											<span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
 												임시저장
 											</span>
 										)}
 
 										{/* 장비 상태 배지 */}
-										<span className={`inline-block px-2 py-1 rounded text-[12.5px] font-semibold ${
+										<span className={`inline-block px-2 py-1 rounded text-[10px] font-semibold ${
 											equipment.status === '운영중'
 												? 'bg-green-500 text-white'
 												: equipment.status === '점검중'
@@ -289,12 +289,12 @@ export function EquipmentList() {
 								{/* 장비 정보 */}
 								<div>
 									<h3 className="mb-2 line-clamp-2">{equipment.name}</h3>
-									<p className="text-[#979797] text-[17.5px] mb-1">{equipment.model}</p>
-									<p className="text-[#414141] text-[13.75px]">{equipment.manufacturer}</p>
+									<p className="text-[#979797] text-[14px] mb-1">{equipment.model}</p>
+									<p className="text-[#414141] text-[11px]">{equipment.manufacturer}</p>
 
 									{/* 카테고리 */}
 									<div className="mt-2">
-										<span className="px-2 py-1 bg-[#F5F5F5] rounded text-[12.5px]">
+										<span className="px-2 py-1 bg-[#F5F5F5] rounded text-[10px]">
 											{equipment.category}
 										</span>
 									</div>
@@ -305,14 +305,14 @@ export function EquipmentList() {
 											<Button
 												status="create"
 												onClick={() => handleEdit(equipment.id)}
-												className="flex-1 px-4 py-2 text-[15px] items-center justify-center"
+												className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
 											>
 												수정
 											</Button>
 											<Button
 												status="cancle"
 												onClick={() => handleDelete(equipment.id)}
-												className="flex-1 px-4 py-2 text-[15px] items-center justify-center"
+												className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
 											>
 												삭제
 											</Button>

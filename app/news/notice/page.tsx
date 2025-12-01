@@ -234,12 +234,12 @@ export default function CreateContents() {
                     onUpdatedField={updateFormField}
                 />
             </main>
-            <footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
+            <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
                 {/* MARK: - 버튼 위젯 */}
                 <Button 
                     status="cancle"
                     onClick={() => router.push('/news')}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
                     disabled={isLoading}
                 >
                     취소
@@ -248,7 +248,7 @@ export default function CreateContents() {
                     status="saveDraft"
                     onClick={handleSaveDraft}
                     disabled={isLoading}
-                    className='px-[37.5px] py-[15px]'
+                    className='px-[30px] py-[12px]'
                 >
                     {isLoading ? '처리 중...' : '임시저장'}
                 </Button>
@@ -256,7 +256,7 @@ export default function CreateContents() {
                     status="create"
                     onClick={handlePublish}
                     disabled={isLoading}
-                    className='px-[37.5px] py-[15px]'
+                    className='px-[30px] py-[12px]'
                 >
                     {isLoading ? '처리 중...' : '게시하기'}
                 </Button>

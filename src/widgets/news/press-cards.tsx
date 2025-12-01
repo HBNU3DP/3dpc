@@ -98,17 +98,17 @@ export function PressCards() {
         <>
             {/* MARK: - 로딩 상태 */}
             {isLoading && (
-                <div className='grid grid-cols-2 gap-[32.5px]'>
+					<div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[26px]'>
                     {[...Array(6)].map((_, index) => (
-                        <div key={index} className='flex border border-[#E5E7EB] px-4 py-3 rounded-[12.5px] gap-4 animate-pulse'>
+                        <div key={index} className='flex border border-[#E5E7EB] px-4 py-3 rounded-[10px] gap-4 animate-pulse'>
                             {/* 이미지 스켈레톤 */}
-                            <div className='w-[150px] h-[150px] bg-gray-200 rounded-[10px]' />
+                            <div className='w-[120px] h-[120px] bg-gray-200 rounded-[8px]' />
 
                             {/* 내용 스켈레톤 */}
                             <div className='flex flex-col flex-1 justify-between'>
                                 <div>
                                     <div className='flex gap-2 items-center mb-2'>
-                                        <div className='w-16 h-6 bg-gray-200 rounded-[2.5px]' />
+                                        <div className='w-16 h-6 bg-gray-200 rounded-[2px]' />
                                         <div className='w-20 h-4 bg-gray-200 rounded' />
                                     </div>
                                     <div className='w-full h-5 bg-gray-200 rounded mb-2' />
@@ -170,23 +170,23 @@ export function PressCards() {
 
             {/* MARK: - 언론보도 목록 */}
             {!isLoading && !error && visiblePress.length > 0 && (
-                <>
-                    <div className='grid grid-cols-2 gap-[32.5px]'>
+			<>
+				<div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[26px]'>
                         {items.map((press) => (
                             <div
                                 key={press.id}
-                                className='flex border border-[#1A7AA4] px-4 py-3 rounded-[12.5px] gap-4 relative'
+                                className='flex border border-[#1A7AA4] px-4 py-3 rounded-[10px] gap-4 relative'
                             >
                                 {/* 상태 뱃지 + 삭제 버튼 */}
                                 <div className="absolute top-2 right-2 flex flex-col gap-2 items-end">
                                     <div className="flex gap-2">
                                         {press.publishStatus === 'draft' && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-orange-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
                                                 임시저장
                                             </span>
                                         )}
                                         {press.publishStatus === 'private' && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-gray-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
                                                 비공개
                                             </span>
                                         )}
@@ -223,7 +223,7 @@ export function PressCards() {
                                                     alert(err instanceof Error ? err.message : '삭제 중 오류가 발생했습니다');
                                                 }
                                             }}
-                                            className="aspect-square w-[30px] hover:opacity-70 transition-opacity"
+                                            className="aspect-square w-[24px] hover:opacity-70 transition-opacity"
                                         >
                                             <svg xmlns="http://www.w3.org/2000/svg" className="w-full h-full" viewBox="0 0 24 24">
                                                 <path fill="none" stroke="#979797" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 6L6 18M6 6l12 12" />
@@ -233,7 +233,7 @@ export function PressCards() {
                                 </div>
 
                                 {/* 이미지 */}
-                                <div className='w-[150px] h-[125px] flex-shrink-0 rounded overflow-hidden bg-gray-100'>
+                                <div className='w-[120px] h-[100px] flex-shrink-0 rounded overflow-hidden bg-gray-100'>
                                     {press.imageUrl ? (
                                         <img
                                             src={press.imageUrl}
@@ -256,15 +256,15 @@ export function PressCards() {
                                 <div className='flex flex-col flex-1 justify-between'>
                                     <div>
                                         <div className='flex gap-2 items-center mb-2'>
-                                            <span className='inline-block px-3 py-1 rounded-[2.5px] text-[15px] font-semibold bg-[#1A7AA4] text-white'>
+                                            <span className='inline-block px-3 py-1 rounded-[2px] text-[12px] font-semibold bg-[#1A7AA4] text-white'>
                                                 {press.mediaName || '언론사'}
                                             </span>
-                                            <p className='text-[#6B7280] font-[400] text-[15px]'>
+                                            <p className='text-[#6B7280] font-[400] text-[12px]'>
                                                 {new Date(press.publishDate).toLocaleDateString('ko-KR')}
                                             </p>
                                         </div>
 
-                                        <h1 className='text-[#1A7AA4] font-[700] text-[20px] mb-1 line-clamp-2'>{press.title}</h1>
+                                        <h1 className='text-[#1A7AA4] font-[700] text-[16px] mb-1 line-clamp-2'>{press.title}</h1>
                                     </div>
 
                                     {press.sourceUrl ? (
@@ -272,13 +272,13 @@ export function PressCards() {
                                             href={press.sourceUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className='text-[#4B5563] font-[400] text-[17.5px] hover:underline truncate'
+                                            className='text-[#4B5563] font-[400] text-[14px] hover:underline truncate'
                                             onClick={(e) => e.stopPropagation()}
                                         >
                                             원문 보기 →
                                         </a>
                                     ) : (
-                                        <p className='text-[#9CA3AF] font-[400] text-[17.5px]'>원문 링크 없음</p>
+                                        <p className='text-[#9CA3AF] font-[400] text-[14px]'>원문 링크 없음</p>
                                     )}
                                 </div>
                             </div>

@@ -222,31 +222,31 @@ export function NoticeCards() {
 
             {/* MARK: - 공지사항 목록 카드 */}
             {!isLoading && !error && visibleNotices.length > 0 && (
-                <>
-                    {/* 필터 및 정렬 드롭다운 */}
-                    <div className='flex gap-4 items-center mb-6'>
-                        <div className='flex gap-3'>
-                            {/* 카테고리 필터 */}
-                            <div className='w-[225px]'>
-                                <Dropdown
-                                    options={CATEGORY_OPTIONS}
-                                    value={selectedCategory}
-                                    onChange={(value) => {
+			<>
+				{/* 필터 및 정렬 드롭다운 */}
+				<div className='flex flex-col gap-4 mb-6 md:flex-row md:items-center md:justify-between'>
+					<div className='flex flex-col gap-3 sm:flex-row'>
+						{/* 카테고리 필터 */}
+						<div className='w-full sm:w-[180px]'>
+							<Dropdown
+								options={CATEGORY_OPTIONS}
+								value={selectedCategory}
+								onChange={(value) => {
                                         console.log('카테고리 변경:', value);
                                         setSelectedCategory(value);
                                     }}
                                     placeholder="카테고리 선택"
                                 />
                             </div>
-                        </div>
+					</div>
 
-                        {/* 정렬 드롭다운 */}
-                        <div className='w-[175px]'>
-                            <Dropdown
-                                options={SORT_OPTIONS}
-                                value={sortOrder}
-                                onChange={(value) => {
-                                    console.log('정렬 변경:', value);
+					{/* 정렬 드롭다운 */}
+					<div className='w-full sm:w-[140px]'>
+						<Dropdown
+							options={SORT_OPTIONS}
+							value={sortOrder}
+							onChange={(value) => {
+								console.log('정렬 변경:', value);
                                     setSortOrder(value);
                                 }}
                             />
@@ -271,52 +271,52 @@ export function NoticeCards() {
                                 선택한 카테고리에 등록된 공지사항이 없습니다.
                             </p>
                         </div>
-                    ) : (
-                        <div className='grid grid-cols-3 gap-[61.25px]'>
+					) : (
+						<div className='grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-[49px]'>
                         {items.map((notice) => (
                             <div
                                 key={notice.id}
-                                className='w-full aspect-[312/159] rounded-[12.5px] px-[18.75px] py-[16.25px] bg-white border border-[#DDDDDD] flex flex-col justify-between relative'
+                                className='w-full aspect-[312/159] rounded-[10px] px-[15px] py-[13px] bg-white border border-[#DDDDDD] flex flex-col justify-between relative'
                             >
                                 {/* 카테고리 뱃지 + 게시일 */}
                                 <div className='flex justify-between items-start'>
                                     <div className='flex gap-2 items-center'>
                                         {/* 카테고리별 색상 적용 */}
-                                        <div className={`rounded-[5px] px-[12.5px] py-[6.25px] text-[15px] font-semibold ${getCategoryColor(notice.category).bg} ${getCategoryColor(notice.category).text}`}>
+                                        <div className={`rounded-[4px] px-[10px] py-[5px] text-[12px] font-semibold ${getCategoryColor(notice.category).bg} ${getCategoryColor(notice.category).text}`}>
                                             {getCategoryLabel(notice.category)}
                                         </div>
                                         {/* 상태 뱃지 - 카테고리 옆에 배치 */}
                                         {notice.publishStatus === 'draft' && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-orange-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
                                                 임시저장
                                             </span>
                                         )}
                                         {notice.publishStatus === 'private' && (
-                                            <span className="inline-block px-2 py-1 rounded text-[12.5px] font-semibold bg-gray-500 text-white">
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
                                                 비공개
                                             </span>
                                         )}
                                     </div>
-                                    <p className='font-[400] text-[#02545E] text-[17.5px]'>
+                                    <p className='font-[400] text-[#02545E] text-[14px]'>
                                         {new Date(notice.publishedAt || notice.createdAt).toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '.').replace(/\.$/, '')}
                                     </p>
                                 </div>
 
                                 {/* 타이틀 + 디바이더 */}
                                 <div>
-                                    <h1 className='text-[20px] font-semibold text-[#111827] line-clamp-1'>{notice.title}</h1>
-                                    <div className="bg-gradient-to-r from-[#039CB9] to-[#039CB900] h-[3.75px] mt-1.5"/>
+                                    <h1 className='text-[16px] font-semibold text-[#111827] line-clamp-1'>{notice.title}</h1>
+                                    <div className="bg-gradient-to-r from-[#039CB9] to-[#039CB900] h-[3px] mt-1.5"/>
                                 </div>
 
                                 {/* 내용 (2줄 이내) */}
-                                <p className='line-clamp-2 text-[#414141] font-[300] text-[13.75px]'>
+                                <p className='line-clamp-2 text-[#414141] font-[300] text-[11px]'>
                                     {notice.content?.replace(/<[^>]*>/g, '') || '내용 없음'}
                                 </p>
 
                                 {/* 조회수 + 자세히 보기 */}
                                 <div className='flex items-center justify-between'>
-                                    <div className='flex items-center gap-[2.5px]'>
-                                        <div className='aspect-[14/12] max-w-[17.5px]'>
+                                    <div className='flex items-center gap-[2px]'>
+                                        <div className='aspect-[14/12] max-w-[14px]'>
                                             <svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 14 12" fill="none">
                                                 <g clipPath="url(#clip0_722_2486)">
                                                     <path d="M6.75039 0.75C4.85664 0.75 3.34023 1.6125 2.23633 2.63906C1.13945 3.65625 0.405859 4.875 0.0589844 5.71172C-0.0183594 5.89687 -0.0183594 6.10312 0.0589844 6.28828C0.405859 7.125 1.13945 8.34375 2.23633 9.36094C3.34023 10.3875 4.85664 11.25 6.75039 11.25C8.64414 11.25 10.1605 10.3875 11.2645 9.36094C12.3613 8.34141 13.0949 7.125 13.4441 6.28828C13.5215 6.10312 13.5215 5.89687 13.4441 5.71172C13.0949 4.875 12.3613 3.65625 11.2645 2.63906C10.1605 1.6125 8.64414 0.75 6.75039 0.75ZM3.37539 6C3.37539 5.10489 3.73097 4.24645 4.36391 3.61351C4.99684 2.98058 5.85529 2.625 6.75039 2.625C7.6455 2.625 8.50394 2.98058 9.13688 3.61351C9.76981 4.24645 10.1254 5.10489 10.1254 6C10.1254 6.89511 9.76981 7.75355 9.13688 8.38649C8.50394 9.01942 7.6455 9.375 6.75039 9.375C5.85529 9.375 4.99684 9.01942 4.36391 8.38649C3.73097 7.75355 3.37539 6.89511 3.37539 6ZM6.75039 4.5C6.75039 5.32734 6.07773 6 5.25039 6C5.08398 6 4.92461 5.97187 4.77461 5.92266C4.6457 5.88047 4.4957 5.96016 4.50039 6.09609C4.50742 6.25781 4.53086 6.41953 4.57539 6.58125C4.89648 7.78125 6.13164 8.49375 7.33164 8.17266C8.53164 7.85156 9.24414 6.61641 8.92305 5.41641C8.66289 4.44375 7.80273 3.78984 6.84648 3.75C6.71055 3.74531 6.63086 3.89297 6.67305 4.02422C6.72227 4.17422 6.75039 4.33359 6.75039 4.5Z" fill="#9CA3AF"/>
@@ -328,11 +328,11 @@ export function NoticeCards() {
                                                 </defs>
                                             </svg>
                                         </div>
-                                        <p className='text-[#9CA3AF] font-[300] text-[15px]'>{notice.viewCount || 0}</p>
+                                        <p className='text-[#9CA3AF] font-[300] text-[12px]'>{notice.viewCount || 0}</p>
                                     </div>
 
                                     <button
-                                        className='text-[#8ECED8] text-[13.75px] font-[300] hover:text-[#039CB9] transition-colors cursor-pointer'
+                                        className='text-[#8ECED8] text-[11px] font-[300] hover:text-[#039CB9] transition-colors cursor-pointer'
                                         onClick={() => router.push(`/news/notice/${notice.id}`)}
                                     >
                                         자세히보기

@@ -267,30 +267,30 @@ export default function CreateActivity() {
                 <p className='section-description'>교육 사진 및 내용을  등록하고 관리합니다</p>
             </header>
 
-            <main className='flex flex-col gap-[31.25px] mt-14'>
+            <main className='flex flex-col gap-[25px] mt-14'>
                 <BasicInput formData={formData} onUpdateField={updateFormField}/>
                 <ActivityContents formData={formData} onUpdateField={updateFormField}/>
                 <ActivityFiles formData={formData} onUpdatedField={updateFormField}/>
                 <ActivityPostSettings formData={formData} onUpdateField={updateFormField}/>
             </main>
 
-            <footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
+            <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
                 <Button
                     status='cancle'
                     onClick={() => router.push('/news')}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
                     disabled={isLoading}
                 >취소</Button>
                 <Button
                     status='saveDraft'
                     onClick={handleSaveDraft}
-                    className='px-[37.5px] py-[15px]'
+                    className='px-[30px] py-[12px]'
                     disabled={isLoading}
                 >임시저장</Button>
                 <Button
                     status='create'
                     onClick={handlePublish}
-                    className='px-[37.5px] py-[15px]'
+                    className='px-[30px] py-[12px]'
                     disabled={isLoading}
                 >게시하기</Button>
 

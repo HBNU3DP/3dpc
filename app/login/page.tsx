@@ -67,7 +67,7 @@ export default function LoginPage() {
                     <h1 className="section-title-ko mb-3 lg:mb-6">로그인 하기</h1>
                 </section>
 
-                <div className="w-[726.25px] mx-auto mt-5 mb-[171.25px]">
+                <div className="w-[581px] mx-auto mt-5 mb-[137px]">
                     <LoginForm formData={formData} onUpdateField={updateFormField} />
                 </div>
             </main>

@@ -1,6 +1,6 @@
 export function CardSkeleton() {
 	return (
-		<div className="w-full aspect-[312/159] rounded-[12.5px] px-[18.75px] py-[16.25px] bg-white border border-[#DDDDDD] animate-pulse">
+		<div className="w-full aspect-[312/159] rounded-[10px] px-[15px] py-[13px] bg-white border border-[#DDDDDD] animate-pulse">
 			<div className="flex justify-between items-center mb-3">
 				<div className="h-5 w-20 bg-gray-200 rounded"></div>
 				<div className="h-4 w-24 bg-gray-200 rounded"></div>

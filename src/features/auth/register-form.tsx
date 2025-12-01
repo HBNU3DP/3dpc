@@ -145,13 +145,13 @@ export function RegisterForm({ formData, onUpdateField }: RegisterProps) {
                     status="cancle"
                     type="button"
                     onClick={() => router.push('/login')}
-                    className="py-[15px] px-[50px]">
+                    className="py-[12px] px-[40px]">
                     <p>취소</p>
                 </Button>
                 <Button 
                     status="create"
                     type="submit"
-                    className="py-[15px] px-[50px]">
+                    className="py-[12px] px-[40px]">
                     <p>회원가입</p>
                 </Button>
             </footer>

@@ -24,7 +24,7 @@ export function DefaultInfo({ formData, onUpdatedField}: Props) {
         <div className='flex-1 form-section'>
             <h1>장비 기본 정보</h1>
 
-            <div className='flex-1 flex gap-[31.25px]'>
+            <div className='flex-1 flex gap-[25px]'>
                 <section id="equip-name" className='flex-1'>
                     <label>장비명 *</label>
                     <InputField
@@ -43,7 +43,7 @@ export function DefaultInfo({ formData, onUpdatedField}: Props) {
                 </section>
             </div>
 
-            <div className='flex-1 flex gap-[31.25px]'>
+            <div className='flex-1 flex gap-[25px]'>
                 <section id="equip-manufacturer" className='flex-1'>
                     <label>제조사*</label>
                     <InputField
@@ -66,7 +66,7 @@ export function DefaultInfo({ formData, onUpdatedField}: Props) {
             <section id="equip-description">
                 <label>간단한 소개</label>
                 <textarea
-                    className='input-filed w-full aspect-[675/94] min-h-[117.5px] resize-none'
+                    className='input-filed w-full aspect-[675/94] min-h-[94px] resize-none'
                     placeholder='장비에 대한 간단한 설명을 입력하세요'
                     value={formData.description}
                     onChange={(e) => onUpdatedField('description', e.target.value)}

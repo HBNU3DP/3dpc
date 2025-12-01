@@ -84,10 +84,10 @@ export function Navigation() {
                             />
                         </div>
                         
-                        <h1 className='text-semibold text-[20px] lg:text-[32.5px] ml-1 lg:ml-3'>스마트 3D프린팅 센터</h1>
+                        <h1 className='text-semibold text-[16px] lg:text-[26px] ml-1 lg:ml-3'>스마트 3D프린팅 센터</h1>
                     </Link>
                     {/* MARK: - 데스크탑 버튼 */}
-                    <nav className='hidden sm:flex gap-9 text-[15px] lg:text-16 text-text-default items-center'>
+                    <nav className='hidden sm:flex gap-9 text-[12px] lg:text-16 text-text-default items-center'>
                         
                         <div className='flex text-white justify-center'>
                             <Link href="/introduce">사업단 소개</Link>
@@ -124,13 +124,13 @@ export function Navigation() {
 
             {/* MARK: - 모바일 */}
             <div className='block sm:hidden bg-black/50 backdrop-blur'>
-                <div className='flex items-center justify-between py-4 px-2 max-h-[62.5px]'>
+                <div className='flex items-center justify-between py-4 px-2 max-h-[50px]'>
                     {/* MARK: - 로고 */}
                     <Link 
                         href="/"
                         className='flex text-white'
                     >   
-                        <div className='relative aspect-[1/1] min-w-[45px]'>
+                        <div className='relative aspect-[1/1] min-w-[36px]'>
                             <Image
                                 src={'/logo-3dp.svg'}
                                 alt='logo'

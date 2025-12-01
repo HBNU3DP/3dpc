@@ -27,17 +27,17 @@ export function PressPostConfig({formData, onUpdatedField}: Props) {
                             value={formData.tags}
                             onChange={(e: ChangeEvent<HTMLInputElement>) => onUpdatedField('tags', e.target.value)}
                         />
-                        <p className="text-[15px] text-[#AAAAAA] mt-1">예 : 3D프린팅, 금속, 연구성과</p>
+                        <p className="text-[12px] text-[#AAAAAA] mt-1">예 : 3D프린팅, 금속, 연구성과</p>
                     </section>
 
                     <section id='press-public-config'>
-                        <label className="form-label mb-[22.5px]">공개 설정</label>
+                        <label className="form-label mb-[18px]">공개 설정</label>
                         <div className="flex gap-2 items-center">
                             <Switch
                                 checked={formData.publishStatus === 'published'}
                                 onCheckedChange={(checked) => onUpdatedField('publishStatus', checked ? 'published' : 'private')}
                             />
-                            <p className="text-[#979797] text-[17.5px] text-light">
+                            <p className="text-[#979797] text-[14px] text-light">
                                 {formData.publishStatus === 'published' ? '공개' : '비공개'}
                             </p>
                         </div>

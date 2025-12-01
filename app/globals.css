@@ -32,10 +32,11 @@
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
-  --radius: 12.5px;
-  --spacing: 0.3125rem;
-  --text-xs: 0.9375rem;
-  --text-sm: 1.09375rem;
+  --scale-factor: 1;
+  --radius: calc(10px * var(--scale-factor));
+  --spacing: calc(0.25rem * var(--scale-factor));
+  --text-xs: calc(0.75rem * var(--scale-factor));
+  --text-sm: calc(0.875rem * var(--scale-factor));
 }
 
 
@@ -62,32 +63,32 @@
   --color-text-default: #333333; /* text-text-default 으로 사용*/
   --color-text-description: #9F9F9F;
   --color-text-point: #039CB9;
-  --spacing: 0.3125rem;
+  --spacing: calc(0.25rem * var(--scale-factor));
 
   /* MARK: - 폰트 (크기 fontSize) */
-  --text-10: 12.5px;
-  --text-11: 13.75px;
-  --text-12: 15px;
-  --text-13: 16.25px; /* text'-13' 으로 사용*/
-  --text-14: 17.5px;
-  --text-15: 18.75px;
-  --text-16: 20px;
-  --text-17: 21.25px;
-  --text-18: 22.5px;
-  --text-19: 23.75px;
-  --text-20: 25px;
-  --text-22: 27.5px;
-  --text-24: 30px;
-  --text-25: 31.25px;
-  --text-26: 32.5px;
-  --text-28: 35px;
-  --text-30: 37.5px;
-  --text-32: 40px;
-  --text-35: 43.75px;
-  --text-36: 45px;
-  --text-40: 50px;
-  --text-45: 56.25px;
-  --text-90: 112.5px;
+  --text-10: calc(10px * var(--scale-factor));
+  --text-11: calc(11px * var(--scale-factor));
+  --text-12: calc(12px * var(--scale-factor));
+  --text-13: calc(13px * var(--scale-factor)); /* text'-13' 으로 사용*/
+  --text-14: calc(14px * var(--scale-factor));
+  --text-15: calc(15px * var(--scale-factor));
+  --text-16: calc(16px * var(--scale-factor));
+  --text-17: calc(17px * var(--scale-factor));
+  --text-18: calc(18px * var(--scale-factor));
+  --text-19: calc(19px * var(--scale-factor));
+  --text-20: calc(20px * var(--scale-factor));
+  --text-22: calc(22px * var(--scale-factor));
+  --text-24: calc(24px * var(--scale-factor));
+  --text-25: calc(25px * var(--scale-factor));
+  --text-26: calc(26px * var(--scale-factor));
+  --text-28: calc(28px * var(--scale-factor));
+  --text-30: calc(30px * var(--scale-factor));
+  --text-32: calc(32px * var(--scale-factor));
+  --text-35: calc(35px * var(--scale-factor));
+  --text-36: calc(36px * var(--scale-factor));
+  --text-40: calc(40px * var(--scale-factor));
+  --text-45: calc(45px * var(--scale-factor));
+  --text-90: calc(90px * var(--scale-factor));
 
 
 
@@ -112,6 +113,12 @@
   
 }
 
+@media (min-width: 1000px) {
+  :root {
+    --scale-factor: 1.25;
+  }
+}
+
 /* MARK: - 기본 스타일*/
 body {
   background: hsl(var(--background));
@@ -122,7 +129,7 @@ body {
 /* MARK: - 커스텀 컴포넌트*/
 @layer components {
   .card {
-    @apply rounded-lg px-2 py-2 lg:px-3 lg:py-3 border border-[1.0875px] border-border;
+    @apply rounded-lg px-2 py-2 lg:px-3 lg:py-3 border border-[0.87px] border-border;
   }
 
   .section-title-ko {
@@ -142,7 +149,7 @@ body {
     lg:mb-2 
     
     /* font-size*/
-    text-[15px]
+    text-[12px]
     lg:text-20
   }
   .section-description {
@@ -167,28 +174,28 @@ body {
     absolute
     z-10
     text-text-point
-    text-[50px]
+    text-[40px]
     right-0
-    bottom-[-37.5px]
-    md:text-[75px]
-    md:bottom-[-50px]
+    bottom-[-30px]
+    md:text-[60px]
+    md:bottom-[-40px]
     lg:text-90
-    lg:bottom-[-62.5px] 
-    lg:right-[-10px]
+    lg:bottom-[-50px] 
+    lg:right-[-8px]
   }
 
   .director-message {
     @apply
     flex flex-col text-regular text-text-default
-    text-[15px] mb-5 gap-2
-    md:text-[17.5px] md:mb-7 gap-3
-    lg:text-[20px] lg:mb-9 gap-4
+    text-[12px] mb-5 gap-2
+    md:text-[14px] md:mb-7 gap-3
+    lg:text-[16px] lg:mb-9 gap-4
   }
 
   .smart-title {
     @apply 
     text-bold text-[#1F2937] 
-    text-14 pb-[3.75px]
+    text-14 pb-[3px]
     md:text-16 md:pb-1
     lg:text-20 lg:pb-1.5
   }
@@ -196,19 +203,19 @@ body {
     @apply text-primary-500 text-16 text-semibold
   }
   .smart-description-title {
-    @apply text-semibold text-[#374151] text-[18.75px]
+    @apply text-semibold text-[#374151] text-[15px]
   }
 
   .smart-description {
-    @apply text-regular text-[15px] text-[#4B5563] whitespace-pre-line mb-3.5
+    @apply text-regular text-[12px] text-[#4B5563] whitespace-pre-line mb-3.5
   }
 
   .building-img {
     @apply
     relative aspect-[253/189] w-full
-    min-h-[212.5px]
-    md:w-[262.5px] md:h-[196.25px]
-    lg:w-[316.25px] lg:h-[236.25px]
+    min-h-[170px]
+    md:w-[210px] md:h-[157px]
+    lg:w-[253px] lg:h-[189px]
   }
 
   .footer-title {
@@ -229,8 +236,8 @@ body {
   .vector-icon {
     @apply
     aspect-square 
-    w-[25px] 
-    lg:min-w-[35px]
+    w-[20px] 
+    lg:min-w-[28px]
   }
 
   .footer-divier {
@@ -250,27 +257,27 @@ body {
   .history-slider-contents {
   @apply
   text-[#374151]
-  text-[10px]
+  text-[8px]
   lg:text-16
   }
 
   .input-filed {
-    @apply w-full rounded-[11.25px] bg-white border border-[#DDDDDD] py-[16.25px] px-[16.25px] text-regular text-[20px] focus:outline-none focus:ring-1 focus:ring-[#039CB9]
+    @apply w-full rounded-[9px] bg-white border border-[#DDDDDD] py-[13px] px-[13px] text-regular text-[16px] focus:outline-none focus:ring-1 focus:ring-[#039CB9]
   }
 
   .form-section {
-    @apply flex flex-col gap-[32.5px] px-[43.75px] py-[51.25px] border-[1.25px] border-[#DDDDDD] rounded-[18.75px]
+    @apply flex flex-col gap-[26px] px-[35px] py-[41px] border-[1px] border-[#DDDDDD] rounded-[15px]
   }
 
   .form-label {
-    @apply inline-block text-[17.5px] text-regular mb-[11.25px]
+    @apply inline-block text-[14px] text-regular mb-[9px]
   }
 
   .drag-zone-title {
-    @apply text-[25px] text-[#979797] text-default
+    @apply text-[20px] text-[#979797] text-default
   }
   .drag-zone-des {
-    @apply text-[17.5px] text-[#DDDDDD]/80 text-default mb-[27.5px]
+    @apply text-[14px] text-[#DDDDDD]/80 text-default mb-[22px]
   }
 }
 

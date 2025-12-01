@@ -14,7 +14,7 @@ export function AdditionalInfo({ formData, onUpdatedField }: Props) {
         <div className='form-section'>
             <h1>추가 정보</h1>
 
-            <div className='flex-1 flex gap-[31.25px]'>
+            <div className='flex-1 flex gap-[25px]'>
                 <section id="doc-related-projects" className='flex-1'>
                     <label>관련 프로젝트</label>
                     <InputField
@@ -46,7 +46,7 @@ export function AdditionalInfo({ formData, onUpdatedField }: Props) {
                 <label>추가 설명</label>
                 <textarea
                     placeholder='기타 특이사항이나 추가 설명이 있으면 입력해주세요'
-                    className='w-full aspect-[1060/94] resize-none min-h-[117.5px] input-filed'
+                    className='w-full aspect-[1060/94] resize-none min-h-[94px] input-filed'
                     value={formData.additionalNotes}
                     onChange={(e) => onUpdatedField('additionalNotes', e.target.value)}
                 />

@@ -151,12 +151,12 @@ export default function EducationRegister() {
                     title="교육 및 지원"
                     description="3D프린팅 전문인력 양성과 기업 지원을 통해 산업 생태계 발전에 기여합니다"
                 />
-                <p className="section-title-en mt-[31.25px]">MANAGEMENT</p>
+                <p className="section-title-en mt-[25px]">MANAGEMENT</p>
                 <h1 className="section-title-ko">교육 등록 및 관리</h1>
                 <p className="section-description">교육 사진 및 내용을 등록하고 관리합니다.</p>
             </header>
 
-            <main className="flex flex-col gap-[31.25px]">
+            <main className="flex flex-col gap-[25px]">
                 {/* MARK: - 기본 정보 위젯*/}
                 <BasicInput
                     formData={formData}
@@ -176,12 +176,12 @@ export default function EducationRegister() {
                 />
             </main>
 
-            <footer className="flex gap-[32.5px] justify-end mt-[31.25px] mb-[106.25px]">
+            <footer className="flex gap-[26px] justify-end mt-[25px] mb-[85px]">
                 {/* MARK: - 버튼 위젯 */}
                 <Button
                     status="cancle"
                     onClick={() => router.push('/education')}
-                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[37.5px] py-[15px]"
+                    className="hover:bg-[#DDDDDD]/12 transition-colors px-[30px] py-[12px]"
                     disabled={isLoading}
                 >
                     취소
@@ -190,7 +190,7 @@ export default function EducationRegister() {
                     status="saveDraft"
                     onClick={() => handleSubmit('draft')}
                     disabled={isLoading}
-                    className="px-[37.5px] py-[15px]"
+                    className="px-[30px] py-[12px]"
                 >
                     {isLoading ? '처리 중...' : '임시저장'}
                 </Button>
@@ -198,7 +198,7 @@ export default function EducationRegister() {
                     status="create"
                     onClick={() => handleSubmit(formData.publishStatus || 'published')}
                     disabled={isLoading}
-                    className="px-[37.5px] py-[15px]"
+                    className="px-[30px] py-[12px]"
                 >
                     {isLoading ? '처리 중...' : '게시하기'}
                 </Button>
