@@ -1123,7 +1123,7 @@ export const projectService = {
     const now = new Date().toISOString()
     const id = data.id || require('uuid').v4()
     const project = {
-      postId: data.postId || id,
+      postId: id,
       id,
       type: 'project',
       title: data.title || '',
