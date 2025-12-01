@@ -41,7 +41,7 @@ export function BasicInput({ formData, onUpdateField}: Props) {
 
                 <div className="grid grid-cols-2 gap-[25px]">
                     <section id='activity-date'>
-                        <label>활동 일시</label>
+                        <label>활동 일시 *</label>
                         <Popover>
                             <PopoverTrigger asChild>
                                 <button className="relative input-filed flex justify-between items-center">
@@ -75,7 +75,7 @@ export function BasicInput({ formData, onUpdateField}: Props) {
                     </section>
 
                     <section id='activity-location' className="flex-1">
-                        <label>활동 장소</label>
+                        <label>활동 장소 *</label>
                         <InputField
                             placeholder="활동이 진행된 장소를 입력하세요"
                             value={formData.location}

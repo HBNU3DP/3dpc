@@ -54,14 +54,19 @@ export function ActivityCards() {
     const fetchActivities = async () => {
         try {
             setIsLoading(true);
-            const response = await fetch('/api/activity');
+            const response = await fetch('/api/activity', { cache: 'no-store' });
 
             if (!response.ok) {
                 throw new Error('Failed to fetch activities');
             }
 
             const result = await response.json();
-            setActivities(result.data || []);
+            if (Array.isArray(result.data)) {
+                setActivities(result.data);
+            } else {
+                setActivities([]);
+                console.warn('Unexpected activity payload shape:', result);
+            }
         } catch (err) {
             console.error('Error fetching activities:', err);
             setError(err instanceof Error ? err.message : 'Unknown error');
@@ -76,18 +81,16 @@ export function ActivityCards() {
 
     // 권한에 따른 활동 필터링
     const visibleActivities = useMemo(() => {
-        return activities.filter(activity => {
-            // 임시저장 - 작성자 본인만
+        return activities.filter((activity) => {
             if (activity.publishStatus === 'draft') {
+                if (isAdmin) return true;
                 return activity.authorId === userId;
             }
 
-            // 비공개 - 관리자만
             if (activity.publishStatus === 'private') {
                 return isAdmin;
             }
 
-            // 공개 - 모두
             return true;
         });
     }, [activities, isAdmin, userId]);
@@ -189,7 +192,6 @@ export function ActivityCards() {
             {!isLoading && !error && activities.length === 0 && (
                 <>
                     <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
-                        {/* 아이콘 */}
                         <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
                                 <path
@@ -207,7 +209,6 @@ export function ActivityCards() {
                         </p>
                     </div>
 
-                    {/* 빈 상태에서도 글 작성 버튼 표시 */}
                     {isAdmin && (
                         <footer className='flex justify-center relative'>
                             <Button status="create" className='absolute right-0' onClick={() => router.push('/news/activity')}>
@@ -239,75 +240,84 @@ export function ActivityCards() {
 
                     <div className='w-full flex flex-col gap-20'>
                         {/* MARK: - 컨텐츠 영역 */}
-                        <div className='grid grid-cols-1 sm:grid-cols-3  gap-7'>
-                            {items.map((item) => (
-                                <div key={item.id} className='overflow-hidden card w-full h-auto'>
-                                    {/* MARK: - 썸네일 이미지 */}
-                                    <div className='relative aspect-[349/169] mb-4'>
-                                        <Image
-                                            src={item.mainImageUrl}
-                                            alt={item.title}
-                                            fill
-                                            className='rounded object-cover'
-                                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                            priority={false}
-                                            unoptimized={item.mainImageUrl.includes('s3.amazonaws.com')}
-                                        />
+                        <div className='grid grid-cols-1 sm:grid-cols-3 gap-7'>
+                            {items.map((item) => {
+                                const imageUrl = typeof item.mainImageUrl === 'string' ? item.mainImageUrl.trim() : '';
+                                const fallbackImage = '/instance/image-01.png';
+                                const contentPreview = item.content?.trim()
+                                    ? item.content
+                                    : '등록된 활동 내용이 없습니다.';
 
-                                        {/* 상태 뱃지 */}
-                                        <div className="absolute top-2 right-2 flex flex-col gap-2">
-                                            {/* 임시저장 뱃지 */}
-                                            {item.publishStatus === 'draft' && (
-                                                <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
-                                                    임시저장
-                                                </span>
-                                            )}
+                                return (
+                                    <div key={item.id} className='overflow-hidden card w-full h-auto'>
+                                        {/* MARK: - 썸네일 이미지 */}
+                                        <div className='relative aspect-[349/169] mb-4 overflow-hidden rounded'>
+                                            <Image
+                                                src={imageUrl || fallbackImage}
+                                                alt={item.title}
+                                                fill
+                                                className='object-cover'
+                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                priority={false}
+                                                unoptimized={imageUrl ? imageUrl.includes('s3.amazonaws.com') : false}
+                                            />
 
-                                            {/* 비공개 뱃지 */}
-                                            {item.publishStatus === 'private' && (
-                                                <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
-                                                    비공개
-                                                </span>
+                                            {/* 상태 뱃지 */}
+                                            <div className="absolute top-2 right-2 flex flex-col gap-2">
+                                                {item.publishStatus === 'draft' && (
+                                                    <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-orange-500 text-white">
+                                                        임시저장
+                                                    </span>
+                                                )}
+                                                {item.publishStatus === 'private' && (
+                                                    <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
+                                                        비공개
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* MARK: - 텍스트 */}
+                                        <div>
+                                            <h3 className='mb-3 text-[16px] font-semibold text-[#1F2937]'>{item.title}</h3>
+                                            <div className='text-[#414141] text-[11px] text-light mb-4 space-y-2'>
+                                                <p className='whitespace-pre-line line-clamp-3'>{contentPreview}</p>
+                                                <p className='block text-[#6B7280]'>
+                                                    {item.activityDate}
+                                                    {item.location ? ` · ${item.location}` : ''}
+                                                    {item.author ? ` · ${item.author}` : ''}
+                                                </p>
+                                            </div>
+
+                                            {/* 관리자 버튼 */}
+                                            {canEdit() && (
+                                                <div className="flex gap-2">
+                                                    <Button
+                                                        status="create"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            handleEdit(item.id);
+                                                        }}
+                                                        className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
+                                                    >
+                                                        수정
+                                                    </Button>
+                                                    <Button
+                                                        status="cancle"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            handleDelete(item.id);
+                                                        }}
+                                                        className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
+                                                    >
+                                                        삭제
+                                                    </Button>
+                                                </div>
                                             )}
                                         </div>
                                     </div>
-
-                                    {/* MARK: - 텍스트 */}
-                                    <>
-                                        <h3 className='mb-4'>{item.title}</h3>
-                                        <div className='text-[#414141] text-[11px] text-light mb-4'>
-                                            <p className='whitespace-pre-line line-clamp-3'>{item.content}</p>
-                                            <p className='block mt-2'>{item.activityDate} {item.author}</p>
-                                        </div>
-
-                                        {/* 관리자 버튼 */}
-                                        {canEdit() && (
-                                            <div className="flex gap-2 mt-4">
-                                                <Button
-                                                    status="create"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        handleEdit(item.id);
-                                                    }}
-                                                    className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
-                                                >
-                                                    수정
-                                                </Button>
-                                                <Button
-                                                    status="cancle"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        handleDelete(item.id);
-                                                    }}
-                                                    className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
-                                                >
-                                                    삭제
-                                                </Button>
-                                            </div>
-                                        )}
-                                    </>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
 
                         {/* MARK: - 페이지네이션 + 생성 버튼*/}
