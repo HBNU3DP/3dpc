@@ -44,6 +44,24 @@ export function Dropdown({options, value, defaultValue, placeholder, onChange, c
     }, [isOpen]);
     
 
+    const hasSyncedInitialValue = useRef(false);
+
+    useEffect(() => {
+        if (hasSyncedInitialValue.current) {
+            return;
+        }
+
+        if (value !== undefined && value !== null) {
+            hasSyncedInitialValue.current = true;
+            return;
+        }
+
+        if (internalValue) {
+            onChange?.(internalValue);
+            hasSyncedInitialValue.current = true;
+        }
+    }, [value, internalValue, onChange]);
+
     // MARK: 항목 선택
     function handleSelectOption(optionValue: string) {
         if (value === undefined) {
