@@ -196,8 +196,14 @@ export default function EquipmentRegister() {
 					title="장비 및 시설"
 					description="최첨단 3D프린팅 장비와 연구시설로 차세대 적층제조 기술을 선도합니다"
 				/>
+				<div className='flex flex-col items-center my-14'>
+					<p className="section-title-en">ACHIVEMENT</p>
+					<h1 className="section-title-ko">장비 관리 현황</h1>
+					<p className="section-description">등록된 장비들의 통계 정보를 확인하세요</p>
+				</div>
 			</header>
-
+			{/* 카운트 위젯  */}
+			<EquipmentCountWidget />
 			<div className='mt-14 mb-[50px]'>
 				<p className="section-title-en">MANAGEMENT</p>
 				<h1 className="section-title-ko">새로운 장비 추가</h1>
@@ -205,8 +211,8 @@ export default function EquipmentRegister() {
 			</div>
 
 
-			<main className='flex gap-[31px]'>
-                <section className="flex flex-col gap-[25px]">
+			<main className='flex-1 flex gap-[31px]'>
+                <section className="flex-2 flex flex-col gap-[25px]">
                     <DefaultInfo formData={formData} onUpdatedField={updateFormField} />
                     <Specifications formData={formData} onUpdatedField={updateFormField} />
                     <ImageUpload formData={formData} onUpdatedField={updateFormField} />
@@ -230,7 +236,7 @@ export default function EquipmentRegister() {
 					</footer>	
                 </section>
 
-                <section className='flex flex-col gap-5'>
+                <section className='flex-1 flex flex-col gap-5'>
 					<EquipPreview formData={formData}/>
                     <EquipmentHelper/>
                     <SpeedMenu />
