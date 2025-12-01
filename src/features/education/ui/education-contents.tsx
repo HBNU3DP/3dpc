@@ -17,7 +17,7 @@ export function EducationInput({ formData, onUpdateField }: Props) {
                 <h1>교육 내용</h1>
 
                 <section id="edu-description">
-                    <label className="form-label">교육 설명</label>
+                    <label className="form-label">교육 설명 *</label>
                     <InputField 
                         placeholder="교육의 목적, 내용, 주요 성과 등을 상세히 입력해주세요"
                         value={formData.content}
@@ -27,7 +27,7 @@ export function EducationInput({ formData, onUpdateField }: Props) {
 
                 <div className="flex gap-[25px]">
                     <section id="edu-instructor" className="flex-1">
-                        <label className="form-label">강사진</label>
+                        <label className="form-label">강사진 *</label>
                         <InputField 
                             placeholder="예 : 이종민 교수, 김영수 박사"
                             value={formData.instructor}
@@ -35,7 +35,7 @@ export function EducationInput({ formData, onUpdateField }: Props) {
                         />
                     </section>
                     <section id="edu-location" className="flex-1">
-                        <label className="form-label">교육 장소</label>
+                        <label className="form-label">교육 장소 *</label>
                         <InputField 
                             placeholder="예 : 한밭대학교 3D프린팅 사업단"
                             value={formData.location}
