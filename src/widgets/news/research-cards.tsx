@@ -18,12 +18,12 @@ const SORT_OPTIONS = [
 	{ value: 'oldest', label: '오래된순' },
 ];
 
-const MATERIAL_TYPE_OPTIONS = [
+type MaterialTypeOption = '논문' | '특허';
+
+const MATERIAL_TYPE_OPTIONS: { value: MaterialTypeOption; label: string }[] = [
 	{ value: '논문', label: '연구논문' },
 	{ value: '특허', label: '특허' },
-] as const;
-
-type MaterialTypeOption = (typeof MATERIAL_TYPE_OPTIONS)[number]['value'];
+];
 
 export function ResearchCards() {
     const router = useRouter();
