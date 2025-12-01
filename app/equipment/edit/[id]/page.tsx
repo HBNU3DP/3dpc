@@ -158,7 +158,7 @@ export default function EquipmentEditPage() {
 				</div>
 			</header>
 
-			{/* 카운트 위젯 (폼 위에 배치) */}
+			{/* 카운트 위젯  */}
 			<EquipmentCountWidget />
 			
 			<div className='mt-21 mb-[50px]'>
