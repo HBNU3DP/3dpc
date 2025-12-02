@@ -123,7 +123,7 @@ export default function EquipmentDetailPage() {
 			<div className="flex items-center justify-center min-h-screen">
 				<div className="w-full max-w-5xl mx-auto px-6 py-12 animate-pulse">
 					<div className="h-10 w-3/4 bg-gray-200 rounded mb-8" />
-					<div className="grid gap-10 lg:grid-cols-2">
+					<div className="grid gap-10 md:grid-cols-2">
 						<div className="aspect-[4/3] rounded-2xl bg-gray-200" />
 						<div className="space-y-4">
 							<div className="h-8 w-2/3 bg-gray-200 rounded" />
@@ -154,9 +154,9 @@ export default function EquipmentDetailPage() {
 				/>
 			</header>
 
-				<main className="max-w-[1100px] mx-auto mt-14 mb-20 px-4 lg:px-0">
-				<div className="grid gap-10 lg:gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
-					<section className="relative w-full overflow-hidden rounded-[20px] bg-[#F5F5F5] aspect-[3/2] sm:aspect-[4/3] lg:max-w-[520px] mx-auto lg:mx-0 lg:justify-self-center">
+				<main className="max-w-[1100px] mx-auto mt-14 mb-20 px-4 md:px-0">
+				<div className="grid gap-10 md:gap-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
+					<section className="relative w-full overflow-hidden rounded-[20px] bg-[#F5F5F5] aspect-[3/2] sm:aspect-[4/3] md:max-w-[520px] mx-auto md:mx-0 md:justify-self-center">
 						{equipment.imageUrl ? (
 							<Image
 									src={equipment.imageUrl}

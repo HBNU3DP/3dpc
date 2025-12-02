@@ -43,13 +43,13 @@ export function FacilityImageGrid() {
 
                         <div className='absolute inset-0 vignette-bottom-overlay'></div>
 
-                        <div className='absolute inset-x-0 bottom-0 px-3 md:px-4 lg:px-5 pb-4 md:pb-6 lg:pb-8 text-left z-10'>
-                            <h2 className='text-bold text-white text-18 md:text-22 lg:text-26 xl:text-30 pb-2 md:pb-3'>
+                        <div className='absolute inset-x-0 bottom-0 px-3 md:px-4 pb-4 md:pb-6 text-left z-10'>
+                            <h2 className='text-bold text-white text-18 md:text-22 xl:text-30 pb-2 md:pb-3'>
                                 {item.title}
                             </h2>
-                            <div className='flex flex-col gap-1.5 md:gap-2 lg:gap-3'>
+                            <div className='flex flex-col gap-1.5 md:gap-2'>
                                 {item.item.map((subItem, subIndex) => (
-                                    <p key={subIndex} className='text-white text-11 md:text-12 lg:text-13 leading-relaxed'>
+                                    <p key={subIndex} className='text-white text-11 md:text-12 leading-relaxed'>
                                         • {subItem}
                                     </p>
                                 ))}

@@ -203,8 +203,8 @@ export function ActivityCards() {
             {/* MARK: - 빈 상태 */}
             {!isLoading && !error && activities.length === 0 && (
                 <>
-                    <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
-                        <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
+                    <div className="flex flex-col items-center justify-center py-20 md:py-28">
+                        <div className="w-24 h-24 md:w-32 md:h-32 mb-6 text-[#DDDDDD]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
                                 <path
                                     fill="currentColor"
@@ -213,7 +213,7 @@ export function ActivityCards() {
                             </svg>
                         </div>
 
-                        <h3 className="text-text-default text-18 md:text-20 lg:text-24 text-semibold mb-2">
+                        <h3 className="text-text-default text-18 md:text-20 text-semibold mb-2">
                             등록된 활동이 없습니다
                         </h3>
                         <p className="text-text-description text-14 md:text-16 text-center">
@@ -261,7 +261,11 @@ export function ActivityCards() {
                                     : '등록된 활동 내용이 없습니다.';
 
                                 return (
-                                    <div key={item.id} className='overflow-hidden card w-full h-auto'>
+                                    <div
+                                        key={item.id}
+                                        className='overflow-hidden card w-full h-auto cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1'
+                                        onClick={() => router.push(`/news/activity/detail/${item.id}`)}
+                                    >
                                         {/* MARK: - 썸네일 이미지 */}
                                         <div className='relative aspect-[349/169] mb-4 overflow-hidden rounded'>
                                             <Image
@@ -301,31 +305,44 @@ export function ActivityCards() {
                                                 </p>
                                             </div>
 
-                                            {/* 관리자 버튼 */}
-                                            {canEdit() && (
-                                                <div className="flex gap-2">
-                                                    <Button
-                                                        status="create"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            handleEdit(item.id);
-                                                        }}
-                                                        className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
-                                                    >
-                                                        수정
-                                                    </Button>
-                                                    <Button
-                                                        status="cancle"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            handleDelete(item.id);
-                                                        }}
-                                                        className="flex-1 px-4 py-2 text-[12px] items-center justify-center"
-                                                    >
-                                                        삭제
-                                                    </Button>
-                                                </div>
-                                            )}
+                                            {/* 자세히 보기 + 관리자 버튼 */}
+                                            <div className="flex items-center justify-between">
+                                                <button
+                                                    className='text-[#8ECED8] text-[11px] font-[300] hover:text-[#039CB9] transition-colors'
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        router.push(`/news/activity/detail/${item.id}`);
+                                                    }}
+                                                >
+                                                    자세히보기
+                                                </button>
+
+                                                {/* 관리자 버튼 */}
+                                                {canEdit() && (
+                                                    <div className="flex gap-2">
+                                                        <Button
+                                                            status="create"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                handleEdit(item.id);
+                                                            }}
+                                                            className="px-3 py-1.5 text-[11px] items-center justify-center"
+                                                        >
+                                                            수정
+                                                        </Button>
+                                                        <Button
+                                                            status="cancle"
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                handleDelete(item.id);
+                                                            }}
+                                                            className="px-3 py-1.5 text-[11px] items-center justify-center"
+                                                        >
+                                                            삭제
+                                                        </Button>
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                 );

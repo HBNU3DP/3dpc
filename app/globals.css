@@ -106,7 +106,7 @@
   /* MARK: - 뷰포트(screen) */
   --breakpoint-sm: 1000px;   /* 모바일 */
   --breakpoint-md: 1075px;   /* 태블릿 */
-  --breakpoint-lg: 1800px; /* 데스크탑(현재 디자인 파일 기준)*/
+  --breakpoint-lg: 1800px; /* 데스크탑*/
   --breakpoint-xl: 2000px;
   --breakpoint-2xl: 2400px; 
     
@@ -133,27 +133,14 @@ body {
   }
 
   .section-title-ko {
-    @apply 
-    text-20
-    md:text-30
-    lg:text-40 
-    text-semibold 
-    text-text-default
+    @apply text-36 md:text-40 text-semibold text-text-default
   }
   .section-title-en {
     @apply 
-    text-text-point
-
-    /* margin, padding 등*/
-    mb-1
-    lg:mb-2 
-    
-    /* font-size*/
-    text-[12px]
-    lg:text-20
+    text-text-point md:mb-2 text-16 md:text-[20px]
   }
   .section-description {
-    @apply text-light text-20 text-text-description
+    @apply text-text-description text-light text-18 md:text-20
   }
   
   .achivement-title-text {
@@ -188,8 +175,8 @@ body {
     @apply
     flex flex-col text-regular text-text-default
     text-[12px] mb-5 gap-2
-    md:text-[14px] md:mb-7 gap-3
-    lg:text-[16px] lg:mb-9 gap-4
+    sm:text-[14px] sm:mb-7 sm:gap-3
+    md:text-[16px] md:mb-9 md:gap-4
   }
 
   .smart-title {
@@ -258,7 +245,7 @@ body {
   @apply
   text-[#374151]
   text-[8px]
-  lg:text-16
+  md:text-15
   }
 
   .input-filed {

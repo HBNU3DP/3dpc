@@ -36,9 +36,9 @@ export function InstanceSlider({ speed = 30 }: InstanceSliderProps) {
                                 <div className='absolute inset-0 vignette-overlay'></div>
 
                                 {/* MARK: - 텍스트  */}
-                                <div className='absolute inset-0 z-10 flex flex-col items-center justify-end px-6 text-center py-4 sm:py-6 md:py-8 lg:py-10 '>
-                                    <h2 className='text-white text-[18px] lg:text-30 text-semibold'>{slide.title}</h2>
-                                    <p className='text-[#FFFFFF] text-12 lg:text-13'>{slide.description}</p>
+                                <div className='absolute inset-0 z-10 flex flex-col items-center justify-end px-6 text-center py-4 sm:py-6 md:py-10 bottom-10'>
+                                    <h2 className='text-white text-[18px] md:text-30 text-semibold'>{slide.title}</h2>
+                                    <p className='text-[#FFFFFF] text-12 md:text-13'>{slide.description}</p>
                                 </div>
                             </div>
                         );

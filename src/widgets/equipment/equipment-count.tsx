@@ -103,7 +103,7 @@ export function EquipmentCountWidget() {
 	}, []);
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-5 w-full gap-5 lg:gap-10">
+		<div className="grid grid-cols-1 sm:grid-cols-5 w-full gap-5 md:gap-10">
 			{categoryCounts.map((item) => (
 				<div key={item.category} className="card bg-[#F1F1F1] px-3 py-3 min-h-[185px] relative">
 					<div className="flex flex-col gap-2.5">

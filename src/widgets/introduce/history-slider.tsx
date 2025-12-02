@@ -249,46 +249,45 @@ export function HistorySlider({ speed = 24, mobile }: HistorySliderProps) {
                                 <li key={`${sec.year}-${idx}`} aria-hidden={isDup} className="grid grid-cols-[1fr_24px_1fr] items-center gap-4 py-3">
 
                                     {/* MARK: - 좌측 */}
-                                    <div className={`relative ${leftSide ? '' : 'opacity-0'}`}>
+                                    <div className={`relative mr-3 ${leftSide ? '' : 'opacity-0'}`}>
                                         {leftSide && (
-                                            <>
-                                                <div className="flex flex-col-reverse items-center justify-end gap-3 text-right">
-                                                    <span className="absolute right-[-16px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
-                                                    {/* MARK: 날짜(mm/dd) + 텍스트 */}
-                                                    <ul>
-                                                        { sec.events.map((ev, i) => (
-                                                            <li key={i} className="history-slider-contents">{ev.text} {ev.date}</li>
-                                                        ))}
-                                                    </ul>
-                                                    {/* MARK: 연도 */}
-                                                    <span className="history-slider-year">{sec.year}</span>
-                                                </div>
-                                            </>
+                                            <div className="flex flex-col-reverse items-end justify-end gap-2 text-right pr-2">
+                                                {/* MARK: 날짜(mm/dd) + 텍스트 */}
+                                                <ul>
+                                                    {sec.events.map((ev, i) => (
+                                                        <li key={i} className="history-slider-contents">{ev.text} <span className='font-bold'>{ev.date}</span></li>
+                                                    ))}
+                                                </ul>
+                                                {/* MARK: 연도 */}
+                                                <span className="history-slider-year">{sec.year}</span>
+                                            </div>
                                         )}
                                     </div>
 
                                     {/* MARK: - 중앙 마커*/}
-                                    <div className="relative flex items-start justify-center pt-[6px]">
-                                        <span className="block w-2.5 h-2.5 rounded-full bg-primary-500 ring-4 ring-primary-400/40" />
+                                    <div className="relative flex items-center justify-center">
+                                        {/* 마커에서 뻗어나가는 선 */}
+                                        <span className={`absolute top-1/2 -translate-y-1/2 w-[calc(100%+16px)] border-t border-primary-500/70 ${leftSide ? 'right-1/2' : 'left-1/2'}`} />
+                                        {/* 마커 + 두근두근 애니메이션 */}
+                                        <div className="relative z-10 flex items-center justify-center">
+                                            <span className="block w-2.5 h-2.5 rounded-full bg-primary-500 ring-4 ring-primary-400/40" />
+                                            <span className="absolute w-5 h-5 rounded-full bg-primary-500/20 animate-ping" />
+                                        </div>
                                     </div>
 
                                     {/* MARK: - 우측 */}
-                                    <div className={`relative ${leftSide ? 'opacity-0' : ''}`}>
+                                    <div className={`relative ml-3 ${leftSide ? 'opacity-0' : ''}`}>
                                         {!leftSide && (
-                                            <>
-                                                <div className="flex flex-col items-center justify-start gap-3 text-left">
-                                                    <span className="absolute left-[-16px] top-1/2 -translate-y-1/2 w-4 border-t border-primary-500/70" />
-                                                    <span className="history-slider-year pr-0 pl-1 lg:pl-2">{sec.year}</span>
-                                                    <ul>
-                                                        { sec.events.map((ev, i) => (
-                                                            <li key={i} className="history-slider-contents">{ev.date} {ev.text}</li>
-                                                        ))}
-                                                    </ul>
-
-
-                                                </div>
-
-                                            </>
+                                            <div className="flex flex-col items-start justify-start gap-2 text-left pl-2">
+                                                <span className="history-slider-year">{sec.year}</span>
+                                                <ul>
+                                                    {sec.events.map((ev, i) => (
+                                                        <li key={i} className="history-slider-contents">
+                                                            <span className='font-bold'>{ev.date}</span> {ev.text}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
                                         )}
                                     </div>
                                 </li>

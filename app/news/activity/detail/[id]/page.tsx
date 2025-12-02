@@ -216,7 +216,7 @@ export default function ActivityDetailPage() {
 							)}
 						</div>
 
-						{/* 슬라이드 인디케이터 (이미지가 2개 이상일 때만) */}
+						{/* 슬라이드 인디케이터 (이미지가 2개 이상일 때) */}
 						{allImages.length > 1 && (
 							<div className="flex justify-center gap-2 mt-4">
 								{allImages.map((_, idx) => (

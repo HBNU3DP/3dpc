@@ -139,8 +139,8 @@ export function ProjectCards() {
 	if (projects.length === 0) {
 		return (
 			<>
-				<div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
-					<div className="mb-6 h-24 w-24 text-[#DDDDDD] md:h-32 md:w-32 lg:h-40 lg:w-40">
+				<div className="flex flex-col items-center justify-center py-20 md:py-28">
+					<div className="mb-6 h-24 w-24 text-[#DDDDDD] md:h-32 md:w-32">
 						<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
 							<path
 								fill="currentColor"
@@ -148,7 +148,7 @@ export function ProjectCards() {
 							/>
 						</svg>
 					</div>
-					<h3 className="mb-2 text-18 font-semibold text-text-default md:text-20 lg:text-24">
+					<h3 className="mb-2 text-18 font-semibold text-text-default md:text-20">
 						등록된 프로젝트가 없습니다
 					</h3>
 					<p className="text-center text-14 text-text-description md:text-16">

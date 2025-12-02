@@ -274,7 +274,7 @@ export function ActivityFiles({ formData, onUpdatedField, maxSizeMB = 10}: Props
                     {formData.subImageUrls && formData.subImageUrls.length > 0 && (
                         <div className="mt-4 space-y-3">
                             <h3 className="font-medium text-gray-700">업로드된 이미지 ({formData.subImageUrls.length}/5)</h3>
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                                 {formData.subImageUrls.map((url, index) => (
                                     <div key={index} className="relative aspect-square border border-gray-200 rounded-lg overflow-hidden group">
                                         <Image

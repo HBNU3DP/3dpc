@@ -47,7 +47,7 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
                     <div className='absolute inset-0 z-10 flex items-center justify-center'>
                         <div className='flex flex-col items-center gap-2'>
                             {/* MARK: - 아이콘 */}
-                            <div className='relative aspect-[1/1] w-[36px] min-w-[36px] lg:w-[64px] lg:min-w-[64px]'>
+                            <div className='relative aspect-[1/1] min-w-[36px] md:w-[64px] lg:min-w-[64px]'>
                                 <Image 
                                     src={icon}
                                     alt='icon'
@@ -57,7 +57,7 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
                             
 
                             {/* MARK: - 카테고리 */}
-                            <h2 className='text-white text-semibold text-21px lg:text-[25px]'>
+                            <h2 className='text-white text-semibold text-[21px] md:text-[25px]'>
                                 {category}
                             </h2>
                         </div>
@@ -84,10 +84,10 @@ export function FlipCard({id, title, category, description, image, icon} : FlipC
 
                         {/* MARK: - 콘텐츠 */}
                         <div className='absolute inset-0 flex flex-col justify-center items-center text-center p-6'>
-                            <h2 className='text-text-default text-21px lg:text-[25px] font-semibold mb-2 lg:mb-4'>
+                            <h2 className='text-text-default text-21px md:text-[25px] font-semibold mb-2 lg:mb-4'>
                                 {title}
                             </h2>
-                            <p className='text-[16px] lg:text-[20px] text-text-default text-light'>
+                            <p className='text-[16px] md:text-[20px] text-text-default text-light'>
                                 {description}
                             </p>
                         </div>

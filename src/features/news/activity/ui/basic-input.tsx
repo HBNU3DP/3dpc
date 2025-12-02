@@ -21,7 +21,7 @@ export function BasicInput({ formData, onUpdateField}: Props) {
                 <h1>기본 정보</h1>
 
                 <section id='activity-author'>
-                    <label className="form-label">작성자</label>
+                    <label className="form-label">작성자 *</label>
                     <InputField
                         placeholder="작성자 이름을 입력하세요" 
                         value={formData.author}
@@ -30,7 +30,7 @@ export function BasicInput({ formData, onUpdateField}: Props) {
                 </section>
 
                 <section id='activity-title'>
-                    <label className="form-label">제목</label>
+                    <label className="form-label">제목 *</label>
                     <InputField
                         placeholder="활동 제목을 입력하세요"
                         value={formData.title}

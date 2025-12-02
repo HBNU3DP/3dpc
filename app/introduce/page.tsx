@@ -19,11 +19,11 @@ export default function Intro() {
                     description='About Hanbat University 3D Printing Business Division'
                 />
                 {/* MARK: - 센터장 인사말 */}
-                <div className="flex flex-col items-center md:flex-row md:justify-between  py-10 md:py-12 lg:py-14 md:gap-25">
+                <div className="flex flex-col items-center md:flex-row md:justify-between  py-10 sm:py-12 md:py-14 md:gap-25">
                     {/* 텍스트 */}
                     <div className="flex flex-col items-start">
                         <span className="section-title-en">Message from the Director</span>
-                        <h1 className="section-title-ko mb-3 lg:mb-6">센터장 인사말</h1>
+                        <h1 className="section-title-ko mb-3 md:mb-6">센터장 인사말</h1>
 
                         <div className="director-message">
                             <p>안녕하십니까,<br/>한밭대학교 스마트 3D프린팅 연구소 연구소장 최균석입니다.</p>
@@ -34,14 +34,14 @@ export default function Intro() {
                         </div>
                         
                         {/* MARK: - 서명 */}
-                        <div className="flex gap-1 md:gap-3 lg:gap-5 text-bold text-12 md:text-16 lg:text-20">
+                        <div className="flex gap-1 sm:gap-3 md:gap-5 text-bold text-12 sm:text-16 md:text-20">
                             <p>최균석</p>
                             <p>CHOI, KYUNSUK</p>
                         </div>
                         <p className='text-16 text-default'>국립한밭대학교 스마트 3D프린팅 연구소 연구소장</p>
                     </div>
                     {/* 센터장 이미지 */}
-                    <div className='relative aspect-[323/431] w-[220px] h-[295px] md:min-w-[270px] md:min-h-[360px] lg:min-w-[323px] lg:min-h-[431px]'>
+                    <div className='relative aspect-[323/431] w-[220px] h-[295px] sm:min-w-[270px] sm:min-h-[360px] md:min-w-[323px] md:min-h-[431px]'>
                             <Image 
                                 src={'/intro/professor.png'}
                                 alt='image'
@@ -60,7 +60,7 @@ export default function Intro() {
                 <div className='py-14'>
                     <span className='section-title-en'>3D PRINTING</span>
                     <h1 className='section-title-ko'>SMART 3D PRINTING</h1>
-                    <p className='text-text-description text-regular text-18 mt-6 mb-20'>스마트 3D 프리팅 연구소는 3D 프린팅 장비, 소재, 공정, 소프트웨어 기술을 연구하고 발전시키는 데 중점을 두고 있는 창의적인 공간입니다. 다양한 전공 분야의 학생들이 3D 프린팅 기술을 활용하여 독창적인 제조공정을 연구하고, 산업 전반에 걸쳐 3D 프린팅의 적용 가능성을 확대하가 위해 노력하고 있습니다.</p>
+                    <p className='text-text-description text-regular text-16 md:text-18 mt-6 mb-20'>스마트 3D 프리팅 연구소는 3D 프린팅 장비, 소재, 공정, 소프트웨어 기술을 연구하고 발전시키는 데 중점을 두고 있는 창의적인 공간입니다. 다양한 전공 분야의 학생들이 3D 프린팅 기술을 활용하여 독창적인 제조공정을 연구하고, 산업 전반에 걸쳐 3D 프린팅의 적용 가능성을 확대하가 위해 노력하고 있습니다.</p>
                     <SubjectIntroduction />
                 </div>
 
@@ -96,7 +96,7 @@ export default function Intro() {
 					{/* MARK: - 사진 및 지도 */}
 					<div className='flex flex-col md:flex-row md:items-stretch pb-14'>
 						{/* MARK: - 지도 */}
-						<div className='w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[360px] lg:min-h-[420px]'>
+						<div className='w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[360px]'>
 							<KakaoMap />
 						</div>
 						
@@ -106,7 +106,7 @@ export default function Intro() {
                         
                         
                         {/* MARK: - 사업단 본부, 연구동 */}
-                        <div className='flex-1 grid grid-cols-1 items-center gap-1 md:gap-4 lg:gap-6'>
+                        <div className='flex-1 grid grid-cols-1 items-center gap-1 md:gap-4'>
                             {/* 사업단 본부 */}
                             <div className='flex flex-col md:flex-row items-start md:items-end gap-3'>
                                 {/* 이미지 */}

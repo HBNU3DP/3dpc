@@ -160,9 +160,9 @@ export function ResearchCards() {
             {/* MARK: - 빈 상태 */}
             {!isLoading && !error && materials.length === 0 && (
                 <>
-                    <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
+                    <div className="flex flex-col items-center justify-center py-20 md:py-28">
                         {/* 아이콘 */}
-                        <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
+                        <div className="w-24 h-24 md:w-32 md:h-32 mb-6 text-[#DDDDDD]">
                             <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
                                 <path
                                     fill="currentColor"
@@ -171,7 +171,7 @@ export function ResearchCards() {
                             </svg>
                         </div>
 
-                        <h3 className="text-text-default text-18 md:text-20 lg:text-24 text-semibold mb-2">
+                        <h3 className="text-text-default text-18 md:text-20 text-semibold mb-2">
                             등록된 연구자료가 없습니다
                         </h3>
                         <p className="text-text-description text-14 md:text-16 text-center">

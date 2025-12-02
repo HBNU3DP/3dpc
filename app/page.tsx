@@ -65,9 +65,9 @@ export default function Home() {
 
 					{/* MARK: - 텍스트 */}
 					<div className='absolute inset-0 z-10 text-white flex flex-col items-start justify-center text-start md:gap-1 lg:gap-5'>
-						<Container className='text-10 md:text-12 lg:text-15 text-white text-default'>
+						<Container className='text-12 md:text-[15px] text-white text-default'>
 							<p>한밭대학교 스마트 3D프린팅 연구소</p>
-							<h1 className='text-extrabold text-30 md:text-35 lg:text-45 leading-tight'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
+							<h1 className='text-extrabold text-30 md:text-45 leading-tight'>4차 산업혁명을 선도하는<br/>적층제조 기술 전문 기관</h1>
 							<p>미래 제조 기술의 혁신을 한밭대학교 스마트 3D프린팅 연구소가 함께합니다</p>
 						</Container>
 					</div>
@@ -77,17 +77,17 @@ export default function Home() {
 				{/* MARK: - 연구실 활동 게시판 */}
 				<div>
 					<div className='flex flex-col items-start mb-1 lg:mb-3'>
-						<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>ACTIVITIES</span>
-						<h1 className='text-36 text-36 lg:text-40 xl:text-44 text-semibold text-text-default'>센터 활동</h1>
-						<p className='text-text-description text-light text-18 lg:text-20 xl:text-22'>연구실의 다양한 활동 사진을 공유하고 소통하는 공간입니다.</p>
+						<span className='section-title-en'>ACTIVITIES</span>
+						<h1 className='section-title-ko'>센터 활동</h1>
+						<p className='section-description'>연구실의 다양한 활동 사진을 공유하고 소통하는 공간입니다.</p>
 					</div>
 					<ActivityCard direction="left"/>
 				</div>
 
 				{/* MARK: - 핵심 기술 섹션 */}
-				<div className='flex flex-col-reverse lg:flex-row gap-8 lg:gap-16 items-start'>
+				<div className='flex flex-col-reverse md:flex-row gap-8 lg:gap-16 items-start'>
 					{/* MARK: - 기술 카테고리 카드 */}
-					<div className='flex-2 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full'>
+					<div className='flex-2 grid grid-cols-1 md:grid-cols-2 gap-3 w-full'>
 						<FlipCard 
 							id="metal-3d"
 							title="금속 3D프린팅"
@@ -124,17 +124,17 @@ export default function Home() {
 					</div>
 
 					<div className='flex-1 flex flex-col pt-13 items-start justify-start text-center'>
-						<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>Core Technologies</span>
-						<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default'>핵심 기술</h1>
-						<p className='text-text-description text-light text-18 lg:text-20 xl:text-22'>첨단 적층 제조 기술로 미래를 만들어갑니다.</p>
+						<span className='section-title-en'>Core Technologies</span>
+						<h1 className='section-title-ko'>핵심 기술</h1>
+						<p className='section-description'>첨단 적층 제조 기술로 미래를 만들어갑니다.</p>
 					</div>
 				</div>
 
 				{/* MARK: - 대표 성공 사례*/}
 				<div>
-					<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>INSTANCE</span>
-					<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default'>대표 성공 사례</h1>
-					<p className='text-text-description text-light mb-3 lg:mb-7 lg:mb-11 text-18 lg:text-20 xl:text-22'>산학협력을 통한 혁신적인 프로젝트 성과</p>
+					<span className='section-title-en'>INSTANCE</span>
+					<h1 className='section-title-ko'>대표 성공 사례</h1>
+					<p className='section-description'>산학협력을 통한 혁신적인 프로젝트 성과</p>
 					<div><InstanceSlider speed={40}/></div>
 				</div>
 
