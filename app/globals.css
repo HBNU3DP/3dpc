@@ -1,7 +1,7 @@
 /* Version: 2024-11-26-v2 - Force cache invalidation */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
 /* Tailwind v4 design tokens (compatible with shadcn/ui) */
 :root {
