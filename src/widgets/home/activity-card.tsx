@@ -1,45 +1,23 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import type { Activity } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 interface ActivityCardProps {
     direction: 'left' | 'right';
     speed?: number;
 }
 
-export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
+export function ActivityCard({ direction, speed = 300 }: ActivityCardProps) {
     const [activities, setActivities] = useState<Activity[]>([]);
-    const [isAdmin, setIsAdmin] = useState(false);
-    const [userId, setUserId] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
-    // 토큰 확인 및 사용자 정보 추출
-    useEffect(() => {
-        const updateAuthState = () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                const decoded = decodeToken(token);
-                if (decoded) {
-                    setIsAdmin(decoded.role === 'admin');
-                    setUserId(decoded.userId);
-                }
-            } else {
-                setIsAdmin(false);
-                setUserId(null);
-            }
-        };
-
-        updateAuthState();
-        window.addEventListener('auth:changed', updateAuthState);
-        return () => window.removeEventListener('auth:changed', updateAuthState);
-    }, []);
-
-    // 활동 목록 가져오기
+    // 활동 목록 가져오기 (API에서 published만 반환)
     useEffect(() => {
         const fetchActivities = async () => {
             try {
+                setIsLoading(true);
                 const response = await fetch('/api/activity');
                 if (!response.ok) throw new Error('Failed to fetch activities');
 
@@ -47,32 +25,43 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                 setActivities(result.data || []);
             } catch (err) {
                 console.error('Error fetching activities:', err);
+            } finally {
+                setIsLoading(false);
             }
         };
 
         fetchActivities();
     }, []);
 
-    // 권한에 따른 활동 필터링
-    const visibleActivities = useMemo(() => {
-        return activities.filter(activity => {
-            // 임시저장 - 작성자 본인만
-            if (activity.publishStatus === 'draft') {
-                return activity.authorId === userId;
-            }
-
-            // 비공개 - 관리자만
-            if (activity.publishStatus === 'private') {
-                return isAdmin;
-            }
-
-            // 공개 - 모두
-            return true;
-        });
-    }, [activities, isAdmin, userId]);
+    // 로딩 상태 - 스켈레톤 로더 표시
+    if (isLoading) {
+        return (
+            <div className='overflow-hidden w-full'>
+                <div className='flex gap-x-4 sm:gap-x-7'>
+                    {Array.from({ length: 4 }).map((_, index) => (
+                        <div
+                            key={index}
+                            className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[355/375] w-[260px] lg:max-w-[355px] lg:max-h-[375px] flex flex-col animate-pulse"
+                        >
+                            {/* 썸네일 스켈레톤 */}
+                            <div className='w-full aspect-[329/165] bg-gray-200 rounded mb-4'></div>
+                            
+                            {/* 텍스트 스켈레톤 */}
+                            <div className='flex flex-col flex-1'>
+                                <div className='h-5 bg-gray-200 rounded w-3/4 mb-2'></div>
+                                <div className='h-3 bg-gray-200 rounded w-full mb-1'></div>
+                                <div className='h-3 bg-gray-200 rounded w-2/3'></div>
+                                <div className='mt-auto h-3 bg-gray-200 rounded w-1/2'></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+    }
 
     // 빈 상태 처리
-    if (visibleActivities.length === 0) {
+    if (activities.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center py-20 md:py-28 lg:py-32">
                 <div className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 mb-6 text-[#DDDDDD]">
@@ -94,7 +83,7 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
     }
 
     // 캐러셀을 위해 데이터 4번 복제
-    const DATAS = [...visibleActivities, ...visibleActivities, ...visibleActivities, ...visibleActivities];
+    const DATAS = [...activities, ...activities, ...activities, ...activities];
 
     // === JSX ===
     return (
@@ -110,7 +99,7 @@ export function ActivityCard({ direction, speed = 200 }: ActivityCardProps) {
                             <div
                                 key={`${data.id}-${index}`}
                                 id={data.id}
-                                className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[355/375] w-[260px] lg:max-w-[355px] lg:max-h-[375px] flex flex-col"
+                                className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[357/375] w-[260px] md:w-[357px] md:h-[375px] flex flex-col"
                             >
                                 {/* MARK: thumnail 이미지 */}
                                 <div className='w-full aspect-[329/165] relative mb-4'>
