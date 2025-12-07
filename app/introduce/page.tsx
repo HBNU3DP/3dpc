@@ -110,7 +110,7 @@ export default function Intro() {
                             {/* 사업단 본부 */}
                             <div className='flex flex-col md:flex-row items-start md:items-end gap-3'>
                                 {/* 이미지 */}
-                                <div className='building-img'>
+                                <div className='building-img shrink-0'>
                                     <Image 
                                         src={'/intro/hanbat-01.png'}
                                         alt='image'
@@ -127,9 +127,9 @@ export default function Intro() {
                                             width={16}
                                             height={20}
                                         />
-                                        <h3 className='text-semibold text-18'>국립한밭대학교 스마트 3D프린팅 연구소 본부</h3>
+                                        <h3 className='text-semibold text-[15px] md:text-[16px] lg:text-18 whitespace-nowrap'>국립한밭대학교 스마트 3D프린팅 연구소 본부</h3>
                                     </div>
-                                    <div className='text-[#374151] text-regular text-15'>
+                                    <div className='text-[#374151] text-regular text-14 lg:text-15'>
                                         <p>대전광역시 유성구 동서대로 125</p>
                                         <p>한밭대학교 S5동 111호 스마트 3D프린팅 연구소</p>
                                     </div>
@@ -139,7 +139,7 @@ export default function Intro() {
 
                             {/* 연구동 */}
                             <div className='flex flex-col md:flex-row items-start md:items-end gap-3'>
-                                <div className='building-img'>
+                                <div className='building-img shrink-0'>
                                     <Image 
                                         src={'/intro/hanbat-02.png'}
                                         alt='image'
@@ -156,9 +156,9 @@ export default function Intro() {
                                             width={16}
                                             height={20}
                                         />
-                                        <h3 className='text-semibold text-18'>3D 프린팅 연구동</h3>
+                                        <h3 className='text-semibold text-16 lg:text-18'>3D 프린팅 연구동</h3>
                                     </div>
-                                    <div className='text-[#374151] text-regular text-15'>
+                                    <div className='text-[#374151] text-regular text-14 lg:text-15'>
                                         <p>대전광역시 유성구 동서대로 125</p>
                                         <p>한밭대학교 S5동 111호 3D프린팅 사업단</p>
                                     </div>
