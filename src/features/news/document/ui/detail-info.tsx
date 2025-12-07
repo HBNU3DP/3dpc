@@ -141,33 +141,48 @@ export function DetailInfo({ formData, onUpdatedField, maxSizeMB = 50 }: Props) 
                     />
                 </section>
 
-                {/* MARK: - DOI, ISSN 정보 등 */}
-                <section id="doc-info-meta" className='flex flex-1 gap-[25px]'>
-                    <div className='flex-1'>
-                        <label>DOI 번호</label>
-                        <InputField
-                            value={formData.doi}
-                            placeholder='예 : 10.1000/xyz123'
-                            onChange={(e) => onUpdatedField('doi', e.target.value)}
-                        />
-                    </div>
-                    <div className='flex-1'>
-                        <label>ISSN / ISBN</label>
-                        <InputField
-                            value={formData.issn}
-                            placeholder='예 : 1234-5678'
-                            onChange={(e) => onUpdatedField('issn', e.target.value)}
-                        />
-                    </div>
-                    <div className='flex-1'>
-                        <label>페이지 수</label>
-                        <InputField
-                            value={formData.pageCount}
-                            placeholder='예 : 15'
-                            onChange={(e) => onUpdatedField('pageCount', e.target.value)}
-                        />
-                    </div>
-                </section>
+                {/* MARK: - DOI, ISSN 정보 등 (논문) / 등록번호 (특허) */}
+                {formData.materialType === '특허' ? (
+                    // 특허: 등록번호 필드
+                    <section id="doc-info-meta" className='flex flex-1'>
+                        <div className='flex-1'>
+                            <label>등록번호</label>
+                            <InputField
+                                value={formData.registrationNumber || ''}
+                                placeholder='예 : 10-1234567'
+                                onChange={(e) => onUpdatedField('registrationNumber', e.target.value)}
+                            />
+                        </div>
+                    </section>
+                ) : (
+                    // 논문: DOI, ISSN, 페이지수 필드
+                    <section id="doc-info-meta" className='flex flex-1 gap-[25px]'>
+                        <div className='flex-1'>
+                            <label>DOI 번호</label>
+                            <InputField
+                                value={formData.doi}
+                                placeholder='예 : 10.1000/xyz123'
+                                onChange={(e) => onUpdatedField('doi', e.target.value)}
+                            />
+                        </div>
+                        <div className='flex-1'>
+                            <label>ISSN / ISBN</label>
+                            <InputField
+                                value={formData.issn}
+                                placeholder='예 : 1234-5678'
+                                onChange={(e) => onUpdatedField('issn', e.target.value)}
+                            />
+                        </div>
+                        <div className='flex-1'>
+                            <label>페이지 수</label>
+                            <InputField
+                                value={formData.pageCount}
+                                placeholder='예 : 15'
+                                onChange={(e) => onUpdatedField('pageCount', e.target.value)}
+                            />
+                        </div>
+                    </section>
+                )}
 
                 {/* MARK: - 파일 첨부 */}
                 <section id="doc-file" className="flex flex-col">
