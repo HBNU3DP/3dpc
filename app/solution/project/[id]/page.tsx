@@ -13,6 +13,7 @@ import {
 import { ProjectForm } from '@/features/solution/ui/project-form';
 import { getValidToken, logout } from '@/shared/lib/auth-utils';
 import type { Project } from '@/types';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function ProjectEditPage() {
 	const router = useRouter();

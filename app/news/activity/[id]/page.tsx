@@ -10,6 +10,7 @@ import { ActivityFiles } from '@/features/news/activity/ui/file-input';
 import { ActivityPostSettings } from '@/features/news/activity/ui/post-setting';
 import Button from '@/shared/ui/button';
 import type { Activity } from '@/types';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function ActivityEdit() {
     const router = useRouter();

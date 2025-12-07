@@ -8,6 +8,7 @@ import { EducationInput } from '@/features/education/ui/education-contents';
 import { AdditionalInput } from '@/features/education/ui/additional-info';
 import Button from '@/shared/ui/button';
 import type { Education } from '@/types';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function EducationEdit() {
     const router = useRouter();

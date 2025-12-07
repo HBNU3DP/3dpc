@@ -9,6 +9,7 @@ import BasicInput from "@/features/education/ui/basic-input";
 import { EducationInput } from "@/features/education/ui/education-contents";
 import { AdditionalInput } from "@/features/education/ui/additional-info";
 import Button from '@/shared/ui/button';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function EducationRegister() {
     const router = useRouter();
@@ -145,6 +146,7 @@ export default function EducationRegister() {
 
     return (
         <>
+            {isLoading && <LoadingOverlay message="교육 정보를 저장 중입니다..." />}
             {/* MARK: - 페이지 타이틀 */}
             <header>
                 <HeroBackground 

@@ -8,6 +8,7 @@ import { ApplicaionFormState, initialApplicationFormState, toApiPayload, fromApi
 import { getValidToken, logout } from '@/shared/lib/auth-utils';
 import Button from '@/shared/ui/button';
 import type { Application } from '@/types';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function EditApplicationPage() {
     const router = useRouter();

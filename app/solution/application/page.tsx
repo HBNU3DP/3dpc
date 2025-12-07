@@ -7,6 +7,7 @@ import { ApplicaionFormState, InitializeApplicationForm, toApiPayload } from '@/
 import { ApplicaionForm } from '@/features/solution/ui/application-form';
 import Button from '@/shared/ui/button';
 import { getValidToken, logout } from '@/shared/lib/auth-utils';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 
 export default function ApplicationManagmentPage() {
@@ -176,6 +177,7 @@ export default function ApplicationManagmentPage() {
 
     return (
         <>
+            {isLoading && <LoadingOverlay message="적용 사례를 저장 중입니다..." />}
             <header>
                 {/* TODO: 제목 및 설명 수정 */}
                 <HeroBackground

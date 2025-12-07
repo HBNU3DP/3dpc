@@ -9,6 +9,7 @@ import { ActivityContents } from '@/features/news/activity/ui/contents-input';
 import { ActivityFiles } from '@/features/news/activity/ui/file-input';
 import { ActivityPostSettings } from '@/features/news/activity/ui/post-setting';
 import Button from '@/shared/ui/button';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 
 export default function CreateActivity() {
@@ -256,7 +257,8 @@ export default function CreateActivity() {
 
 
     return (
-        <> 
+        <>
+            {isLoading && <LoadingOverlay message="활동 내용을 저장 중입니다..." />}
             <header>
                 <HeroBackground 
                     title="소식 및 자료"

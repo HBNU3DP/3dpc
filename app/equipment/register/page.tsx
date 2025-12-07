@@ -13,6 +13,7 @@ import { EquipmentHelper } from '@/src/widgets/equipment/equip-help';
 import { SpeedMenu } from '@/src/widgets/equipment/speed-menu';
 import { EquipPreview } from '@/src/widgets/equipment/equip-preview';
 import { EquipmentCountWidget } from '@/src/widgets/equipment/equipment-count';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function EquipmentRegister() {
 	const router = useRouter();
@@ -190,6 +191,7 @@ export default function EquipmentRegister() {
 
 	return (
 		<>
+			{isLoading && <LoadingOverlay message="장비 정보를 등록 중입니다..." />}
 			{/* MARK: - 페이지 타이틀 */}
 			<header>
 				<HeroBackground

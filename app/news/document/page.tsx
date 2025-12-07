@@ -8,6 +8,7 @@ import { AdditionalInfo } from '@/features/news/document/ui/additional-info';
 import { DocumentFormState, initialDocumentForm, toApiPayload } from '@/features/news/document/types';
 import { useRouter } from 'next/navigation';
 import Button from '@/shared/ui/button';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 
 export default function DocumentPage() {
@@ -34,16 +35,28 @@ export default function DocumentPage() {
             alert('제목을 입력해주세요');
             return false;
         }
-        if (!formData.firstAuthor.trim()) {
-            alert('제1저자를 입력해주세요');
-            return false;
+        
+        // 자료 유형에 따른 필수 필드 검증
+        if (formData.materialType === '특허') {
+            // 특허: 출원인 필수
+            if (!formData.applicant?.trim()) {
+                alert('출원인을 입력해주세요');
+                return false;
+            }
+        } else {
+            // 논문: 주저자, 발행처 필수
+            if (!formData.firstAuthor.trim()) {
+                alert('제1저자를 입력해주세요');
+                return false;
+            }
+            if (!formData.publication.trim()) {
+                alert('발행처를 입력해주세요');
+                return false;
+            }
         }
+        
         if (!formData.publishedDate) {
             alert('발행일을 선택해주세요');
-            return false;
-        }
-        if (!formData.publication.trim()) {
-            alert('발행처를 입력해주세요');
             return false;
         }
         if (!formData.summary.trim()) {
@@ -198,6 +211,7 @@ export default function DocumentPage() {
 
     return (
         <>
+            {isLoading && <LoadingOverlay message="연구자료를 저장 중입니다..." />}
             <header>
                 <HeroBackground
                     title="소식 및 자료"

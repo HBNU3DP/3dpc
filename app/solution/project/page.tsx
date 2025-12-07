@@ -11,6 +11,7 @@ import {
 } from '@/features/solution/types';
 import { ProjectForm } from '@/features/solution/ui/project-form';
 import { getValidToken, logout } from '@/shared/lib/auth-utils';
+import { LoadingOverlay } from '@/shared/ui/skeleton';
 
 export default function ProjectRegisterPage() {
 	const router = useRouter();
@@ -98,6 +99,7 @@ export default function ProjectRegisterPage() {
 
 	return (
 		<>
+			{isLoading && <LoadingOverlay message="프로젝트를 등록 중입니다..." />}
 			<header>
 				<HeroBackground
 					title="주요 R&D 프로젝트"
