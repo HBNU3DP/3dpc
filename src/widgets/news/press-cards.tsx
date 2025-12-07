@@ -44,7 +44,13 @@ export function PressCards() {
     const fetchPress = async () => {
         try {
             setIsLoading(true);
-            const response = await fetch('/api/press');
+            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
+            const token = localStorage.getItem('token');
+            const headers: HeadersInit = token
+                ? { 'Authorization': `Bearer ${token}` }
+                : {};
+
+            const response = await fetch('/api/press', { headers });
 
             if (!response.ok) {
                 throw new Error('Failed to fetch press');
@@ -64,30 +70,12 @@ export function PressCards() {
         fetchPress();
     }, []);
 
-    // 권한에 따른 언론보도 필터링
-    const visiblePress = useMemo(() => {
-        return pressList.filter(press => {
-            // 임시저장 - 작성자 본인만
-            if (press.publishStatus === 'draft') {
-                return press.authorId === userId;
-            }
-
-            // 비공개 - 관리자만
-            if (press.publishStatus === 'private') {
-                return isAdmin;
-            }
-
-            // 공개 - 모두
-            return true;
-        });
-    }, [pressList, isAdmin, userId]);
-
-    // MARK: - 페이지네이션 계산
-    const totalPages = Math.ceil(visiblePress.length / PAGE_SIZE);
+    // MARK: - 페이지네이션 계산 (API에서 권한별 필터링 완료)
+    const totalPages = Math.ceil(pressList.length / PAGE_SIZE);
     const items = useMemo(() => {
         const startIndex = (page - 1) * PAGE_SIZE;
-        return visiblePress.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [visiblePress, page]);
+        return pressList.slice(startIndex, startIndex + PAGE_SIZE);
+    }, [pressList, page]);
 
     const go = (newPage: number) => {
         setPage(newPage);
@@ -169,7 +157,7 @@ export function PressCards() {
 
 
             {/* MARK: - 언론보도 목록 */}
-            {!isLoading && !error && visiblePress.length > 0 && (
+            {!isLoading && !error && pressList.length > 0 && (
 			<>
 				<div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[26px]'>
                         {items.map((press) => (

@@ -56,10 +56,16 @@ export function ActivityCards() {
         setError(null);
 
         try {
-            setIsLoading(true);
-            setError(null);
+            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
+            const token = localStorage.getItem('token');
+            const headers: HeadersInit = token
+                ? { 'Authorization': `Bearer ${token}` }
+                : {};
 
-            const response = await fetch('/api/activities?status=published', { cache: 'no-store' });
+            const response = await fetch('/api/activity', {
+                cache: 'no-store',
+                headers
+            });
 
             if (!response.ok) {
                 throw new Error('Failed to fetch activities');
@@ -92,24 +98,9 @@ export function ActivityCards() {
         fetchActivities();
     }, []);
 
-    // 권한에 따른 활동 필터링
-    const visibleActivities = useMemo(() => {
-        return activities.filter((activity) => {
-            if (activity.publishStatus === 'draft') {
-                return isAdmin;
-            }
-
-            if (activity.publishStatus === 'private') {
-                return false;
-            }
-
-            return true;
-        });
-    }, [activities, isAdmin, userId]);
-
-    // 정렬 적용
+    // 정렬 적용 (API에서 이미 권한별 필터링 완료)
     const sortedActivities = useMemo(() => {
-        const sorted = [...visibleActivities];
+        const sorted = [...activities];
         if (sortOrder === 'latest') {
             // 최신순: 최근 날짜가 먼저
             sorted.sort((a, b) => {
@@ -126,7 +117,7 @@ export function ActivityCards() {
             });
         }
         return sorted;
-    }, [visibleActivities, sortOrder]);
+    }, [activities, sortOrder]);
 
     // MARK: - 페이지네이션 계산 (정렬된 데이터 기준)
     const totalPages = Math.ceil(sortedActivities.length / PAGE_SIZE);
@@ -237,7 +228,7 @@ export function ActivityCards() {
             )}
 
             {/* MARK: - 전체 컨테이너 */}
-            {!isLoading && !error && visibleActivities.length > 0 && (
+            {!isLoading && !error && activities.length > 0 && (
                 <>
                     {/* 정렬 드롭다운 */}
                     <div className='flex justify-start mb-6'>

@@ -66,7 +66,13 @@ export function NoticeCards() {
     const fetchNotices = async () => {
         try {
             setIsLoading(true);
-            const response = await fetch('/api/notices');
+            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
+            const token = localStorage.getItem('token');
+            const headers: HeadersInit = token
+                ? { 'Authorization': `Bearer ${token}` }
+                : {};
+
+            const response = await fetch('/api/notices', { headers });
 
             if (!response.ok) {
                 throw new Error('Failed to fetch notices');
@@ -86,39 +92,36 @@ export function NoticeCards() {
         fetchNotices();
     }, []);
 
-    // 권한에 따른 공지사항 필터링
+    // 게시 기간 필터링 (API에서 권한별 필터링 완료, 클라이언트에서는 날짜만 체크)
     const visibleNotices = useMemo(() => {
         const now = new Date();
-        now.setHours(0, 0, 0, 0); // 시간 제거하고 날짜만 비교
+        now.setHours(0, 0, 0, 0);
 
         return notices.filter(notice => {
-            // 임시저장 - 작성자 본인만
-            if (notice.publishStatus === 'draft') {
-                return notice.authorId === userId;
-            }
-
-            // 비공개 - 관리자만
-            if (notice.publishStatus === 'private') {
-                return isAdmin;
-            }
-
-            // 게시 기간 체크 (관리자는 모든 공지사항 볼 수 있음)
-            if (!isAdmin && notice.startDate && notice.endDate) {
+            // 게시 기간 체크 (인증된 사용자는 모든 공지사항 볼 수 있음, 비인증 사용자만 날짜 필터링)
+            if (!userId && notice.startDate && notice.endDate) {
                 const startDate = new Date(notice.startDate);
                 const endDate = new Date(notice.endDate);
                 startDate.setHours(0, 0, 0, 0);
-                endDate.setHours(23, 59, 59, 999); // 종료일 당일 23:59:59까지 표시
+                endDate.setHours(23, 59, 59, 999);
 
-                // 시작일 이전이거나 종료일 이후면 숨김
                 if (now < startDate || now > endDate) {
                     return false;
                 }
             }
-
-            // 공개 - 모두
             return true;
         });
-    }, [notices, isAdmin, userId]);
+    }, [notices, userId]);
+
+    // 게시물 만료 여부 체크 함수
+    const isExpired = (notice: Notice): boolean => {
+        if (!notice.endDate) return false;
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        const endDate = new Date(notice.endDate);
+        endDate.setHours(23, 59, 59, 999);
+        return now > endDate;
+    };
 
     // 카테고리 필터링
     const categoryFilteredNotices = useMemo(() => {
@@ -294,6 +297,12 @@ export function NoticeCards() {
                                         {notice.publishStatus === 'private' && (
                                             <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
                                                 비공개
+                                            </span>
+                                        )}
+                                        {/* 기간 만료 뱃지 - 인증된 사용자에게만 표시 */}
+                                        {userId && isExpired(notice) && (
+                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-red-500 text-white">
+                                                기간 만료
                                             </span>
                                         )}
                                     </div>

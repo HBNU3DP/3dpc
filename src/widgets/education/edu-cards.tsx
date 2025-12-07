@@ -48,7 +48,13 @@ export function EduCards() {
             setIsLoading(true);
             setError(null);
 
-            const response = await fetch('/api/education');
+            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
+            const token = localStorage.getItem('token');
+            const headers: HeadersInit = token
+                ? { 'Authorization': `Bearer ${token}` }
+                : {};
+
+            const response = await fetch('/api/education', { headers });
 
             if (!response.ok) {
                 throw new Error('Failed to fetch educations');

@@ -62,7 +62,13 @@ export function ResearchCards() {
     const fetchMaterials = async () => {
         try {
             setIsLoading(true);
-            const response = await fetch('/api/research-material');
+            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
+            const token = localStorage.getItem('token');
+            const headers: HeadersInit = token
+                ? { 'Authorization': `Bearer ${token}` }
+                : {};
+
+            const response = await fetch('/api/research-material', { headers });
 
             if (!response.ok) {
                 throw new Error('Failed to fetch research materials');
@@ -100,33 +106,15 @@ export function ResearchCards() {
         }
     }, [isMobile]);
 
-    // 권한에 따른 연구자료 필터링
-    const visibleMaterials = useMemo(() => {
-        return materials.filter(material => {
-            // 임시저장 - 작성자 본인만
-            if (material.publishStatus === 'draft') {
-                return material.authorId === userId;
-            }
-
-            // 비공개 - 관리자만
-            if (material.publishStatus === 'private') {
-                return isAdmin;
-            }
-
-            // 공개 - 모두
-            return true;
-        });
-    }, [materials, isAdmin, userId]);
-
-    // 정렬 적용
+    // 정렬 적용 (API에서 권한별 필터링 완료)
     const sortedMaterials = useMemo(() => {
-        const sorted = [...visibleMaterials];
+        const sorted = [...materials];
         if (sortOrder === 'latest') {
             return sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         } else {
             return sorted.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
         }
-    }, [visibleMaterials, sortOrder]);
+    }, [materials, sortOrder]);
 
     // MARK: - 페이지네이션 계산
     const totalPages = Math.ceil(sortedMaterials.length / PAGE_SIZE);
@@ -198,7 +186,7 @@ export function ResearchCards() {
 
 
             {/* MARK: - 연구자료 목록 */}
-            {!isLoading && !error && visibleMaterials.length > 0 && (
+            {!isLoading && !error && materials.length > 0 && (
                 <div className='w-full flex flex-col'>
                     {/* 정렬 드롭다운 */}
 					<div className="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
