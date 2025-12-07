@@ -670,11 +670,16 @@ export const equipmentService = {
     await dynamoDb.send(new DeleteCommand(params))
   },
 
-  // 장비 통계 계산
+  // 장비 통계 계산 (published 상태만 카운트)
   async getStatistics(): Promise<Record<string, number>> {
-    const equipment = await this.getAll()
+    const allEquipment = await this.getAll()
+    // published 상태의 장비만 필터링 (draft, private 제외)
+    const publishedEquipment = allEquipment.filter(
+      item => item.publishStatus === 'published'
+    )
+    
     const stats: Record<string, number> = {
-      total: equipment.length,
+      total: publishedEquipment.length,
       'PBF': 0,
       'DED': 0,
       'PLASTIC': 0,
@@ -682,7 +687,7 @@ export const equipmentService = {
       '분석': 0,
     }
 
-    equipment.forEach(item => {
+    publishedEquipment.forEach(item => {
       if (item.category in stats) {
         stats[item.category]++
       }
