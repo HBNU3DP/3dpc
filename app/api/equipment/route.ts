@@ -10,6 +10,10 @@ export const revalidate = 0
 // GET: 장비 목록 조회
 export async function GET(request: NextRequest) {
   try {
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
+
     const { searchParams } = new URL(request.url)
     const category = searchParams.get('category')
     const statistics = searchParams.get('statistics') === 'true'
@@ -23,17 +27,46 @@ export async function GET(request: NextRequest) {
       })
     }
 
-    let equipment: Equipment[]
+    // 모든 장비를 가져온 후 권한에 따라 필터링
+    let allEquipment: Equipment[]
 
     if (category) {
-      equipment = await equipmentService.getByCategory(category)
+      allEquipment = await equipmentService.getByCategory(category)
     } else {
-      equipment = await equipmentService.getAll()
+      allEquipment = await equipmentService.getAll()
+    }
+
+    let filteredEquipment: Equipment[]
+
+    if (decoded) {
+      // 인증된 사용자
+      const userId = decoded.userId
+
+      filteredEquipment = allEquipment.filter((equipment: Equipment) => {
+        // published: 모두 볼 수 있음
+        if (equipment.publishStatus === 'published') {
+          return true
+        }
+        // private: 로그인한 사용자만
+        if (equipment.publishStatus === 'private') {
+          return true
+        }
+        // draft: 작성자 본인만
+        if (equipment.publishStatus === 'draft') {
+          return equipment.authorId === userId
+        }
+        return false
+      })
+    } else {
+      // 비인증 사용자: published만
+      filteredEquipment = allEquipment.filter(
+        (equipment: Equipment) => equipment.publishStatus === 'published'
+      )
     }
 
     return NextResponse.json({
       success: true,
-      data: equipment
+      data: filteredEquipment
     })
 
   } catch (error) {

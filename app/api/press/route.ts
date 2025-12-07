@@ -10,12 +10,44 @@ export const revalidate = 0
 // GET: 언론보도 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    // 모든 언론보도를 가져옴 (필터링은 프론트엔드에서 처리)
-    const press = await pressService.getAllPress()
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
+
+    // 모든 언론보도를 가져온 후 권한에 따라 필터링
+    const allPress = await pressService.getAllPress()
+
+    let filteredPress: Press[]
+
+    if (decoded) {
+      // 인증된 사용자
+      const userId = decoded.userId
+
+      filteredPress = allPress.filter((press: Press) => {
+        // published: 모두 볼 수 있음
+        if (press.publishStatus === 'published') {
+          return true
+        }
+        // private: 로그인한 사용자만
+        if (press.publishStatus === 'private') {
+          return true
+        }
+        // draft: 작성자 본인만
+        if (press.publishStatus === 'draft') {
+          return press.authorId === userId
+        }
+        return false
+      })
+    } else {
+      // 비인증 사용자: published만
+      filteredPress = allPress.filter(
+        (press: Press) => press.publishStatus === 'published'
+      )
+    }
 
     return NextResponse.json({
       success: true,
-      data: press
+      data: filteredPress
     })
 
   } catch (error) {

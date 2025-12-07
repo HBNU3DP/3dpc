@@ -21,6 +21,30 @@ export async function GET(
       )
     }
 
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
+
+    // 권한 기반 접근 제어
+    if (notice.publishStatus === 'private') {
+      // private: 로그인한 사용자만 볼 수 있음
+      if (!decoded) {
+        return NextResponse.json(
+          { error: 'Authentication required to view this notice' },
+          { status: 401 }
+        )
+      }
+    } else if (notice.publishStatus === 'draft') {
+      // draft: 작성자 본인만 볼 수 있음
+      if (!decoded || notice.authorId !== decoded.userId) {
+        return NextResponse.json(
+          { error: 'You do not have permission to view this notice' },
+          { status: 403 }
+        )
+      }
+    }
+    // published: 누구나 볼 수 있음
+
     // 조회수 증가 (DB에 저장)
     const updatedNotice = await noticeService.incrementViewCount(id)
 

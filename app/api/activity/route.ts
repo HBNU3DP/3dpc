@@ -10,12 +10,45 @@ export const revalidate = 0
 // GET: 활동 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    // 모든 활동을 가져옴 (필터링은 프론트엔드에서 처리)
-    const activities = await activityService.getAllActivities()
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
+
+    // 모든 활동을 가져온 후 권한에 따라 필터링
+    const allActivities = await activityService.getAllActivities()
+
+    let filteredActivities: Activity[]
+
+    if (decoded) {
+      // 인증된 사용자
+      const isAdmin = decoded.role === 'admin'
+      const userId = decoded.userId
+
+      filteredActivities = allActivities.filter((activity: Activity) => {
+        // published: 모두 볼 수 있음
+        if (activity.publishStatus === 'published') {
+          return true
+        }
+        // private: 로그인한 사용자만 (토큰 있으면 OK)
+        if (activity.publishStatus === 'private') {
+          return true
+        }
+        // draft: 작성자 본인만
+        if (activity.publishStatus === 'draft') {
+          return activity.authorId === userId
+        }
+        return false
+      })
+    } else {
+      // 비인증 사용자: published만
+      filteredActivities = allActivities.filter(
+        (activity: Activity) => activity.publishStatus === 'published'
+      )
+    }
 
     return NextResponse.json({
       success: true,
-      data: activities
+      data: filteredActivities
     })
   } catch (error) {
     console.error('Get activities error:', error)

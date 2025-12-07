@@ -10,12 +10,44 @@ export const revalidate = 0
 // GET: 연구자료 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    // 모든 연구자료를 가져옴 (필터링은 프론트엔드에서 처리)
-    const materials = await researchService.getAllResearch()
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
+
+    // 모든 연구자료를 가져옴
+    const allMaterials = await researchService.getAllResearch()
+
+    let filteredMaterials: ResearchMaterial[]
+
+    if (decoded) {
+      // 인증된 사용자
+      const userId = decoded.userId
+
+      filteredMaterials = allMaterials.filter((material: ResearchMaterial) => {
+        // published: 모두 볼 수 있음
+        if (material.publishStatus === 'published') {
+          return true
+        }
+        // private: 로그인한 사용자만
+        if (material.publishStatus === 'private') {
+          return true
+        }
+        // draft: 작성자 본인만
+        if (material.publishStatus === 'draft') {
+          return material.authorId === userId
+        }
+        return false
+      })
+    } else {
+      // 비인증 사용자: published만
+      filteredMaterials = allMaterials.filter(
+        (material: ResearchMaterial) => material.publishStatus === 'published'
+      )
+    }
 
     return NextResponse.json({
       success: true,
-      data: materials
+      data: filteredMaterials
     })
 
   } catch (error) {

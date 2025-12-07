@@ -10,31 +10,61 @@ export const revalidate = 0
 // GET: 교육 목록 조회
 export async function GET(request: NextRequest) {
   try {
-    // 모든 게시물을 가져옴 (필터링은 프론트엔드에서 처리)
-    let educations = await educationService.getAllEducations()
+    // 토큰 확인 (선택적)
+    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const decoded = token ? verifyToken(token) : null
+
+    // 모든 교육을 가져옴
+    let allEducations = await educationService.getAllEducations()
 
     // 예약 게시글 처리: 예약일이 지난 게시글은 자동으로 발행
     const today = new Date()
     today.setHours(0, 0, 0, 0)
 
-    educations = educations.map(education => {
+    allEducations = allEducations.map(education => {
       if (education.publishDate) {
         const publishDate = new Date(education.publishDate)
         publishDate.setHours(0, 0, 0, 0)
 
-        // 예약일이 오늘이거나 지났으면 발행 처리
         if (publishDate <= today && education.publishStatus === 'draft') {
-          // 실제 DB 업데이트는 별도 배치 작업으로 처리하는 것이 좋지만,
-          // 여기서는 응답 데이터만 수정
           return { ...education }
         }
       }
       return education
     })
 
+    // 권한에 따라 필터링
+    let filteredEducations: Education[]
+
+    if (decoded) {
+      // 인증된 사용자
+      const userId = decoded.userId
+
+      filteredEducations = allEducations.filter((education: Education) => {
+        // published: 모두 볼 수 있음
+        if (education.publishStatus === 'published') {
+          return true
+        }
+        // private: 로그인한 사용자만
+        if (education.publishStatus === 'private') {
+          return true
+        }
+        // draft: 작성자 본인만
+        if (education.publishStatus === 'draft') {
+          return education.authorId === userId
+        }
+        return false
+      })
+    } else {
+      // 비인증 사용자: published만
+      filteredEducations = allEducations.filter(
+        (education: Education) => education.publishStatus === 'published'
+      )
+    }
+
     return NextResponse.json({
       success: true,
-      data: educations
+      data: filteredEducations
     })
 
   } catch (error) {
