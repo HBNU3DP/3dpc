@@ -106,25 +106,38 @@ export function ResearchCards() {
         }
     }, [isMobile]);
 
-    // 정렬 적용 (API에서 권한별 필터링 완료)
-    const sortedMaterials = useMemo(() => {
-        const sorted = [...materials];
+    // 논문과 특허 분리 후 각각 정렬
+    const sortedPapers = useMemo(() => {
+        const paperList = materials.filter(item => item.materialType === '논문');
         if (sortOrder === 'latest') {
-            return sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+            return paperList.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         } else {
-            return sorted.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+            return paperList.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
         }
     }, [materials, sortOrder]);
 
-    // MARK: - 페이지네이션 계산
-    const totalPages = Math.ceil(sortedMaterials.length / PAGE_SIZE);
-    const items = useMemo(() => {
-        const startIndex = (page - 1) * PAGE_SIZE;
-        return sortedMaterials.slice(startIndex, startIndex + PAGE_SIZE);
-    }, [sortedMaterials, page]);
+    const sortedPatents = useMemo(() => {
+        const patentList = materials.filter(item => item.materialType === '특허');
+        if (sortOrder === 'latest') {
+            return patentList.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        } else {
+            return patentList.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+        }
+    }, [materials, sortOrder]);
 
-    const papers = useMemo(() => items.filter(item => item.materialType === '논문'), [items]);
-    const patents = useMemo(() => items.filter(item => item.materialType === '특허'), [items]);
+    // MARK: - 페이지네이션 계산 (전체 자료 기준)
+    const totalPages = Math.ceil(materials.length / PAGE_SIZE);
+
+    // 현재 페이지에 표시할 논문/특허 (각각 PAGE_SIZE/2개씩)
+    const papers = useMemo(() => {
+        const startIndex = (page - 1) * Math.ceil(PAGE_SIZE / 2);
+        return sortedPapers.slice(startIndex, startIndex + Math.ceil(PAGE_SIZE / 2));
+    }, [sortedPapers, page]);
+
+    const patents = useMemo(() => {
+        const startIndex = (page - 1) * Math.ceil(PAGE_SIZE / 2);
+        return sortedPatents.slice(startIndex, startIndex + Math.ceil(PAGE_SIZE / 2));
+    }, [sortedPatents, page]);
 
     const go = (newPage: number) => {
         setPage(newPage);
