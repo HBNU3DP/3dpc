@@ -71,6 +71,10 @@ const PARTNER_LOGOS = [
 	{
 		image: '/partners/logo16.png',
 		url: 'https://airrexmall.co.kr/'
+	},
+	{
+		image: '/partners/logo17.png',
+		url: ''
 	}
 
 ];
