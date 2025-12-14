@@ -49,15 +49,13 @@ export async function GET(request: NextRequest) {
           return false
         }
 
-        // 게시 기간이 설정된 경우 날짜 체크
-        if (notice.startDate && notice.endDate) {
+        // 게시 시작일이 설정된 경우 날짜 체크
+        if (notice.startDate) {
           const startDate = new Date(notice.startDate)
-          const endDate = new Date(notice.endDate)
           startDate.setHours(0, 0, 0, 0)
-          endDate.setHours(23, 59, 59, 999)
 
-          // 현재 날짜가 게시 기간 범위 밖이면 제외
-          if (now < startDate || now > endDate) {
+          // 현재 날짜가 게시 시작일 이전이면 제외
+          if (now < startDate) {
             return false
           }
         }
