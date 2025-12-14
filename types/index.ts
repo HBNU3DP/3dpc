@@ -76,7 +76,7 @@ export interface Equipment {
   model: string
   manufacturer: string
   description?: string
-  category: 'PBF' | 'DED' | 'PLASTIC' | '설계/해석' | '분석'
+  category: 'PBF' | 'DED' | 'PLASTIC' | '설계/해석' | '시험평가'
   specifications: {
     technology: string
     size: string

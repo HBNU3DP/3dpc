@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 카테고리 검증
-    const validCategories = ['PBF', 'DED', 'PLASTIC', '설계/해석', '분석']
+    const validCategories = ['PBF', 'DED', 'PLASTIC', '설계/해석', '시험평가']
     if (!validCategories.includes(data.category)) {
       return NextResponse.json(
         { error: `Invalid category. Must be one of: ${validCategories.join(', ')}` },

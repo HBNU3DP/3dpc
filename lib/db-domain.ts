@@ -684,7 +684,7 @@ export const equipmentService = {
       'DED': 0,
       'PLASTIC': 0,
       '설계/해석': 0,
-      '분석': 0,
+      '시험평가': 0,
     }
 
     publishedEquipment.forEach(item => {
