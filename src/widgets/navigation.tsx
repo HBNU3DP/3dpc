@@ -106,7 +106,7 @@ export function Navigation() {
                         </div>
 
                         <div className='flex text-white justify-center'>
-                            <Link href="/education">교육 및 지원</Link>
+                            <Link href="/education">전문 교육</Link>
                         </div>
 
                         <div className='flex text-white justify-center'>
@@ -161,7 +161,7 @@ export function Navigation() {
                         <Link href='/tech' className='px-1 py-2' onClick={close}>핵심 기술</Link>
                         <Link href='/solution' className='px-1 py-2' onClick={close}>산업별 적용사례</Link>
                         <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>
-                        <Link href='/education' className='px-1 py-2' onClick={close}>교육 및 지원</Link>
+                        <Link href='/education' className='px-1 py-2' onClick={close}>전문 교육</Link>
                         <Link href='/news' className='px-1 py-2' onClick={close}>소식 및 자료</Link>
                         {hasToken && (
                             <LogoutButton

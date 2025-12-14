@@ -10,7 +10,7 @@ export default function Education() {
         <>
             <div id="education" className="flex flex-col">
                 <HeroBackground 
-                    title="교육 및 지원"
+                    title="전문 교육"
                     description="3D프린팅 전문인력 양성과 기업 지원을 통해 산업 생태계 발전에 기여합니다"
                 />
                 {/* MARK: - PROGRAM */}
