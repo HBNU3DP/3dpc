@@ -40,8 +40,8 @@ export async function GET(request: NextRequest) {
       })
     } else {
       // 비인증 사용자: published만 + 게시 기간 필터링
-      const now = new Date()
-      now.setHours(0, 0, 0, 0)
+      // 한국 시간대 기준으로 오늘 날짜 계산 (YYYY-MM-DD 형식)
+      const koreaTime = new Date().toLocaleString('en-CA', { timeZone: 'Asia/Seoul' }).split(',')[0]
 
       filteredNotices = allNotices.filter((notice: Notice) => {
         // published 상태만 허용
@@ -49,13 +49,10 @@ export async function GET(request: NextRequest) {
           return false
         }
 
-        // 게시 시작일이 설정된 경우 날짜 체크
+        // 게시 시작일이 설정된 경우 날짜 체크 (문자열 비교로 시간대 문제 해결)
         if (notice.startDate) {
-          const startDate = new Date(notice.startDate)
-          startDate.setHours(0, 0, 0, 0)
-
-          // 현재 날짜가 게시 시작일 이전이면 제외
-          if (now < startDate) {
+          // startDate가 오늘 이후면 아직 게시 전
+          if (notice.startDate > koreaTime) {
             return false
           }
         }
