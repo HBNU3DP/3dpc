@@ -480,8 +480,6 @@ export const equipmentService = {
           material: ''
         },
         purchaseYear: data.purchaseYear || new Date().getFullYear(),
-        managerName: data.managerName || '',
-        managerPhone: data.managerPhone || '',
         status: data.status || '운영중',
         publishStatus: data.publishStatus || 'draft',
         notes: data.notes,

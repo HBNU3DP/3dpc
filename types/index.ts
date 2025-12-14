@@ -84,8 +84,6 @@ export interface Equipment {
     material: string
   }
   purchaseYear: number
-  managerName: string
-  managerPhone: string
   status: '운영중' | '점검중' | '보관중' | '폐기' // 장비 운영 상태
   publishStatus: 'draft' | 'published' | 'private' // 게시 상태 (임시저장 | 공개 게시 | 비공개 게시)
   authorId: string // 작성자 ID

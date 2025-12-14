@@ -53,25 +53,6 @@ export function AdditionalInfo({formData, onUpdatedField}: Props) {
 				</section>
 			</div>
 
-			<div className='flex-1 flex gap-[25px]'>
-				<section className='flex-1'>
-					<label>담당자*</label>
-					<InputField
-						placeholder='담당자명'
-						value={formData.managerName}
-						onChange={(e) => onUpdatedField('managerName', e.target.value)}
-					/>
-				</section>
-
-				<section className='flex-1'>
-					<label>담당자 연락처*</label>
-					<InputField
-						placeholder='042-000-0000'
-						value={formData.managerPhone}
-						onChange={(e) => onUpdatedField('managerPhone', e.target.value)}
-					/>
-				</section>
-			</div>
 
 			<section id="equip-notes">
 				<label>비고</label>

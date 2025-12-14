@@ -217,14 +217,6 @@ export default function EquipmentDetailPage() {
 									<dt className="text-[13px] text-[#9CA3AF]">구입 연도</dt>
 									<dd className="mt-1 text-[16px] text-[#111827]">{equipment.purchaseYear}년</dd>
 								</div>
-								<div>
-									<dt className="text-[13px] text-[#9CA3AF]">관리 담당자</dt>
-									<dd className="mt-1 text-[16px] text-[#111827]">{equipment.managerName}</dd>
-								</div>
-								<div>
-									<dt className="text-[13px] text-[#9CA3AF]">담당자 연락처</dt>
-									<dd className="mt-1 text-[16px] text-[#111827]">{equipment.managerPhone}</dd>
-								</div>
 							</dl>
 						</div>
 
@@ -270,22 +262,6 @@ export default function EquipmentDetailPage() {
 					</section>
 				)}
 
-				<section className="mt-16 flex flex-col gap-6 rounded-[16px] border border-[#E5E7EB] bg-[#F9FAFB] p-8">
-					<h2 className="text-[18px] font-semibold text-[#1F2937]">관리 문의</h2>
-					<p className="text-[15px] text-[#4B5563]">
-						장비 사용 문의와 유지보수 요청은 담당자에게 직접 연락하시거나 장비 관리팀으로 문의해주세요.
-					</p>
-					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-						<div className="rounded-[12px] bg-white p-5 shadow-sm">
-							<p className="text-[13px] text-[#9CA3AF]">담당자</p>
-							<p className="mt-1 text-[16px] font-semibold text-[#111827]">{equipment.managerName}</p>
-						</div>
-						<div className="rounded-[12px] bg-white p-5 shadow-sm">
-							<p className="text-[13px] text-[#9CA3AF]">연락처</p>
-							<p className="mt-1 text-[16px] font-semibold text-[#111827]">{equipment.managerPhone}</p>
-						</div>
-					</div>
-				</section>
 
 				<div className="mt-16 flex flex-col gap-4 border-t border-[#E5E7EB] pt-8 sm:flex-row sm:items-center sm:justify-between">
 					<Button

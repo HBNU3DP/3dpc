@@ -26,8 +26,6 @@ export interface EquipementForm {
     // MARK: 추가 정보
     purchaseYear: string // 입력받을 때는 문자열
     status: Equipment["status"] | null
-    managerName: string
-    managerPhone: string
     notes?: string // 비고
 
 }
@@ -56,8 +54,6 @@ export const initialEquipmentForm: EquipementForm = {
     // MARK: 추가 정보
     purchaseYear: '',
     status: null,
-    managerName: '',
-    managerPhone: '',
     notes: '',
 }
 
@@ -78,8 +74,6 @@ export function toApiPayload(form: EquipementForm) {
         },
         purchaseYear: parseInt(form.purchaseYear) || new Date().getFullYear(),
         status: form.status!,
-        managerName: form.managerName.trim(),
-        managerPhone: form.managerPhone.trim(),
         notes: form.notes?.trim(),
         imageUrl: form.fileUrl.trim(),
     };
@@ -103,8 +97,6 @@ export function fromApiPayload(equipment: Equipment): EquipementForm {
         fileUrl: equipment.imageUrl,
         purchaseYear: equipment.purchaseYear.toString(),
         status: equipment.status,
-        managerName: equipment.managerName,
-        managerPhone: equipment.managerPhone,
         notes: equipment.notes,
     };
 }
@@ -119,16 +111,7 @@ export function validateEquipmentForm(form: EquipementForm): string[] {
     if (!form.category) errors.push('카테고리를 선택해주세요');
     if (!form.status) errors.push('상태를 선택해주세요');
     if (!form.purchaseYear.trim()) errors.push('구매 연도를 입력해주세요');
-    if (!form.managerName.trim()) errors.push('담당자명을 입력해주세요');
-    if (!form.managerPhone.trim()) {
-        errors.push('담당자 연락처를 입력해주세요');
-    } else {
-        // 전화번호 포맷 검증: 010-0000-0000, 02-0000-0000, 031-000-0000 등
-        const phoneRegex = /^0\d{1,2}-\d{3,4}-\d{4}$/;
-        if (!phoneRegex.test(form.managerPhone.trim())) {
-            errors.push('담당자 연락처 형식이 올바르지 않습니다 (예: 010-1234-5678)');
-        }
-    }
+   
 
     // 사양 정보 검증
     if (!form.specifications.technology.trim()) errors.push('기술 방식을 입력해주세요');

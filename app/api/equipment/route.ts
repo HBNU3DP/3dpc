@@ -125,13 +125,6 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // 연락처 검증 (010-0000-0000, 02-0000-0000 등)
-    if (data.managerPhone && !/^0\d{1,2}-\d{3,4}-\d{4}$/.test(data.managerPhone)) {
-      return NextResponse.json(
-        { error: 'Invalid phone number format. Use 010-1234-5678 or 02-1234-5678' },
-        { status: 400 }
-      )
-    }
 
     // 구입 연도 검증
     const currentYear = new Date().getFullYear()
