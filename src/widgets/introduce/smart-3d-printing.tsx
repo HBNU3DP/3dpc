@@ -6,7 +6,7 @@ const DATAS: Data[] = [
         description: [
             {
                 title: '장비성능 향상',
-                description: '금속 PBF / DED\n플라스틱 FDM, SLA',
+                description: '금속 PBF / DED\n플라스틱 FDM / SLA',
             },
             {
                 title: '적층소재 특화',
