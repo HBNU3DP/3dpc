@@ -149,7 +149,7 @@ export default function Home() {
 				</div>
 
 				{/* MARK: - 뉴스 */}
-				<div className='flex-1 flex-col'>
+				<div className='flex-1 flex-col mb-12'>
 					<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>NEWS</span>
 					<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default mb-4'>공지사항</h1>
 
@@ -208,10 +208,6 @@ export default function Home() {
 					)}
 				</div>
 
-				<div className='mb-12 text-center'>
-					<span className='text-text-point mb-3 text-semibold text-28 lg:text-32 xl:36'>협력사 바로가기</span>
-					<p className='text-text-default text-default text-16 lg:text-20 xl:text-24'>최고의 기업 및 기관과 협력하여 미래를 만들어갑니다.</p>
-				</div>
 			</div>
 			{/* MARK: -  협력사 슬라이더 */}
 			<div className='full-bleed'>
