@@ -21,13 +21,7 @@ export default function Solution() {
                         <ApplicationCards />
                     </div>
 
-                    {/* MARK: - PROJECT */}
-                    <div className='mb-14'>
-                        <span className='section-title-en'>PROJECT</span>
-                        <h1 className='section-title-ko'>주요 R&D 프로젝트</h1>
-                        <p className='section-description mb-20'>국책과제 및 산학협력을 통한 핵심 기술 개발</p>
-                        <ProjectCards />
-                    </div>
+                    
                 </div>
             </div>
         </>

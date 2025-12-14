@@ -8,8 +8,8 @@ import {
 	ProjectFormState,
 	initialProjectFormState,
 	projectToApiPayload,
-} from '@/features/solution/types';
-import { ProjectForm } from '@/features/solution/ui/project-form';
+} from '@/features/introduce/project/types';
+import { ProjectForm } from '@/features/introduce/project/ui/project-form';
 import { getValidToken, logout } from '@/shared/lib/auth-utils';
 import { LoadingOverlay } from '@/shared/ui/skeleton';
 
@@ -87,7 +87,7 @@ export default function ProjectRegisterPage() {
 			}
 
 			alert('프로젝트가 등록되었습니다');
-			router.push('/solution');
+			router.push('/introduce');
 		} catch (submitError) {
 			const message = submitError instanceof Error ? submitError.message : '오류가 발생했습니다';
 			setError(message);
@@ -125,7 +125,7 @@ export default function ProjectRegisterPage() {
 			<footer className="mb-[85px] mt-[25px] flex justify-end gap-[26px]">
 				<Button
 					status="cancle"
-					onClick={() => router.push('/solution')}
+					onClick={() => router.push('/introduce')}
 					className="px-[30px] py-[12px] transition-colors hover:bg-[#DDDDDD]/12"
 					disabled={isLoading}
 				>

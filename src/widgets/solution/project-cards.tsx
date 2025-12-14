@@ -92,7 +92,7 @@ export function ProjectCards() {
 	}, [sortedProjects.length]);
 
 	const handleEdit = (projectId: string) => {
-		router.push(`/solution/project/${projectId}`);
+		router.push(`/introduce/project/${projectId}`);
 	};
 
 	const handleDelete = async (projectId: string) => {
@@ -164,7 +164,7 @@ export function ProjectCards() {
 						<Button
 							status="create"
 							className="absolute right-0"
-							onClick={() => router.push('/solution/project')}
+							onClick={() => router.push('/introduce/project')}
 						>
 							+ 프로젝트 등록
 						</Button>
@@ -251,7 +251,7 @@ export function ProjectCards() {
 					<Button
 						status="create"
 						className="absolute right-0"
-						onClick={() => router.push('/solution/project')}
+						onClick={() => router.push('/introduce/project')}
 					>
 						+ 프로젝트 등록
 					</Button>

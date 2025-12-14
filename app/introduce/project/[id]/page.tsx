@@ -9,8 +9,8 @@ import {
 	initialProjectFormState,
 	projectToApiPayload,
 	projectFromApi,
-} from '@/features/solution/types';
-import { ProjectForm } from '@/features/solution/ui/project-form';
+} from '@/features/introduce/project/types';
+import { ProjectForm } from '@/features/introduce/project/ui/project-form';
 import { getValidToken, logout } from '@/shared/lib/auth-utils';
 import type { Project } from '@/types';
 import { LoadingOverlay } from '@/shared/ui/skeleton';
@@ -48,7 +48,7 @@ export default function ProjectEditPage() {
 				const message = fetchError instanceof Error ? fetchError.message : '프로젝트 정보를 불러올 수 없습니다';
 				setError(message);
 				alert(message);
-				router.push('/solution');
+				router.push('/introduce');
 			} finally {
 				setIsFetching(false);
 			}
@@ -128,7 +128,7 @@ export default function ProjectEditPage() {
 			}
 
 			alert('프로젝트가 수정되었습니다');
-			router.push('/solution');
+			router.push('/introduce');
 		} catch (submitError) {
 			const message = submitError instanceof Error ? submitError.message : '오류가 발생했습니다';
 			setError(message);
@@ -173,7 +173,7 @@ export default function ProjectEditPage() {
 			<footer className="mb-[85px] mt-[25px] flex justify-end gap-[26px]">
 				<Button
 					status="cancle"
-					onClick={() => router.push('/solution')}
+					onClick={() => router.push('/introduce')}
 					className="px-[30px] py-[12px] transition-colors hover:bg-[#DDDDDD]/12"
 					disabled={isLoading}
 				>
