@@ -98,7 +98,7 @@ export function Navigation() {
                         </div>
 
                         <div className='flex text-white justify-center'>
-                            <Link href='/solution'>솔루션 및 사례</Link>
+                            <Link href='/solution'>산업별 적용사례</Link>
                         </div>
 
                         <div className='flex text-white justify-center'>
@@ -159,7 +159,7 @@ export function Navigation() {
                     <nav className='mx-6 py-3 grid gap-2 text-white'>
                         <Link href='/introduce' className='px-1 py-2' onClick={close}>연구소 소개</Link>
                         <Link href='/tech' className='px-1 py-2' onClick={close}>핵심 기술</Link>
-                        <Link href='/solution' className='px-1 py-2' onClick={close}>솔루션 및 사례</Link>
+                        <Link href='/solution' className='px-1 py-2' onClick={close}>산업별 적용사례</Link>
                         <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>
                         <Link href='/education' className='px-1 py-2' onClick={close}>교육 및 지원</Link>
                         <Link href='/news' className='px-1 py-2' onClick={close}>소식 및 자료</Link>
