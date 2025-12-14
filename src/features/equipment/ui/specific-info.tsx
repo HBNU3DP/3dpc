@@ -15,7 +15,7 @@ export function Specifications({formData,onUpdatedField} : Props) {
 
             <div className='flex-1 flex gap-[25px]'>
                 <section id="equip-skills" className='flex-1'>
-                    <label>기술 방식</label>
+                    <label>기술 방식 *</label>
                     <InputField
                         placeholder='예 : DED 3D Printer'
                         value={formData.specifications.technology}
@@ -26,7 +26,7 @@ export function Specifications({formData,onUpdatedField} : Props) {
                     />
                 </section>
                 <section id="equip-material" className='flex-1'>
-                    <label>활용 소재</label>
+                    <label>활용 소재 *</label>
                     <InputField
                         placeholder='예 : M250'
                         value={formData.specifications.material}
@@ -40,7 +40,7 @@ export function Specifications({formData,onUpdatedField} : Props) {
 
             <div className='flex-1 flex gap-[25px]'>
                 <section className='flex-1'>
-                    <label>제작 크기</label>
+                    <label>제작 크기 *</label>
                     <InputField
                         placeholder='예 : 250 X 250 X 200mm'
                         value={formData.specifications.size}
@@ -53,7 +53,7 @@ export function Specifications({formData,onUpdatedField} : Props) {
                 </section>
 
                 <section className='flex-1'>
-                    <label>측정 두께</label>
+                    <label>측정 두께 *</label>
                     <InputField
                         placeholder='예 : 0.25mm(T)'
                         value={formData.specifications.layerThickness}
