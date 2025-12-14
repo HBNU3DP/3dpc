@@ -46,27 +46,6 @@ export default function CreateContents() {
             alert('게시 시작일을 선택해주세요');
             return false;
         }
-        if (!formData.endDate) {
-            alert('게시 종료일을 선택해주세요');
-            return false;
-        }
-
-        // 날짜 유효성 검사
-        const startDate = new Date(formData.startDate);
-        const endDate = new Date(formData.endDate);
-        const now = new Date();
-        now.setHours(0, 0, 0, 0); // 시간 제거하고 날짜만 비교
-
-        if (startDate > endDate) {
-            alert('게시 시작일은 종료일보다 이전이어야 합니다');
-            return false;
-        }
-
-        // 게시하기일 때만 종료일 검증 (임시저장은 과거 날짜 허용)
-        if (!isDraft && endDate < now) {
-            alert('게시 종료일이 이미 지났습니다. 종료일을 오늘 이후로 설정해주세요.');
-            return false;
-        }
 
         return true;
     }

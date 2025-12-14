@@ -41,7 +41,6 @@ export default function NoticeEditPage() {
                     file: [],
                     content: notice.content,
                     startDate: notice.startDate || "",
-                    endDate: notice.endDate || ""
                 });
             } catch (err) {
                 console.error('Fetch notice error:', err);
@@ -73,23 +72,6 @@ export default function NoticeEditPage() {
             alert('내용을 입력해주세요');
             return false;
         }
-        if (formData.startDate && formData.endDate) {
-            const startDate = new Date(formData.startDate);
-            const endDate = new Date(formData.endDate);
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-
-            if (startDate > endDate) {
-                alert('게시 시작일은 종료일보다 이전이어야 합니다');
-                return false;
-            }
-
-            // 게시 상태일 때만 종료일 검증
-            if (formData.publishStatus === 'published' && endDate < now) {
-                alert('게시 종료일이 이미 지났습니다. 종료일을 오늘 이후로 설정해주세요.');
-                return false;
-            }
-        }
         return true;
     }, [formData]);
 
@@ -116,7 +98,6 @@ export default function NoticeEditPage() {
                 category: formData.category,
                 publishStatus: formData.publishStatus,
                 startDate: formData.startDate || undefined,
-                endDate: formData.endDate || undefined,
             };
 
             const response = await fetch(`/api/notices/${id}`, {

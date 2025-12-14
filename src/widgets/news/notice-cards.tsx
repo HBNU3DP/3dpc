@@ -98,14 +98,12 @@ export function NoticeCards() {
         now.setHours(0, 0, 0, 0);
 
         return notices.filter(notice => {
-            // 게시 기간 체크 (인증된 사용자는 모든 공지사항 볼 수 있음, 비인증 사용자만 날짜 필터링)
-            if (!userId && notice.startDate && notice.endDate) {
+            // 게시 시작일 체크 (인증된 사용자는 모든 공지사항 볼 수 있음)
+            if (!userId && notice.startDate) {
                 const startDate = new Date(notice.startDate);
-                const endDate = new Date(notice.endDate);
                 startDate.setHours(0, 0, 0, 0);
-                endDate.setHours(23, 59, 59, 999);
 
-                if (now < startDate || now > endDate) {
+                if (now < startDate) {
                     return false;
                 }
             }
@@ -113,15 +111,7 @@ export function NoticeCards() {
         });
     }, [notices, userId]);
 
-    // 게시물 만료 여부 체크 함수
-    const isExpired = (notice: Notice): boolean => {
-        if (!notice.endDate) return false;
-        const now = new Date();
-        now.setHours(0, 0, 0, 0);
-        const endDate = new Date(notice.endDate);
-        endDate.setHours(23, 59, 59, 999);
-        return now > endDate;
-    };
+
 
     // 카테고리 필터링
     const categoryFilteredNotices = useMemo(() => {
@@ -297,12 +287,6 @@ export function NoticeCards() {
                                         {notice.publishStatus === 'private' && (
                                             <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-gray-500 text-white">
                                                 비공개
-                                            </span>
-                                        )}
-                                        {/* 기간 만료 뱃지 - 인증된 사용자에게만 표시 */}
-                                        {userId && isExpired(notice) && (
-                                            <span className="inline-block px-2 py-1 rounded text-[10px] font-semibold bg-red-500 text-white">
-                                                기간 만료
                                             </span>
                                         )}
                                     </div>

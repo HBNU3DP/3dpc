@@ -12,7 +12,6 @@ export interface NoticeFormState {
     file: File[]; // 파일 첨부 (여러 파일)
     content: string;
     startDate: string; // 게시 시작일
-    endDate: string; // 게시 종료일
 }
 
 // MARK: - 초기화
@@ -23,7 +22,6 @@ export const initialNoticeFormState: NoticeFormState = {
     file: [],
     content: "",
     startDate: "",
-    endDate: ""
 }
 
 // MARK: - API 필드명으로 변환
@@ -36,7 +34,6 @@ export function toApiPayload(form: NoticeFormState, status: 'draft' | 'published
         publishStatus: status,
         category: form.category,
         startDate: form.startDate,
-        endDate: form.endDate,
     }
 }
 

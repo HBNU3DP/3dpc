@@ -25,7 +25,7 @@ const publicOptions = [
     { value: 'close', label: '비공개' },
 ]
 
-const ALLOW_EXT = ['.pdf','.doc', '.docx', '.ppt', '.pptx', '.hwp', '.hwpx']
+const ALLOW_EXT = ['.pdf','.doc', '.docx', '.ppt', '.pptx', '.hwp', '.hwpx', '.png', '.jpg', '.jpge']
 
 interface Props {
     formData: NoticeFormState;
@@ -129,7 +129,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
         const sizeOk = file.size <= maxSizeMB * 1024 * 1024;
 
         // 확장자 검증을 우선으로 (HWP 같은 파일은 MIME 타입이 정확하지 않을 수 있음)
-        if (!extOk) return "PDF, DOC, DOCX, PPT, PPTX, HWP, HWPX 형식만 업로드할 수 있어요.";
+        if (!extOk) return "PDF, DOC, DOCX, PPT, PPTX, HWP, HWPX, PNG, JPEG, JPG 형식만 업로드할 수 있어요.";
         if (!sizeOk) return `파일은 최대 ${maxSizeMB}MB 까지만 가능합니다.`;
         return null;
     }
@@ -192,7 +192,7 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                                 ref={inputRef}
                                 type="file"
                                 multiple
-                                accept=".pdf, .doc, .docx, .ppt, .pptx, .hwp, .hwpx"
+                                accept=".pdf, .doc, .docx, .ppt, .pptx, .hwp, .hwpx, .png, .jpeg, .jpg"
                                 onChange={onChange}
                                 className="hidden"
                             />
@@ -275,27 +275,15 @@ export function NoticeForm({ formData, onUpdatedField, maxSizeMB = 50}: Props) {
                     </div>
                 </section>
                 
-                {/* MARK: - 게시 시작 및 종료 날짜 설정 */}
-                <section id='notice-date' className='flex gap-[25px]'>
-
+                {/* MARK: - 게시 시작 날짜 설정 */}
+                <section id='notice-date'>
                     {/* MARK: - 게시 시작 */}
-                    <div id='notice-star-date' className='flex-1'>
+                    <div id='notice-star-date'>
                         <label>게시 시작일</label>
                         <DatePickerPopover
                             selected={formData.startDate ? new Date(formData.startDate) : undefined}
                             onSelect={(date) => {
                                 onUpdatedField('startDate', date ? format(date, 'yyyy-MM-dd') : '');
-                            }}
-                        />
-                    </div>
-
-                    {/* MARK: - 게시 종료 */}
-                    <div id='notice-end-date' className='flex-1'>
-                        <label>게시 종료일</label>
-                        <DatePickerPopover
-                            selected={formData.endDate ? new Date(formData.endDate) : undefined}
-                            onSelect={(date) => {
-                                onUpdatedField('endDate', date ? format(date, 'yyyy-MM-dd') : '');
                             }}
                         />
                     </div>
