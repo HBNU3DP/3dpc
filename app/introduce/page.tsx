@@ -57,14 +57,14 @@ export default function Intro() {
 
 
                 {/* MARK: - 3D 프린팅 소개 */}
-                <div className='py-14'>
-                    <span className='section-title-en'>3D PRINTING</span>
-                    <h1 className='section-title-ko'>SMART 3D PRINTING</h1>
+                <div className='pt-14 pb-8'>
+                    <span className='section-title-en'>3D PRINTING 연구소</span>
+                    <h1 className='section-title-ko'>역할 및 목적</h1>
                     <p className='text-text-description text-regular text-16 md:text-18 mt-6 mb-20'>스마트 3D 프리팅 연구소는 3D 프린팅 장비, 소재, 공정, 소프트웨어 기술을 연구하고 발전시키는 데 중점을 두고 있는 창의적인 공간입니다. 다양한 전공 분야의 학생들이 3D 프린팅 기술을 활용하여 독창적인 제조공정을 연구하고, 산업 전반에 걸쳐 3D 프린팅의 적용 가능성을 확대하가 위해 노력하고 있습니다.</p>
                     <SubjectIntroduction />
                 </div>
 
-                {/* MARK: - 디자인 문구 */}
+                {/* MARK: - 슬로건 */}
                 <div className='py-6 border-y text-center border-[#E5E7EB] mt-5'>
                     <p className='text-bold text-20'>국립한밭대학교 스마트 3D프린팅 연구소는 언제나 <span className='text-[#1A7AA4]'>도전</span>과 <span className='text-[#1A7AA4]'>변화</span>를 두려워하지 않고, 끊임없이 발전해 나가는 연구소로서의 역할을 다할 것입니다.</p>
                     <p className='text-text-point text-regular text-18'>The HBNU 3D Printing Laboratory will always embrace challenges and change, fulfilling its role as a leading research institution.</p>
