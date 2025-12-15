@@ -165,8 +165,17 @@ export interface Project {
   updatedAt: string
 }
 
+// 9. 수상 내역 타입
+export interface Award extends Omit<BaseContent, 'content' | 'authorName' | 'tags' | 'viewCount'> {
+  postId: string // POSTS 테이블 Primary Key
+  type: 'award'
+  awardDate: string // 수상일자
+  organization: string // 수여 기관
+  recipient: string // 수상자
+  imageUrl?: string // 상장/수상 이미지
+}
 // 통합 게시물 타입
-export type Post = Notice | Education | Application | Press | Activity | ResearchMaterial
+export type Post = Notice | Education | Application | Press | Activity | ResearchMaterial | Award
 
 // 설정 타입
 export interface Config {
