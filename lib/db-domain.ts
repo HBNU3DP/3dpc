@@ -17,6 +17,7 @@ import type {
   Activity,
   ResearchMaterial,
   Project,
+  Award,
   Post,
   PaginationParams,
   PaginatedResponse
@@ -1256,7 +1257,131 @@ export const projectService = {
   }
 }
 
+// 9. 수상 내역 관리
+export const awardService = {
+  // 수상 내역 생성
+  async create(data: Partial<Award>, authorId: string): Promise<Award> {
+    const now = new Date().toISOString()
+    const id = data.id || require('uuid').v4()
 
+    const award: Award = {
+      postId: id,
+      id,
+      type: 'award',
+      title: data.title!,
+      awardDate: data.awardDate!,
+      organization: data.organization!,
+      recipient: data.recipient!,
+      imageUrl: data.imageUrl || '',
+      authorId,
+      publishStatus: data.publishStatus || 'published',
+      createdAt: now,
+      updatedAt: now,
+      publishedAt: data.publishStatus === 'published' ? now : undefined,
+    }
+
+    const params = {
+      TableName: TABLES.POSTS,
+      Item: award,
+    }
+
+    await dynamoDb.send(new PutCommand(params))
+    return award
+  },
+
+  // 모든 수상 내역 조회 (상태 필터링 없음)
+  async getAllAwards(): Promise<Award[]> {
+    const params = {
+      TableName: TABLES.POSTS,
+      FilterExpression: '#type = :type',
+      ExpressionAttributeNames: {
+        '#type': 'type'
+      },
+      ExpressionAttributeValues: {
+        ':type': 'award'
+      }
+    }
+
+    const result = await dynamoDb.send(new ScanCommand(params))
+    return (result.Items as Award[]) || []
+  },
+
+  // 수상 내역 목록 조회 (게시 상태별)
+  async getAll(publishStatus: string = 'published'): Promise<Award[]> {
+    const params = {
+      TableName: TABLES.POSTS,
+      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
+      ExpressionAttributeNames: {
+        '#type': 'type',
+        '#publishStatus': 'publishStatus'
+      },
+      ExpressionAttributeValues: {
+        ':type': 'award',
+        ':publishStatus': publishStatus
+      }
+    }
+
+    const result = await dynamoDb.send(new ScanCommand(params))
+    return (result.Items as Award[]) || []
+  },
+
+  // ID로 수상 내역 조회
+  async getById(id: string): Promise<Award | null> {
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id }
+    }
+
+    const result = await dynamoDb.send(new GetCommand(params))
+    return result.Item as Award || null
+  },
+
+  // 수상 내역 수정
+  async update(id: string, data: Partial<Award>): Promise<Award> {
+    const current = await this.getById(id)
+    if (!current) {
+      throw new Error('Award not found')
+    }
+
+    const updateExpressions = []
+    const expressionAttributeNames: Record<string, string> = {}
+    const expressionAttributeValues: Record<string, any> = {}
+
+    Object.entries(data).forEach(([key, value]) => {
+      if (key === 'id' || key === 'postId' || key === 'type') return
+
+      updateExpressions.push(`#${key} = :${key}`)
+      expressionAttributeNames[`#${key}`] = key
+      expressionAttributeValues[`:${key}`] = value
+    })
+
+    updateExpressions.push('#updatedAt = :updatedAt')
+    expressionAttributeNames['#updatedAt'] = 'updatedAt'
+    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
+
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id },
+      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
+      ExpressionAttributeNames: expressionAttributeNames,
+      ExpressionAttributeValues: expressionAttributeValues,
+      ReturnValues: ReturnValue.ALL_NEW,
+    }
+
+    const result = await dynamoDb.send(new UpdateCommand(params))
+    return result.Attributes as Award
+  },
+
+  // 수상 내역 삭제
+  async delete(id: string): Promise<void> {
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id }
+    }
+
+    await dynamoDb.send(new DeleteCommand(params))
+  }
+}
 
 // 통합 게시물 서비스 (기존과 호환)
 export const postService = {
