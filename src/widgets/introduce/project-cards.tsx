@@ -190,12 +190,6 @@ export function ProjectCards() {
 								<span>
 									{project.startYear}-{project.endYear}
 								</span>
-								{project.totalBudget && project.totalBudget !== '0' && (
-									<>
-										<span>|</span>
-										<span>총 {project.totalBudget}원</span>
-									</>
-								)}
 							</div>
 						</div>
 
@@ -206,7 +200,7 @@ export function ProjectCards() {
 						)}
 
 						<div className="mt-auto flex flex-wrap gap-2 text-[12px] text-[#6B7280]">
-							{project.totalBudget && project.totalBudget !== '0' && (
+							{project.status && (
 								<span className="rounded-[4px] bg-[#F8FAFC] px-2 py-1">{project.status}</span>
 							)}
 							{project.coreTechnologies && project.coreTechnologies.length > 0 && (
