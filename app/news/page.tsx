@@ -5,6 +5,7 @@ import { ActivityCards } from '@/widgets/news/activity-cards';
 import { NoticeCards } from '@/widgets/news/notice-cards';
 import { ResearchCards } from '@/widgets/news/research-cards';
 import { PressCards } from '@/widgets/news/press-cards';
+import { AwardCards } from '@/widgets/news/award-cards';
 import { useRouter } from "next/navigation";
 import  Button  from '@/shared/ui/button';
 import type { CSSProperties } from 'react';
@@ -37,6 +38,14 @@ export default function News() {
                     <p className="section-description mb-20">연구실 활동과 관련된 주요 소식과 공지사항을 확인하세요</p>
                     <ActivityCards />
                     
+                </div>
+
+                {/* MARK: - AWARD */}
+                <div className="my-14" style={scaleResetStyle}>
+                    <span className="section-title-en">AWARD</span>
+                    <h1 className="section-title-ko">수상 내역</h1>
+                    <p className="section-description mb-20">연구실 주요 수상 내역을 확인하세요</p>
+                    <AwardCards />
                 </div>
 
                 {/* MARK: - PRESS */}

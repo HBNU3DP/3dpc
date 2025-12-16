@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     const fileCategory = isImage ? 'images' : 'documents'
 
     // 허용된 도메인 체크
-    const allowedDomains = ['notices', 'education', 'research', 'press', 'activity', 'application', 'equipment']
+    const allowedDomains = ['notices', 'education', 'research', 'press', 'activity', 'application', 'equipment', 'awards']
     if (!allowedDomains.includes(domain)) {
       return NextResponse.json(
         { error: 'Invalid domain' },
