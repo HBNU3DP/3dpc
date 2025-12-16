@@ -56,7 +56,7 @@ export function Footer() {
                                         <path d="M28 2.75C28 1.2375 26.74 0 25.2 0H2.8C1.26 0 0 1.2375 0 2.75V19.25C0 20.7625 1.26 22 2.8 22H25.2C26.74 22 28 20.7625 28 19.25V2.75ZM25.2 2.75L14 9.625L2.8 2.75H25.2ZM25.2 19.25H2.8V5.5L14 12.375L25.2 5.5V19.25Z" fill="white"/>
                                     </svg>
                                 </div>
-                                <a href="mailto:3dp@example.com" className='footer-description hover:underline'>3dp@example.com</a>
+                                <a href="mailto:kschoi@hanbat.ac.kr" className='footer-description hover:underline'>3dp@example.com</a>
                             </div>
                         </div>
                     </div>
