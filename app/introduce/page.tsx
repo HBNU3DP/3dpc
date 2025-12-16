@@ -54,11 +54,6 @@ export default function Intro() {
                     </div>
                 </div>
 
-                
-
-
-
-
                 {/* MARK: - 3D 프린팅 소개 */}
                 <div className='pt-14 pb-8'>
                     <div className='flex flex-col items-center'>
