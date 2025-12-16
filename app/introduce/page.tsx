@@ -27,7 +27,7 @@ export default function Intro() {
                         <h1 className="section-title-ko mb-3 md:mb-6">센터장 인사말</h1>
 
                         <div className="director-message">
-                            <p>안녕하십니까,<br/>한밭대학교 스마트 3D프린팅 연구소 연구소장 최균석입니다.</p>
+                            <p>안녕하십니까,<br/>국립한밭대학교 스마트 3D프린팅 연구소 연구소장 최균석입니다.</p>
                             <p>우리 사업단은 4차 산업 혁신의 핵심 분야인 3D프린팅 기술 중에서도<br/><b>국산 장비·공정 개발과 실용 중심 연구</b>에 집중하고 있습니다.</p>
                             <p><b>국내 기술 기반의 적층 제조장비, 공정 최적화, 실증 연구</b>를 통해<br/>국내 제조 경쟁을 높이는 것을 목표로 하고 있습니다.</p>
                             <p>또한 기업과 연계한 현장 중심 교육, 실습 장비 기반의 전문 인력 양성 프로그램을 운영하여<br/><b>산업이 필요로 하는 인재를 길러내는 데에도 힘쓰고 있습니다.</b></p>
@@ -141,7 +141,7 @@ export default function Intro() {
                                     </div>
                                     <div className='text-[#374151] text-regular text-14 lg:text-15'>
                                         <p>대전광역시 유성구 동서대로 125</p>
-                                        <p>한밭대학교 S5동 111호 스마트 3D프린팅 연구소</p>
+                                        <p>국립한밭대학교 S5동 111호 스마트 3D프린팅 연구소</p>
                                     </div>
 
                                 </div>
@@ -170,7 +170,7 @@ export default function Intro() {
                                     </div>
                                     <div className='text-[#374151] text-regular text-14 lg:text-15'>
                                         <p>대전광역시 유성구 동서대로 125</p>
-                                        <p>한밭대학교 S5동 111호 3D프린팅 사업단</p>
+                                        <p>국립한밭대학교 S5동 111호 3D프린팅 사업단</p>
                                     </div>
 
                                 </div>

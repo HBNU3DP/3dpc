@@ -37,7 +37,7 @@ export function EducationInput({ formData, onUpdateField }: Props) {
                     <section id="edu-location" className="flex-1">
                         <label className="form-label">교육 장소 *</label>
                         <InputField 
-                            placeholder="예 : 한밭대학교 3D프린팅 사업단"
+                            placeholder="예 : 국립한밭대학교 3D프린팅 사업단"
                             value={formData.location}
                             onChange={(e) => onUpdateField('location', e.target.value)}
                         />
