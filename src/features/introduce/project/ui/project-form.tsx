@@ -68,25 +68,15 @@ export function ProjectForm({ formData, onUpdatedField }: Props) {
 				</section>
 			</div>
 
-			<div className="flex gap-[25px]">
-				<section className="flex-1">
-					<label>총 연구비 (선택)</label>
-					<InputField
-						placeholder="예: 5억원"
-						value={formData.totalBudget}
-						onChange={(event) => onUpdatedField('totalBudget', event.target.value)}
-					/>
-				</section>
-				<section className="flex-1">
-					<label>진행 상태</label>
-					<Dropdown
-						placeholder="진행 상태를 선택하세요"
-						options={statusOptions.map((option) => ({ value: option.value, label: option.label }))}
-						value={formData.status}
-						onChange={(value) => onUpdatedField('status', value as ProjectFormState['status'])}
-					/>
-				</section>
-			</div>
+			<section>
+				<label>진행 상태</label>
+				<Dropdown
+					placeholder="진행 상태를 선택하세요"
+					options={statusOptions.map((option) => ({ value: option.value, label: option.label }))}
+					value={formData.status}
+					onChange={(value) => onUpdatedField('status', value as ProjectFormState['status'])}
+				/>
+			</section>
 
 			<section>
 				<label>프로젝트 소개</label>
