@@ -76,7 +76,7 @@ const HISTORY_ITEMS: HistoryItem[] = [
     {
         year:'2019',
         events: [
-            { date: '06.28', text: '한밭대학교 3D프린팅사업단 신설' },
+            { date: '06.28', text: '국립한밭대학교 3D프린팅사업단 신설' },
             { date: '09.07', text: '제4회 3D프린팅 BIZCON 경진대회 수상 (우수상)' },
             { date: '09.17', text: '(주)한국기술-한밭대 업무협력 협약체결 및 3D프린터 기증' },
             { date: '09.17', text: '대전형 3D프린팅 • 서비스산업 활성화 지원사업 착수' },
