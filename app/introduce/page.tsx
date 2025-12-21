@@ -7,6 +7,7 @@ import { HistorySlider } from '@/widgets/introduce/history-slider';
 import { KakaoMap } from '@/widgets/introduce/kakao-maps';
 import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { ProjectCards } from '@/widgets/introduce/project-cards';
+import { OrganizationChart } from '@/widgets/introduce/organization-chart';
 
 export default function Intro() {
 	const isMobile = useMediaQuery('(max-width: 600px)');
@@ -79,9 +80,18 @@ export default function Intro() {
                     <HistorySlider speed={55} mobile={isMobile === true} />
                 </div>
 
+                {/* MARK: - 조직도 */}
+                <div className='flex flex-col items-center py-14'>
+                    <span className='section-title-en'>ORGANIZATION</span>
+                    <h1 className='section-title-ko'>조직도</h1>
+                    <div className='mt-10 w-full'>
+                        <OrganizationChart />
+                    </div>
+                </div>
+
                 {/* MARK: - 조직 및 구성원 */}
                 <div className='flex flex-col items-center py-14'>
-                    <span className='section-title-en'>Organization & Members</span>
+                    <span className='section-title-en'>ORGANIZATION & MEMBERS</span>
                     <h1 className='section-title-ko'>조직 및 구성원</h1>
                 </div>
 
