@@ -10,6 +10,7 @@ import { Specifications } from '@/src/features/equipment/ui/specific-info';
 import { ImageUpload } from '@/src/features/equipment/ui/image-upload';
 import { AdditionalInfo } from '@/src/features/equipment/ui/additional-info';
 import { EquipmentHelper } from '@/src/widgets/equipment/equip-help';
+import { EquipPreview } from '@/src/widgets/equipment/equip-preview';
 import { EquipmentCountWidget } from '@/src/widgets/equipment/equipment-count';
 import type { Equipment } from '@/types';
 
@@ -214,6 +215,7 @@ export default function EquipmentEditPage() {
 
 				{/* 사이드바 */}
 				<aside className="w-80 space-y-6">
+					<EquipPreview formData={formData} />
 					<EquipmentHelper />
 				</aside>
 			</div>
