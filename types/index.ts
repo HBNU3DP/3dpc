@@ -174,8 +174,22 @@ export interface Award extends Omit<BaseContent, 'content' | 'authorName' | 'tag
   recipient: string // 수상자
   imageUrl?: string // 상장/수상 이미지
 }
+// MARK: - 조직 구성원 타입
+export interface Member {
+  postId: string // POSTS 테이블 Primary Key
+  id: string
+  type: 'member'
+  category: '교수' | '연구원' | '학생 연구원' | '졸업자'
+  name: string
+  team?: string
+  email?: string
+  imageUrl?: string
+  createdAt: string
+  updatedAt: string
+}
+
 // 통합 게시물 타입
-export type Post = Notice | Education | Application | Press | Activity | ResearchMaterial | Award
+export type Post = Notice | Education | Application | Press | Activity | ResearchMaterial | Award | Member
 
 // 설정 타입
 export interface Config {
