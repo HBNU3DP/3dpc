@@ -180,7 +180,7 @@ export function ProjectCards() {
 				{items.map((project) => (
 					<div key={project.id} className="card flex h-full flex-col gap-6 p-5">
 						<div className="flex flex-col gap-[6px]">
-							<h3 className="mt-2 text-[20px] font-[700] leading-snug text-[#0F172A] line-clamp-1">
+							<h3 className="mt-2 text-[20px] font-[700] leading-snug text-[#0F172A]">
 								{project.title}
 							</h3>
 							<div className="h-[3px] rounded-[15px] bg-gradient-to-r from-[#039CB9] to-[#039CB900]" />
