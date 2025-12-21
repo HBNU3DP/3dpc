@@ -264,17 +264,16 @@ export function EquipmentList() {
 								onKeyDown={(event) => handleCardKeyDown(event, equipment.id)}
 								aria-label={`${equipment.name} 상세 정보 보기`}
 							>
-								{/* 장비 이미지 */}
-								<div className="relative aspect-[325/300] mb-4 bg-gray-100">
+								<div className="relative aspect-[4/3] mb-4 bg-white rounded overflow-hidden border border-[#EFEFEF]">
 									{equipment.imageUrl ? (
 										<Image
 											src={equipment.imageUrl}
 											alt={equipment.name}
 											fill
-											className="rounded object-cover"
+											className="object-contain"
 											sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 											priority={false}
-											unoptimized={equipment.imageUrl.includes('s3.amazonaws.com')}
+											unoptimized={equipment.imageUrl.includes('amazonaws.com')}
 										/>
 									) : (
 										<div className="w-full h-full flex items-center justify-center text-gray-300">

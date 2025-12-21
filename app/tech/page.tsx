@@ -147,14 +147,14 @@ function EquipmentCard({ equipment, index }: { equipment: Equipment; index: numb
 			)}
 			style={isVisible ? { transitionDelay: `${Math.min(index * 0.08, 0.4)}s` } : undefined}
 		>
-			<div className='relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#F5F5F5]'>
+			<div className='relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-white border border-[#EFEFEF]'>
 				<Image
 					src={equipment.imageUrl || '/image-alt.png'}
 					alt={equipment.name}
 					fill
 					sizes='(min-width: 1536px) 320px, (min-width: 1280px) 28vw, (min-width: 1024px) 32vw, (min-width: 768px) 44vw, 90vw'
-					className='object-cover'
-					unoptimized={isRemoteImage}
+					className='object-contain'
+					unoptimized={equipment.imageUrl?.includes('amazonaws.com')}
 				/>
 			</div>
 			<div className='flex flex-col gap-2'>

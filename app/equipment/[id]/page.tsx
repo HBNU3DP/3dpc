@@ -156,16 +156,16 @@ export default function EquipmentDetailPage() {
 
 				<main className="max-w-[1100px] mx-auto mt-14 mb-20 px-4 md:px-0">
 				<div className="grid gap-10 md:gap-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
-					<section className="relative w-full overflow-hidden rounded-[20px] bg-[#F5F5F5] aspect-[3/2] sm:aspect-[4/3] md:max-w-[520px] mx-auto md:mx-0 md:justify-self-center">
+					<section className="relative w-full overflow-hidden rounded-[20px] bg-white border border-[#EFEFEF] aspect-[4/3] md:max-w-[520px] mx-auto md:mx-0 md:justify-self-center">
 						{equipment.imageUrl ? (
 							<Image
 									src={equipment.imageUrl}
 									alt={equipment.name}
 									fill
-									className="object-cover"
+									className="object-contain"
 									sizes="(max-width: 1024px) 100vw, 50vw"
 									priority={false}
-									unoptimized={equipment.imageUrl.includes('s3.amazonaws.com')}
+									unoptimized={equipment.imageUrl.includes('amazonaws.com')}
 								/>
 						) : (
 							<div className="flex h-full w-full items-center justify-center text-[#9CA3AF]">

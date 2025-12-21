@@ -9,6 +9,9 @@ import './globals.css';
 export const metadata: Metadata = {
     title: '스마트 3D프린팅 센터',
     description: '',
+    icons: {
+        icon: '/logo-3dp.svg'
+    },
     openGraph: {
         title: "스마트 3D프린팅 센터",
         description: "다양한 분야에서 3D프린팅 기술을 연구하고 발전시키는 데 중점을 두고 있는 창의적인 공간입니다. 산업 전반에 걸쳐 3D프린팅의 적용 가능성을 확대하기 위해 노력하고 있습니다.",

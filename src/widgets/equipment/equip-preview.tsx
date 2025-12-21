@@ -13,16 +13,17 @@ export function EquipPreview({formData}: Props) {
             <h1>미리보기</h1>
             <div className='form-section px-[13px] py-[13px] rounded-[4px]'>
                 {/* MARK: - 이미지 */}
-                <div className="relative w-full aspect-square">
+                <div className="relative w-full aspect-[4/3] bg-white border border-[#EFEFEF] rounded-[12px] overflow-hidden">
                     {formData.fileUrl ? (
                         <Image
                             src={formData.fileUrl}
                             alt={formData.name || '장비 이미지'}
                             fill
-                            className="object-cover"
+                            className="object-contain"
+                            unoptimized={formData.fileUrl.includes('amazonaws.com')}
                         />
                     ) : (
-                        <div className="w-full h-full bg-[#F5F5F5] rounded-[4px] flex items-center justify-center">
+                        <div className="w-full h-full bg-[#F5F5F5] flex items-center justify-center">
                             <p className="text-[#AAAAAA] text-[14px]">이미지를 업로드하세요</p>
                         </div>
                     )}
