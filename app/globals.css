@@ -382,9 +382,7 @@ div.flex.gap-2.items-center.mb-3 > svg * {
 	vector-effect: non-scaling-stroke;
 }
 
-/* ========================================
-   View Transitions (부드러운 페이지 전환)
-   ======================================== */
+
 @view-transition {
 	navigation: auto;
 }
