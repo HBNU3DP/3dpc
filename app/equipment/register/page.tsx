@@ -10,7 +10,6 @@ import { Specifications } from '@/src/features/equipment/ui/specific-info';
 import { ImageUpload } from '@/src/features/equipment/ui/image-upload';
 import { AdditionalInfo } from '@/src/features/equipment/ui/additional-info';
 import { EquipmentHelper } from '@/src/widgets/equipment/equip-help';
-import { SpeedMenu } from '@/src/widgets/equipment/speed-menu';
 import { EquipPreview } from '@/src/widgets/equipment/equip-preview';
 import { EquipmentCountWidget } from '@/src/widgets/equipment/equipment-count';
 import { LoadingOverlay } from '@/shared/ui/skeleton';
@@ -241,7 +240,6 @@ export default function EquipmentRegister() {
                 <section className='flex-1 flex flex-col gap-5'>
 					<EquipPreview formData={formData}/>
                     <EquipmentHelper/>
-                    <SpeedMenu />
                 </section>
 			</main>
 
