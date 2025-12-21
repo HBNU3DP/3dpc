@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { uploadFile, getUploadUrl } from '@/lib/s3'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 
 export async function POST(request: NextRequest) {
   try {
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },
@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },

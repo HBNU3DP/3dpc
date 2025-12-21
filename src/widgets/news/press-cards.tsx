@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { Pagination } from "@/shared/ui/pagination";
 import Button from '@/shared/ui/button';
 import type { Press } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 // MARK: - 페이지 컨텐츠 수
 const PAGE_SIZE = 10;
@@ -22,12 +21,15 @@ export function PressCards() {
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
         const updateAuthState = () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                const decoded = decodeToken(token);
-                if (decoded) {
-                    setIsAdmin(decoded.role === 'admin');
-                    setUserId(decoded.userId);
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    setIsAdmin(user.role === 'admin');
+                    setUserId(user.userId);
+                } catch {
+                    setIsAdmin(false);
+                    setUserId(null);
                 }
             } else {
                 setIsAdmin(false);
@@ -44,13 +46,7 @@ export function PressCards() {
     const fetchPress = async () => {
         try {
             setIsLoading(true);
-            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
-            const token = localStorage.getItem('token');
-            const headers: HeadersInit = token
-                ? { 'Authorization': `Bearer ${token}` }
-                : {};
-
-            const response = await fetch('/api/press', { headers });
+            const response = await fetch('/api/press');
 
             if (!response.ok) {
                 throw new Error('Failed to fetch press');
@@ -187,17 +183,8 @@ export function PressCards() {
                                                 if (!confirm('정말 삭제하시겠습니까?')) return;
 
                                                 try {
-                                                    const token = localStorage.getItem('token');
-                                                    if (!token) {
-                                                        alert('로그인이 필요합니다');
-                                                        return;
-                                                    }
-
                                                     const response = await fetch(`/api/press/${press.id}`, {
                                                         method: 'DELETE',
-                                                        headers: {
-                                                            'Authorization': `Bearer ${token}`
-                                                        }
                                                     });
 
                                                     if (!response.ok) {
@@ -206,7 +193,7 @@ export function PressCards() {
                                                     }
 
                                                     alert('삭제되었습니다');
-                                                    fetchPress(); // 목록 새로고침
+                                                    fetchPress();
                                                 } catch (err) {
                                                     alert(err instanceof Error ? err.message : '삭제 중 오류가 발생했습니다');
                                                 }

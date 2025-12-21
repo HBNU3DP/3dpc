@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { memberService } from '@/lib/db-domain'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 
 export async function GET(request: NextRequest) {
   try {
@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },

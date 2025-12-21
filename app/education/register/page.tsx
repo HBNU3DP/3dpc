@@ -78,7 +78,6 @@ export default function EducationRegister() {
                 return;
             }
 
-            const token = localStorage.getItem('token')
 
             // 이미지가 있으면 S3에 업로드
             let imageUrl = formData.imageUrl;
@@ -90,9 +89,6 @@ export default function EducationRegister() {
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
                     body: uploadFormData,
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
                 });
 
                 if (!uploadResponse.ok) {
@@ -114,7 +110,6 @@ export default function EducationRegister() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

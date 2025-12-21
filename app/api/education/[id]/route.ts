@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { educationService } from '@/lib/db-domain'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 
 // GET: 특정 교육 조회
 export async function GET(
@@ -41,7 +41,7 @@ export async function PUT(
     const { id } = await params
 
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },
@@ -118,7 +118,7 @@ export async function DELETE(
     const { id } = await params
 
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },

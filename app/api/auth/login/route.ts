@@ -37,16 +37,26 @@ export async function POST(request: NextRequest) {
         role: user.role
       },
       process.env.NEXTAUTH_SECRET!,
-      { expiresIn: '24h' }
+      { expiresIn: '3h' }
     )
 
     const { password: _, ...userWithoutPassword } = user
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
-      token,
       user: userWithoutPassword
     })
+
+    // HttpOnly 쿠키 설정
+    response.cookies.set('token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 60 * 60 * 3, // 3시간
+      path: '/',
+      sameSite: 'lax',
+    })
+
+    return response
 
   } catch (error) {
     console.error('Login error:', error)

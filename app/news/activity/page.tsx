@@ -66,12 +66,6 @@ export default function CreateActivity() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
 
             // 메인 이미지 업로드
             let mainImageUrl = formData.mainImageUrl;
@@ -82,9 +76,6 @@ export default function CreateActivity() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -105,9 +96,6 @@ export default function CreateActivity() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -134,7 +122,6 @@ export default function CreateActivity() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });
@@ -165,13 +152,6 @@ export default function CreateActivity() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
-
             // 메인 이미지 업로드
             let mainImageUrl = formData.mainImageUrl;
             if (formData.mainImageFile) {
@@ -181,9 +161,6 @@ export default function CreateActivity() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -204,9 +181,6 @@ export default function CreateActivity() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -233,7 +207,6 @@ export default function CreateActivity() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

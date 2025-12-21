@@ -7,7 +7,6 @@ import type { Education } from '@/types';
 import { Pagination } from '@/shared/ui/pagination';
 import { GridSkeleton } from '@/shared/ui/skeleton';
 import Button from '@/shared/ui/button';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 // MARK: - 페이지 컨텐츠 수
 const PAGE_SIZE = 6;
@@ -24,12 +23,15 @@ export function EduCards() {
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
         const updateAuthState = () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                const decoded = decodeToken(token);
-                if (decoded) {
-                    setIsAdmin(decoded.role === 'admin');
-                    setUserId(decoded.userId);
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    setIsAdmin(user.role === 'admin');
+                    setUserId(user.userId);
+                } catch {
+                    setIsAdmin(false);
+                    setUserId(null);
                 }
             } else {
                 setIsAdmin(false);
@@ -48,13 +50,7 @@ export function EduCards() {
             setIsLoading(true);
             setError(null);
 
-            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
-            const token = localStorage.getItem('token');
-            const headers: HeadersInit = token
-                ? { 'Authorization': `Bearer ${token}` }
-                : {};
-
-            const response = await fetch('/api/education', { headers });
+            const response = await fetch('/api/education');
 
             if (!response.ok) {
                 throw new Error('Failed to fetch educations');
@@ -83,18 +79,9 @@ export function EduCards() {
     const handleDelete = async (id: string) => {
         if (!confirm('정말 삭제하시겠습니까?')) return;
 
-        const token = localStorage.getItem('token');
-        if (!token) {
-            alert('로그인이 필요합니다');
-            return;
-        }
-
         try {
             const response = await fetch(`/api/education/${id}`, {
                 method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
             });
 
             if (!response.ok) {

@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { Pagination } from '@/shared/ui/pagination';
 import Button from '@/shared/ui/button';
 import type { Application } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 const PAGE_SIZE = 9;
 
@@ -23,14 +22,17 @@ export function ApplicationCards() {
 	// 토큰 확인 및 사용자 정보 추출
 	useEffect(() => {
 		const updateAuthState = () => {
-			const token = localStorage.getItem('token');
-			setHasToken(!!token);
+			const userStr = localStorage.getItem('user');
+			setHasToken(!!userStr);
 
-			if (token) {
-				const decoded = decodeToken(token);
-				if (decoded) {
-					setUserId(decoded.userId);
-					setIsAdmin(decoded.role === 'admin');
+			if (userStr) {
+				try {
+					const user = JSON.parse(userStr);
+					setUserId(user.userId);
+					setIsAdmin(user.role === 'admin');
+				} catch {
+					setUserId(null);
+					setIsAdmin(false);
 				}
 			} else {
 				setUserId(null);
@@ -51,14 +53,7 @@ export function ApplicationCards() {
 		try {
 			setIsLoading(true);
 
-			// 토큰이 있으면 헤더에 포함
-			const token = localStorage.getItem('token');
-			const headers: HeadersInit = {};
-			if (token) {
-				headers['Authorization'] = `Bearer ${token}`;
-			}
-
-			const response = await fetch('/api/applications', { headers });
+			const response = await fetch('/api/applications');
 			const result = await response.json();
 
 			if (result.success) {
@@ -97,24 +92,15 @@ export function ApplicationCards() {
 		}
 
 		try {
-			const token = localStorage.getItem('token');
-			if (!token) {
-				alert('로그인이 필요합니다');
-				return;
-			}
-
 			const response = await fetch(`/api/applications/${id}`, {
 				method: 'DELETE',
-				headers: {
-					'Authorization': `Bearer ${token}`
-				}
 			});
 
 			const result = await response.json();
 
 			if (response.ok) {
 				alert('삭제되었습니다');
-				fetchApplications(); // 목록 새로고침
+				fetchApplications();
 			} else {
 				alert(result.error || '삭제에 실패했습니다');
 			}

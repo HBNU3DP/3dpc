@@ -85,12 +85,6 @@ export default function NoticeEditPage() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                router.push('/login');
-                return;
-            }
 
             const payload = {
                 title: formData.title,
@@ -104,7 +98,6 @@ export default function NoticeEditPage() {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

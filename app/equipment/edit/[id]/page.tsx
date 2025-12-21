@@ -27,12 +27,7 @@ export default function EquipmentEditPage() {
 	useEffect(() => {
 		async function fetchEquipment() {
 			try {
-				const token = localStorage.getItem('token');
-				const response = await fetch(`/api/equipment/${id}`, {
-					headers: {
-						'Authorization': `Bearer ${token}`
-					}
-				});
+				const response = await fetch(`/api/equipment/${id}`);
 
 				if (!response.ok) {
 					throw new Error('장비 정보를 불러올 수 없습니다');
@@ -83,8 +78,6 @@ export default function EquipmentEditPage() {
 					return;
 				}
 
-				const token = localStorage.getItem('token');
-
 				// 이미지가 새로 업로드되었으면 S3에 업로드
 				let imageUrl = formData.fileUrl;
 				if (formData.file) {
@@ -95,9 +88,6 @@ export default function EquipmentEditPage() {
 					const uploadResponse = await fetch('/api/upload', {
 						method: 'POST',
 						body: uploadFormData,
-						headers: {
-							Authorization: `Bearer ${token}`,
-						},
 					});
 
 					if (!uploadResponse.ok) {
@@ -121,7 +111,6 @@ export default function EquipmentEditPage() {
 					method: 'PUT',
 					headers: {
 						'Content-Type': 'application/json',
-						Authorization: `Bearer ${token}`,
 					},
 					body: JSON.stringify(payload),
 				});

@@ -61,11 +61,6 @@ export default function MemberRegisterPage() {
 
         try {
             setIsLoading(true);
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다.');
-                return;
-            }
 
             let imageUrl = '';
             if (formData.file) {
@@ -75,7 +70,6 @@ export default function MemberRegisterPage() {
 
                 const uploadRes = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: { Authorization: `Bearer ${token}` },
                     body: uploadFormData,
                 });
 
@@ -97,7 +91,6 @@ export default function MemberRegisterPage() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify(payload),
             });

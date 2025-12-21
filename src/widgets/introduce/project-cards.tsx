@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { Pagination } from '@/shared/ui/pagination';
 import Button from '@/shared/ui/button';
 import type { Project } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 import { GridSkeleton } from '@/shared/ui/skeleton';
 
 const PAGE_SIZE = 6;
@@ -21,12 +20,14 @@ export function ProjectCards() {
 
 	useEffect(() => {
 		const updateAuthState = () => {
-			const token = localStorage.getItem('token');
-			if (token) {
-				const decoded = decodeToken(token);
-				if (decoded) {
-					setIsAdmin(decoded.role === 'admin');
+			const userStr = localStorage.getItem('user');
+			if (userStr) {
+				try {
+					const user = JSON.parse(userStr);
+					setIsAdmin(user.role === 'admin');
 					return;
+				} catch {
+					setIsAdmin(false);
 				}
 			}
 			setIsAdmin(false);
@@ -40,11 +41,7 @@ export function ProjectCards() {
 	const fetchProjects = async () => {
 		try {
 			setIsLoading(true);
-			// 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
-			const token = localStorage.getItem('token');
-			const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
-
-			const response = await fetch('/api/projects', { headers });
+			const response = await fetch('/api/projects');
 			if (!response.ok) {
 				throw new Error('Failed to fetch projects');
 			}
@@ -100,18 +97,9 @@ export function ProjectCards() {
 			return;
 		}
 
-		const token = localStorage.getItem('token');
-		if (!token) {
-			alert('로그인이 필요합니다');
-			return;
-		}
-
 		try {
 			const response = await fetch(`/api/projects/${projectId}`, {
 				method: 'DELETE',
-				headers: {
-					Authorization: `Bearer ${token}`,
-				},
 			});
 
 			const result = await response.json().catch(() => ({}));

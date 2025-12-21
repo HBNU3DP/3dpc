@@ -31,7 +31,12 @@ export function emitAuthChanged() {
 	window.dispatchEvent(new Event('auth:changed'));
 }
 
-export function logoutClient(onAfter?: () => void) {
+export async function logoutClient(onAfter?: () => void) {
+    try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (error) {
+        console.error('Logout API error:', error);
+    }
 	clearAuthStorage();
 	emitAuthChanged();
 	onAfter?.();

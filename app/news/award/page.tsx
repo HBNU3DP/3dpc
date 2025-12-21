@@ -146,13 +146,6 @@ export default function AwardRegisterPage() {
 
         try {
             setIsLoading(true);
-            const token = localStorage.getItem('token');
-
-            if (!token) {
-                alert('로그인이 필요합니다');
-                router.push('/login');
-                return;
-            }
 
             let imageUrl = '';
 
@@ -164,9 +157,6 @@ export default function AwardRegisterPage() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData
                 });
 
@@ -183,7 +173,6 @@ export default function AwardRegisterPage() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify({
                     title: formData.title,

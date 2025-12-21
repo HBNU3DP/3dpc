@@ -5,7 +5,6 @@ import { useRouter, useParams } from 'next/navigation';
 import { HeroBackground } from '@/widgets/hero-background';
 import Button from '@/shared/ui/button';
 import type { Notice } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 import { getCategoryLabel, getCategoryColor } from '@/shared/lib/category-mapper';
 
 export default function NoticeDetailPage() {
@@ -20,11 +19,13 @@ export default function NoticeDetailPage() {
 
     // 관리자 권한 확인
     useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (token) {
-            const decoded = decodeToken(token);
-            if (decoded) {
-                setIsAdmin(decoded.role === 'admin');
+        const userStr = localStorage.getItem('user');
+        if (userStr) {
+            try {
+                const user = JSON.parse(userStr);
+                setIsAdmin(user.role === 'admin');
+            } catch {
+                setIsAdmin(false);
             }
         }
     }, []);
@@ -60,17 +61,8 @@ export default function NoticeDetailPage() {
         if (!confirm('정말 삭제하시겠습니까?')) return;
 
         try {
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                return;
-            }
-
             const response = await fetch(`/api/notices/${id}`, {
                 method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
             });
 
             if (!response.ok) {

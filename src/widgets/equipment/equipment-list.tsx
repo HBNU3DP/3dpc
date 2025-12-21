@@ -8,7 +8,6 @@ import type { Equipment } from '@/types';
 import Button from '@/shared/ui/button';
 import { Pagination } from '@/shared/ui/pagination';
 import { GridSkeleton } from '@/shared/ui/skeleton';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 const PAGE_SIZE = 9;
 
@@ -36,14 +35,17 @@ export function EquipmentList() {
 	// 토큰 확인 및 사용자 정보 추출
 	useEffect(() => {
 		const updateAuthState = () => {
-			const token = localStorage.getItem('token');
-			setHasToken(!!token);
+			const userStr = localStorage.getItem('user');
+			setHasToken(!!userStr);
 
-			if (token) {
-				const decoded = decodeToken(token);
-				if (decoded) {
-					setIsAdmin(decoded.role === 'admin');
-					setUserId(decoded.userId);
+			if (userStr) {
+				try {
+					const user = JSON.parse(userStr);
+					setIsAdmin(user.role === 'admin');
+					setUserId(user.userId);
+				} catch (e) {
+					setIsAdmin(false);
+					setUserId(null);
 				}
 			} else {
 				setIsAdmin(false);
@@ -143,18 +145,9 @@ export function EquipmentList() {
 	const handleDelete = async (id: string) => {
 		if (!confirm('정말 삭제하시겠습니까?')) return;
 
-		const token = localStorage.getItem('token');
-		if (!token) {
-			alert('로그인이 필요합니다');
-			return;
-		}
-
 		try {
 			const response = await fetch(`/api/equipment/${id}`, {
 				method: 'DELETE',
-				headers: {
-					'Authorization': `Bearer ${token}`
-				}
 			});
 
 			if (!response.ok) {

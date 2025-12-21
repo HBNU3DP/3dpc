@@ -114,13 +114,6 @@ export default function ActivityEdit() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
-
             // 메인 이미지 업로드 (새로 선택한 경우만)
             let mainImageUrl = formData.mainImageUrl;
             if (formData.mainImageFile) {
@@ -130,9 +123,6 @@ export default function ActivityEdit() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -153,9 +143,6 @@ export default function ActivityEdit() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -182,7 +169,6 @@ export default function ActivityEdit() {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

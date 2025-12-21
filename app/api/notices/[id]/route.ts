@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { noticeService } from '@/lib/db-domain'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 import type { Notice } from '@/types'
 
 // GET: 특정 공지사항 조회
@@ -22,7 +22,7 @@ export async function GET(
     }
 
     // 토큰 확인 (선택적)
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     const decoded = token ? verifyToken(token) : null
 
     // 권한 기반 접근 제어
@@ -69,7 +69,7 @@ export async function PUT(
 ) {
   try {
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },
@@ -120,7 +120,7 @@ export async function DELETE(
 ) {
   try {
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },

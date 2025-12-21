@@ -7,7 +7,6 @@ import { Dropdown } from "@/shared/ui/dropdown";
 import { GridSkeleton } from "@/shared/ui/skeleton";
 import Button from '@/shared/ui/button';
 import type { Notice } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 import { getCategoryLabel, getCategoryColor } from '@/shared/lib/category-mapper';
 
 // MARK: - 페이지 컨텐츠 수 (2행 3열 = 6개)
@@ -44,12 +43,16 @@ export function NoticeCards() {
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
         const updateAuthState = () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                const decoded = decodeToken(token);
-                if (decoded) {
-                    setIsAdmin(decoded.role === 'admin');
-                    setUserId(decoded.userId);
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    setIsAdmin(user.role === 'admin');
+                    setUserId(user.userId);
+                } catch (e) {
+                    console.error('Failed to parse user', e);
+                    setIsAdmin(false);
+                    setUserId(null);
                 }
             } else {
                 setIsAdmin(false);
@@ -67,12 +70,8 @@ export function NoticeCards() {
         try {
             setIsLoading(true);
             // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
-            const token = localStorage.getItem('token');
-            const headers: HeadersInit = token
-                ? { 'Authorization': `Bearer ${token}` }
-                : {};
-
-            const response = await fetch('/api/notices', { headers });
+            // 토큰은 HttpOnly 쿠키를 통해 자동으로 전송됩니다.
+            const response = await fetch('/api/notices');
 
             if (!response.ok) {
                 throw new Error('Failed to fetch notices');

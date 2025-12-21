@@ -123,13 +123,6 @@ export default function EducationEdit() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                router.push('/login');
-                return;
-            }
-
             // 새 이미지가 있으면 S3에 업로드
             let imageUrl = formData.imageUrl;
             if (formData.imageFile) {
@@ -141,9 +134,6 @@ export default function EducationEdit() {
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
                     body: uploadFormData,
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    }
                 });
 
                 if (!uploadResponse.ok) {
@@ -168,7 +158,6 @@ export default function EducationEdit() {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

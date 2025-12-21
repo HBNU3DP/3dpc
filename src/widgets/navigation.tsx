@@ -43,7 +43,7 @@ export function Navigation() {
             if (typeof window === 'undefined') {
                 return;
             }
-            setHasToken(!!window.localStorage.getItem('token'));
+            setHasToken(!!window.localStorage.getItem('user'));
         };
 
         const onStorage = (event: StorageEvent) => {

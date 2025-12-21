@@ -52,7 +52,6 @@ export default function EquipmentRegister() {
 					return;
 				}
 
-				const token = localStorage.getItem('token');
 
 				// 이미지가 있으면 S3에 업로드
 				let imageUrl = formData.fileUrl;
@@ -64,9 +63,6 @@ export default function EquipmentRegister() {
 					const uploadResponse = await fetch('/api/upload', {
 						method: 'POST',
 						body: uploadFormData,
-						headers: {
-							Authorization: `Bearer ${token}`,
-						},
 					});
 
 					if (!uploadResponse.ok) {
@@ -90,7 +86,6 @@ export default function EquipmentRegister() {
 					method: 'POST',
 					headers: {
 						'Content-Type': 'application/json',
-						Authorization: `Bearer ${token}`,
 					},
 					body: JSON.stringify(payload),
 				});
@@ -126,8 +121,6 @@ export default function EquipmentRegister() {
 					return;
 				}
 
-				const token = localStorage.getItem('token');
-
 				// 이미지가 있으면 S3에 업로드
 				let imageUrl = formData.fileUrl;
 				if (formData.file) {
@@ -138,9 +131,6 @@ export default function EquipmentRegister() {
 					const uploadResponse = await fetch('/api/upload', {
 						method: 'POST',
 						body: uploadFormData,
-						headers: {
-							Authorization: `Bearer ${token}`,
-						},
 					});
 
 					if (!uploadResponse.ok) {
@@ -164,7 +154,6 @@ export default function EquipmentRegister() {
 					method: 'POST',
 					headers: {
 						'Content-Type': 'application/json',
-						Authorization: `Bearer ${token}`,
 					},
 					body: JSON.stringify(payload),
 				});

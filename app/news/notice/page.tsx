@@ -61,20 +61,16 @@ export default function CreateContents() {
                 setIsLoading(false);
                 return;
             }
-            const token = localStorage.getItem('token')
 
             const attachments = [];
 
             for (const file of formData.file) {
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', file);
-                uploadFormData.append('domain', 'notices');  // 도메인 지정
+                uploadFormData.append('domain', 'notices');
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData
                 });
 
@@ -103,7 +99,6 @@ export default function CreateContents() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });
@@ -133,20 +128,15 @@ export default function CreateContents() {
                 setIsLoading(false);
                 return;
             }
-            const token = localStorage.getItem('token')
-
             const attachments = [];
 
             for (const file of formData.file) {
                 const uploadFormData = new FormData();
                 uploadFormData.append('file', file);
-                uploadFormData.append('domain', 'notices');  // 도메인 지정
+                uploadFormData.append('domain', 'notices');
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData
                 });
 
@@ -175,7 +165,6 @@ export default function CreateContents() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

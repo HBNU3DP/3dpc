@@ -53,12 +53,6 @@ export default function PressCreate() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
 
             // 이미지 업로드
             let imageUrl = formData.imageUrl;
@@ -69,9 +63,6 @@ export default function PressCreate() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -100,7 +91,6 @@ export default function PressCreate() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });
@@ -132,13 +122,6 @@ export default function PressCreate() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
-
             // 이미지 업로드
             let imageUrl = formData.imageUrl;
             if (formData.imageFile) {
@@ -148,9 +131,6 @@ export default function PressCreate() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -179,7 +159,6 @@ export default function PressCreate() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

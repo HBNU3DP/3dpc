@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { projectService } from '@/lib/db-domain';
-import { verifyToken } from '@/lib/auth-middleware';
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware';
 
 export async function GET(
 	request: NextRequest,
@@ -31,7 +31,7 @@ export async function PUT(
 	try {
 		const { id } = await params;
 
-		const token = request.headers.get('Authorization')?.replace('Bearer ', '');
+		const token = getTokenFromRequest(request);
 		if (!token) {
 			return NextResponse.json({ error: 'Authorization required' }, { status: 401 });
 		}
@@ -108,7 +108,7 @@ export async function DELETE(
 	try {
 		const { id } = await params;
 
-		const token = request.headers.get('Authorization')?.replace('Bearer ', '');
+		const token = getTokenFromRequest(request);
 		if (!token) {
 			return NextResponse.json({ error: 'Authorization required' }, { status: 401 });
 		}

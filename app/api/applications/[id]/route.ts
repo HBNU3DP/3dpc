@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { applicationService } from '@/lib/db-domain'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 
 // GET: 특정 적용 사례 조회
 export async function GET(
@@ -19,7 +19,7 @@ export async function GET(
     }
 
     // 권한 확인
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     const decoded = token ? verifyToken(token) : null
 
     // draft는 작성자만, 비공개는 관리자만
@@ -62,7 +62,7 @@ export async function PUT(
     const { id } = await params
 
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },
@@ -139,7 +139,7 @@ export async function DELETE(
     const { id } = await params
 
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },

@@ -20,8 +20,8 @@ export function LogoutButton({
 }: LogoutButtonProps) {
 	const router = useRouter();
 
-	const handleLogout = useCallback(() => {
-		logoutClient(onLoggedOut);
+	const handleLogout = useCallback(async () => {
+		await logoutClient(onLoggedOut);
 		router.push(redirectTo);
 	}, [router, redirectTo, onLoggedOut]);
 

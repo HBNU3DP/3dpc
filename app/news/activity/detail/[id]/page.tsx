@@ -6,7 +6,6 @@ import { HeroBackground } from '@/widgets/hero-background';
 import Button from '@/shared/ui/button';
 import Image from 'next/image';
 import type { Activity } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 export default function ActivityDetailPage() {
 	const router = useRouter();
@@ -21,11 +20,13 @@ export default function ActivityDetailPage() {
 
 	// 관리자 권한 확인
 	useEffect(() => {
-		const token = localStorage.getItem('token');
-		if (token) {
-			const decoded = decodeToken(token);
-			if (decoded) {
-				setIsAdmin(decoded.role === 'admin');
+		const userStr = localStorage.getItem('user');
+		if (userStr) {
+			try {
+				const user = JSON.parse(userStr);
+				setIsAdmin(user.role === 'admin');
+			} catch {
+				setIsAdmin(false);
 			}
 		}
 	}, []);
@@ -61,17 +62,8 @@ export default function ActivityDetailPage() {
 		if (!confirm('정말 삭제하시겠습니까?')) return;
 
 		try {
-			const token = localStorage.getItem('token');
-			if (!token) {
-				alert('로그인이 필요합니다');
-				return;
-			}
-
 			const response = await fetch(`/api/activity/${id}`, {
 				method: 'DELETE',
-				headers: {
-					'Authorization': `Bearer ${token}`
-				}
 			});
 
 			if (!response.ok) {

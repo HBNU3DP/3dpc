@@ -46,7 +46,7 @@ export function LoginForm({ formData, onUpdateField}: LoginProps) {
             const data = await res.json();
 
             if (data.success) {
-                localStorage.setItem('token', data.token);
+                // localStorage.setItem('token', data.token); // HttpOnly 쿠키 사용으로 변경
                 localStorage.setItem('user', JSON.stringify(data.user));
                 emitAuthChanged();
                 router.push('/')

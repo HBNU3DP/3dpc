@@ -76,12 +76,6 @@ export default function DocumentPage() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
 
             // 첨부 파일 업로드
             const attachmentUrls: string[] = [];
@@ -92,9 +86,6 @@ export default function DocumentPage() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -116,7 +107,6 @@ export default function DocumentPage() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });
@@ -148,13 +138,6 @@ export default function DocumentPage() {
                 return;
             }
 
-            const token = localStorage.getItem('token');
-            if (!token) {
-                alert('로그인이 필요합니다');
-                setIsLoading(false);
-                return;
-            }
-
             // 첨부 파일 업로드
             const attachmentUrls: string[] = [];
             for (const file of formData.attachmentFiles) {
@@ -164,9 +147,6 @@ export default function DocumentPage() {
 
                 const uploadResponse = await fetch('/api/upload', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                    },
                     body: uploadFormData,
                 });
 
@@ -187,7 +167,6 @@ export default function DocumentPage() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
                 body: JSON.stringify(payload)
             });

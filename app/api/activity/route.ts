@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { activityService } from '@/lib/db-domain'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 import type { Activity } from '@/types'
 
 // 동적 렌더링 강제 (캐싱 방지)
@@ -11,7 +11,7 @@ export const revalidate = 0
 export async function GET(request: NextRequest) {
   try {
     // 토큰 확인 (선택적)
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     const decoded = token ? verifyToken(token) : null
 
     // 모든 활동을 가져온 후 권한에 따라 필터링
@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     // 토큰 검증
-    const token = request.headers.get('Authorization')?.replace('Bearer ', '')
+    const token = getTokenFromRequest(request)
     if (!token) {
       return NextResponse.json(
         { error: 'Authorization required' },

@@ -7,7 +7,6 @@ import { Dropdown } from "@/shared/ui/dropdown";
 import { GridSkeleton } from "@/shared/ui/skeleton";
 import Button from '@/shared/ui/button';
 import type { ResearchMaterial } from '@/types';
-import { decodeToken } from '@/shared/lib/auth-utils';
 
 // MARK: - 페이지 컨텐츠 수
 const PAGE_SIZE = 10;
@@ -40,12 +39,15 @@ export function ResearchCards() {
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
         const updateAuthState = () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                const decoded = decodeToken(token);
-                if (decoded) {
-                    setIsAdmin(decoded.role === 'admin');
-                    setUserId(decoded.userId);
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    setIsAdmin(user.role === 'admin');
+                    setUserId(user.userId);
+                } catch {
+                    setIsAdmin(false);
+                    setUserId(null);
                 }
             } else {
                 setIsAdmin(false);
@@ -62,13 +64,7 @@ export function ResearchCards() {
     const fetchMaterials = async () => {
         try {
             setIsLoading(true);
-            // 토큰이 있으면 Authorization 헤더에 포함 (권한별 필터링을 위해)
-            const token = localStorage.getItem('token');
-            const headers: HeadersInit = token
-                ? { 'Authorization': `Bearer ${token}` }
-                : {};
-
-            const response = await fetch('/api/research-material', { headers });
+            const response = await fetch('/api/research-material');
 
             if (!response.ok) {
                 throw new Error('Failed to fetch research materials');
