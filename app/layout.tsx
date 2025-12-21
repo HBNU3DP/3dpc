@@ -7,7 +7,7 @@ import { Navigation } from '@/widgets/navigation';
 import './globals.css';
 
 export const metadata: Metadata = {
-    title: '스마트 3D프린팅 센터',
+    title: '스마트 3D프린팅 연구소',
     description: '',
     icons: {
         icon: '/logo-3dp.svg'
