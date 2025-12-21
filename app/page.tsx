@@ -52,7 +52,7 @@ export default function Home() {
 					{/* MARK: - 비디오 */}
 					<div className='full-bleed'>
 						<video 
-							src='/video/hero.mp4'
+							src='/video/3dprintinglab.mp4'
 							autoPlay
 							loop
 							muted
