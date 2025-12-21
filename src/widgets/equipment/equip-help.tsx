@@ -22,7 +22,7 @@ export function EquipmentHelper() {
                     </div>
                     <h2>이미지 최적화</h2>
                 </div>
-                <p className="text-[14px] text-[#979797] pl-[20px]">장비 이미지는 1200 X 800 해상대로 업로드하시면 최상의 품질로 표시됩니다</p>
+                <p className="text-[14px] text-[#979797] pl-[20px]">장비 이미지는 1200 X 900 해상대로 업로드하시면 최상의 품질로 표시됩니다</p>
             </section>
 
             <section>
