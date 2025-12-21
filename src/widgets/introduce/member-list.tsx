@@ -85,8 +85,8 @@ export function MemberList() {
     return (
         <div className="w-full max-w-[1124px] mx-auto px-4 mt-10">
             <div className="flex justify-end mb-4">
-                 <Button 
-                    status="default" 
+                <Button 
+                    status="create" 
                     onClick={() => router.push('/introduce/register')} 
                     className="px-4 py-2 bg-[#039CB9] text-white rounded hover:bg-[#0288a3]"
                 >

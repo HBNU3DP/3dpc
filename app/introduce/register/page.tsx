@@ -225,7 +225,7 @@ export default function MemberRegisterPage() {
                                     </div>
                                     <p className="text-sm text-[#737373] mb-1">이미지를 드래그하거나 클릭하여 업로드하세요</p>
                                     <p className="text-xs text-[#aaa]">JPG, PNG 형식</p>
-                                    <Button type="button" status="default" className="mt-4 bg-[#F5F5F5] text-[#737373] hover:bg-[#EEEEEE] px-4 py-2 rounded">
+                                    <Button type="button" status="cancle" className="mt-4 bg-[#F5F5F5] text-[#737373] hover:bg-[#EEEEEE] px-4 py-2 rounded border-none">
                                         파일 선택
                                     </Button>
                                 </div>
