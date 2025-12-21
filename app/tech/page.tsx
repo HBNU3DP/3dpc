@@ -13,6 +13,7 @@ interface Tech {
 	fullName: string;
 	description: string;
 	subDescription: string[];
+    imageUrl: string;
 }
 
 const TECH_DATA: Tech[] = [
@@ -26,6 +27,7 @@ const TECH_DATA: Tech[] = [
 			'우수한 표면 품질 및 기계적 특성 확보',
 			'항공·의료·정밀기기용 소량 생산에 적합',
 		],
+        imageUrl: '/tech/img.png'
 	},
 	{
 		name: 'DED',
@@ -37,6 +39,7 @@ const TECH_DATA: Tech[] = [
 			'금속 부품 보수 및 재생에 최적화',
 			'다양한 합금 조합 및 공정 맞춤화 용이',
 		],
+        imageUrl: '/tech/DED.jpg'
 	},
 	{
 		name: 'PLASTIC',
@@ -48,6 +51,7 @@ const TECH_DATA: Tech[] = [
 			'FDM: 저비용·다양한 소재 선택 가능',
 			'시제품 및 기능성 부품 제작에 적합',
 		],
+        imageUrl: '/tech/img.png'
 	},
 	{
 		name: '시험·분석',
@@ -59,6 +63,7 @@ const TECH_DATA: Tech[] = [
 			'조도 측정 및 결함/기공률 평가',
 			'기계적 특성 평가(경도·인장·피로 등)',
 		],
+        imageUrl: '/tech/img.png'
 	},
 	{
 		name: '설계·해석',
@@ -70,6 +75,7 @@ const TECH_DATA: Tech[] = [
 			'열/잔류응력/변형 예측을 통한 공정 개선',
 			'구성요소별 소재 특성 및 상변화 해석 가능',
 		],
+        imageUrl: '/tech/img.png'
 	},
 ];
 
@@ -311,10 +317,10 @@ export default function Tech() {
 							<section className='flex-1'>
 								<div className='relative aspect-[584/384] min-w-[584px] animate-fade-in-delayed'>
 									<Image
-										src='/tech/img.png'
-										alt='image'
+										src={selectedTech.imageUrl}
+										alt={selectedTech.fullName}
 										fill
-										className='h-full w-full'
+										className='h-full w-full rounded-[12px]'
 									/>
 								</div>
 							</section>
