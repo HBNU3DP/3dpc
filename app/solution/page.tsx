@@ -2,7 +2,6 @@
 
 import { HeroBackground } from '@/widgets/hero-background';
 import { ApplicationCards } from '@/widgets/solution/application-cards';
-import { ProjectCards } from '@/widgets/solution/project-cards';
 
 export default function Solution() {
     return (
