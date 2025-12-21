@@ -8,6 +8,7 @@ import { KakaoMap } from '@/widgets/introduce/kakao-maps';
 import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { ProjectCards } from '@/widgets/introduce/project-cards';
 import { OrganizationChart } from '@/widgets/introduce/organization-chart';
+import { MemberList } from '@/src/widgets/introduce/member-list';
 
 export default function Intro() {
 	const isMobile = useMediaQuery('(max-width: 600px)');
@@ -93,6 +94,7 @@ export default function Intro() {
                 <div className='flex flex-col items-center py-14'>
                     <span className='section-title-en'>ORGANIZATION & MEMBERS</span>
                     <h1 className='section-title-ko'>조직 및 구성원</h1>
+                    <MemberList />
                 </div>
 
                 {/* MARK: - rnd 프로젝트 */}
