@@ -3,9 +3,12 @@ import Image from 'next/image';
 type Slide = { image: string; title: string; description: string; }
 
 const SLIDES: Slide[] = [
-    { image: '/instance/image-01.png', title: '맞춤형 의료기기 제작', description: '환자 맞춤형 임플란트 및 수술 도구 개발로 치료 성공률 확산' },
-    { image: '/instance/image-02.png', title: '항공우주 부품 개발', description: '티타늄 합금을 이용한 항공기 엔진 부품 경령화 및 성능 향상' },
-    { image: '/instance/image-03.png', title: '자동차 경량화 프로젝트', description: '복합소재를 활용한 자동차 부품 경량화로 연비 효율 30%개선' },
+    // !REPLACE_1: 국방 분야 연구 및 교육 지원 관련 이미지 (1:1 비율)
+    { image: '/instance/image-01.png', title: '국방 분야 연구 및 교육 지원', description: '국방 분야 적용 기술 연구와 함께 군 관계자를 대상으로 한 적층제조 교육 프로그램 운영' },
+    // !REPLACE_2: 항공우주 분야 연구 관련 이미지 (1:1 비율)
+    { image: '/instance/image-02.png', title: '항공우주 분야 연구', description: '항공우주 부품 출력을 위한 형상·공정 조건 최적화 및 출력 품질 개선 연구' },
+    // !REPLACE_3: 자동차 분야 연구 관련 이미지 (1:1 비율)
+    { image: '/instance/image-03.png', title: '자동차 분야 연구', description: '자동차 부품 경량화 및 제조 공정 개선을 위한 연구' },
 ];
 
 interface InstanceSliderProps {
