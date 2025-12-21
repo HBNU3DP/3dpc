@@ -112,11 +112,20 @@ export function Navigation() {
                         <div className='flex text-white justify-center'>
                             <Link href="/news">소식 및 자료</Link>
                         </div>
-                        {hasToken && (
+                        {hasToken ? (
                             <LogoutButton
                                 className='border-white/40 text-white hover:bg-white/10'
                                 onLoggedOut={() => setHasToken(false)}
                             />
+                        ) : (
+                            <Link href="/login" className='flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/40 text-white hover:bg-white/10 transition-colors text-[12px] md:text-[14px]'>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                    <polyline points="10 17 15 12 10 7"/>
+                                    <line x1="15" y1="12" x2="3" y2="12"/>
+                                </svg>
+                                로그인
+                            </Link>
                         )}
                     </nav>
                 </div>
@@ -163,7 +172,7 @@ export function Navigation() {
                         <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>
                         <Link href='/education' className='px-1 py-2' onClick={close}>전문 교육</Link>
                         <Link href='/news' className='px-1 py-2' onClick={close}>소식 및 자료</Link>
-                        {hasToken && (
+                        {hasToken ? (
                             <LogoutButton
                                 className='mt-2 border-white/40 text-white hover:bg-white/10'
                                 onLoggedOut={() => {
@@ -171,6 +180,19 @@ export function Navigation() {
                                     close();
                                 }}
                             />
+                        ) : (
+                            <Link 
+                                href="/login" 
+                                onClick={close}
+                                className='mt-2 flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-white/40 text-white hover:bg-white/10 transition-colors'
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                    <polyline points="10 17 15 12 10 7"/>
+                                    <line x1="15" y1="12" x2="3" y2="12"/>
+                                </svg>
+                                로그인
+                            </Link>
                         )}
                     </nav>
         </div>
