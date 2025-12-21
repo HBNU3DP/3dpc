@@ -61,7 +61,7 @@ export default function Intro() {
                     <div className='flex flex-col items-center'>
                         <span className='section-title-en'>3D PRINTING 연구소</span>
                         <h1 className='section-title-ko'>역할 및 목적</h1>
-                        <p className='text-text-description text-regular text-center whitespace-pre text-16 md:text-18 mt-6 mb-20'>{"스마트 3D 프리팅 연구소는 3D 프린팅 장비, 소재, 공정, 소프트웨어 기술을 연구하고 발전시키는 데 중점을 두고 있는 창의적인 공간입니다.\n 다양한 전공 분야의 학생들이 3D 프린팅 기술을 활용하여 독창적인 제조공정을 연구하고, 산업 전반에 걸쳐 3D 프린팅의 적용 가능성을 확대하기 위해 노력하고 있습니다."}</p>
+                        <p className='text-text-description text-regular text-center whitespace-pre text-16 md:text-18 mt-6 mb-20'>{"스마트 3D 프린팅 연구소는 3D 프린팅 장비, 소재, 공정, 소프트웨어 기술을 연구하고 발전시키는 데 중점을 두고 있는 창의적인 공간입니다.\n 다양한 전공 분야의 학생들이 3D 프린팅 기술을 활용하여 독창적인 제조공정을 연구하고, 산업 전반에 걸쳐 3D 프린팅의 적용 가능성을 확대하기 위해 노력하고 있습니다."}</p>
                     </div>
                     <SubjectIntroduction />
                 </div>
