@@ -18,6 +18,7 @@ import type {
   ResearchMaterial,
   Project,
   Award,
+  Member,
   Post,
   PaginationParams,
   PaginatedResponse
@@ -329,6 +330,58 @@ export const educationService = {
       Key: { postId: id }
     }
 
+    await dynamoDb.send(new DeleteCommand(params))
+  }
+}
+
+// MARK: - 조직 구성원 관리
+export const memberService = {
+  async create(data: Partial<Member>): Promise<Member> {
+    const now = new Date().toISOString()
+    const id = data.id || require('uuid').v4()
+    const member = {
+      postId: id,
+      id,
+      type: 'member' as const,
+      category: data.category || '연구원',
+      name: data.name || '',
+      team: data.team || '',
+      email: data.email,
+      imageUrl: data.imageUrl || '',
+      createdAt: now,
+      updatedAt: now,
+    }
+
+    const params = {
+      TableName: TABLES.POSTS,
+      Item: member,
+    }
+
+    await dynamoDb.send(new PutCommand(params))
+    return member as Member
+  },
+
+  async getAll(): Promise<Member[]> {
+    const params = {
+      TableName: TABLES.POSTS,
+      FilterExpression: '#type = :type',
+      ExpressionAttributeNames: {
+        '#type': 'type'
+      },
+      ExpressionAttributeValues: {
+        ':type': 'member'
+      }
+    }
+
+    const result = await dynamoDb.send(new ScanCommand(params))
+    return (result.Items as Member[]) || []
+  },
+
+  async delete(id: string): Promise<void> {
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id }
+    }
     await dynamoDb.send(new DeleteCommand(params))
   }
 }

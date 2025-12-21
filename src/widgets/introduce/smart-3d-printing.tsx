@@ -75,8 +75,8 @@ export function SubjectIntroduction() {
             {/* MARK: - 전체 컨테이너 */}
             <div className="w-full flex flex-col md:flex-row  gap-7.5">
                 {/* MARK: - 개별 카드 */}
-                    {DATAS.map((section, _) => (
-                        <div className="w-full">
+                    {DATAS.map((section) => (
+                        <div key={section.id} className="w-full">
                             {/* 타이틀 */}
                             <h2 className="smart-title">
                                 <span className="text-primary-500">{section.id} </span>
