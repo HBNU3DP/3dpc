@@ -81,7 +81,7 @@ export default function Home() {
 				<div>
 					<div className='flex flex-col items-start mb-1 lg:mb-3'>
 						<span className='section-title-en'>ACTIVITIES</span>
-						<h1 className='section-title-ko'>센터 활동</h1>
+						<h1 className='section-title-ko'>연구실 활동</h1>
 						<p className='section-description'>연구실의 다양한 활동 사진을 공유하고 소통하는 공간입니다.</p>
 					</div>
 					<ActivityCard direction="left"/>
