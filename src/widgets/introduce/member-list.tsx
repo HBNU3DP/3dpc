@@ -130,7 +130,10 @@ export function MemberList() {
         fetchMembers();
     }, []);
 
-    const filteredMembers = members.filter(m => m.category === activeCategory);
+    
+    const filteredMembers = members
+        .filter(m => m.category === activeCategory)
+        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
 
     return (
         <div className="w-full max-w-[1124px] mx-auto px-4 mt-10">
