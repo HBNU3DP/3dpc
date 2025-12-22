@@ -60,6 +60,28 @@ export function MemberList() {
     const [activeCategory, setActiveCategory] = useState<Category>('교수');
     const [members, setMembers] = useState<Member[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isAdmin, setIsAdmin] = useState(false);
+
+    
+    useEffect(() => {
+        const updateAuthState = () => {
+            const userStr = localStorage.getItem('user');
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    setIsAdmin(user.role === 'admin');
+                } catch {
+                    setIsAdmin(false);
+                }
+            } else {
+                setIsAdmin(false);
+            }
+        };
+        
+        updateAuthState();
+        window.addEventListener('storage', updateAuthState);
+        return () => window.removeEventListener('storage', updateAuthState);
+    }, []);
 
     const fetchMembers = async () => {
         try {
@@ -84,16 +106,6 @@ export function MemberList() {
 
     return (
         <div className="w-full max-w-[1124px] mx-auto px-4 mt-10">
-            <div className="flex justify-end mb-4">
-                <Button 
-                    status="create" 
-                    onClick={() => router.push('/introduce/register')} 
-                    className="px-4 py-2 bg-[#039CB9] text-white rounded hover:bg-[#0288a3]"
-                >
-                    + 구성원 등록
-                </Button>
-            </div>
-            
             {/* MARK: - 탭 네비게이션 */}
             <div className="flex flex-col">
                 <div className="flex w-full justify-between items-center overflow-x-auto pb-2 scrollbar-hide">
@@ -131,6 +143,19 @@ export function MemberList() {
                     </div>
                 )}
             </div>
+
+            {/* MARK: - 관리자 등록 버튼 */}
+            {isAdmin && (
+                <footer className="relative flex justify-center mt-10">
+                    <Button 
+                        status="create" 
+                        className="absolute right-0"
+                        onClick={() => router.push('/introduce/register')}
+                    >
+                        + 구성원 등록
+                    </Button>
+                </footer>
+            )}
         </div>
     );
 }
