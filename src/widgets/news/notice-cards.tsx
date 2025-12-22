@@ -37,7 +37,7 @@ export function NoticeCards() {
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
     const [userId, setUserId] = useState<string | null>(null);
-    const [sortOrder, setSortOrder] = useState<string>('latest'); // 정렬 순서
+    const [sortOrder, setSortOrder] = useState<string>('oldest'); // 정렬 순서
     const [selectedCategory, setSelectedCategory] = useState<string>('all'); // 카테고리 필터
 
     // 토큰 확인 및 사용자 정보 추출

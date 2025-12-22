@@ -29,7 +29,7 @@ export default function Home() {
 						.sort((a: Notice, b: Notice) => {
 							const dateA = new Date(a.publishedAt || a.createdAt).getTime();
 							const dateB = new Date(b.publishedAt || b.createdAt).getTime();
-							return dateB - dateA;
+							return dateA - dateB;
 						})
 						.slice(0, 3);
 					setNotices(sortedNotices);
