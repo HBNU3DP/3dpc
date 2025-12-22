@@ -42,9 +42,9 @@ export function OrganizationChart() {
             {/* MARK: - 데스크탑 뷰 */}
             <div className="hidden md:flex flex-col items-center">
                 
-                {/* MARK: 센터장 */}
+                {/* MARK: 연구소장 */}
                 <div className="relative">
-                    <OrgCard title="센터장" isRoot />
+                    <OrgCard title="연구소장" isRoot />
                     {/* 수직 선 */}
                     <div className="absolute top-full left-1/2 -translate-x-1/2 w-[2px] h-[40px] bg-[#039CB9]" />
                 </div>

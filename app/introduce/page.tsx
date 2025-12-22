@@ -26,7 +26,7 @@ export default function Intro() {
                     {/* 텍스트 */}
                     <div className="flex flex-col items-start">
                         <span className="section-title-en">Message from the Director</span>
-                        <h1 className="section-title-ko mb-3 md:mb-6">센터장 인사말</h1>
+                        <h1 className="section-title-ko mb-3 md:mb-6">연구소장 인사말</h1>
 
                         <div className="director-message">
                             <p>안녕하십니까,<br/>국립한밭대학교 스마트 3D프린팅 연구소 연구소장 최균석입니다.</p>
