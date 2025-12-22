@@ -7,7 +7,7 @@ import Button from '@/shared/ui/button';
 import Image from 'next/image';
 import { cn } from '@/shared/lib/utils';
 import { LoadingOverlay } from '@/shared/ui/skeleton';
-import { Member } from '@/types';
+import { Member, ResearchAreaType, RESEARCH_AREAS } from '@/types';
 
 const PREVIEW_MOCK: Member = {
     postId: 'preview',
@@ -33,8 +33,29 @@ export default function MemberRegisterPage() {
         category: '연구원' as '교수' | '연구원' | '학생 연구원' | '졸업자',
         team: '',
         email: '',
+        researchAreas: [] as ResearchAreaType[],
         file: null as File | null,
     });
+
+    // 연구 분야별 색상
+    const getResearchAreaStyle = (area: string) => {
+        switch (area) {
+            case '플라스틱': return 'bg-[#FEF3C7] text-[#B45309]';  // 따뜻한 황색
+            case 'PBF': return 'bg-[#DBEAFE] text-[#1D4ED8]';       // 시원한 청색
+            case 'DED': return 'bg-[#D1FAE5] text-[#047857]';       // 자연스러운 녹색
+            case 'SW': return 'bg-[#EDE9FE] text-[#6D28D9]';        // 모던한 보라
+            default: return 'bg-[#F3F4F6] text-[#4B5563]';
+        }
+    };
+    // 연구 분야 토글
+    const toggleResearchArea = (area: ResearchAreaType) => {
+        setFormData(prev => ({
+            ...prev,
+            researchAreas: prev.researchAreas.includes(area)
+                ? prev.researchAreas.filter(a => a !== area)
+                : [...prev.researchAreas, area]
+        }));
+    };
 
     const categories = ['교수', '연구원', '학생 연구원', '졸업자'];
 
@@ -84,6 +105,7 @@ export default function MemberRegisterPage() {
                 category: formData.category,
                 team: formData.team,
                 email: formData.email,
+                researchAreas: formData.category === '학생 연구원' ? formData.researchAreas : undefined,
                 imageUrl,
             };
 
@@ -167,6 +189,41 @@ export default function MemberRegisterPage() {
                                     ))}
                                 </div>
                             </div>
+
+                            {/* MARK: - 연구 분야 선택 (학생 연구원만) */}
+                            {formData.category === '학생 연구원' && (
+                                <div>
+                                    <label className="block text-sm font-medium mb-1.5 text-[#555]">연구 분야</label>
+                                    <p className="text-xs text-[#888] mb-2">해당하는 연구 분야를 모두 선택해주세요 (다중 선택 가능)</p>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {RESEARCH_AREAS.map((area) => {
+                                            const isSelected = formData.researchAreas.includes(area);
+                                            return (
+                                                <button
+                                                    key={area}
+                                                    type="button"
+                                                    onClick={() => toggleResearchArea(area)}
+                                                    className={cn(
+                                                        "flex items-center justify-between px-4 py-3 rounded-[9px] text-sm transition-all border",
+                                                        isSelected
+                                                            ? "border-[#039CB9] bg-[#039CB9]/5"
+                                                            : "border-[#DDDDDD] bg-white hover:border-[#039CB9]/50"
+                                                    )}
+                                                >
+                                                    <span className={isSelected ? "text-[#039CB9] font-medium" : "text-[#555]"}>
+                                                        {area}
+                                                    </span>
+                                                    {isSelected && (
+                                                        <svg className="w-5 h-5 text-[#039CB9]" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                        </svg>
+                                                    )}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
 
                             <div className="grid grid-cols-1 gap-4">
                                 <div>
@@ -296,6 +353,22 @@ export default function MemberRegisterPage() {
                                         </div>
                                         {currentMemberForPreview.team && (
                                             <p className="text-[12px] text-[#039CB9] font-medium mb-0.5">{currentMemberForPreview.team}</p>
+                                        )}
+                                        {/* 미리보기 연구 분야 뱃지 */}
+                                        {formData.category === '학생 연구원' && formData.researchAreas.length > 0 && (
+                                            <div className="flex flex-wrap justify-center gap-1.5 mt-2">
+                                                {formData.researchAreas.map((area) => (
+                                                    <span 
+                                                        key={area} 
+                                                        className={cn(
+                                                            "inline-flex items-center px-2.5 py-1 rounded-[6px] text-[11px] font-semibold",
+                                                            getResearchAreaStyle(area)
+                                                        )}
+                                                    >
+                                                        {area}
+                                                    </span>
+                                                ))}
+                                            </div>
                                         )}
                                         <div className="h-3"/>
                                     </div>

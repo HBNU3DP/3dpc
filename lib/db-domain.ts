@@ -348,6 +348,7 @@ export const memberService = {
       team: data.team || '',
       email: data.email,
       imageUrl: data.imageUrl || '',
+      researchAreas: data.researchAreas || [], // 학생 연구원 전용 연구 분야
       createdAt: now,
       updatedAt: now,
     }
@@ -375,6 +376,44 @@ export const memberService = {
 
     const result = await dynamoDb.send(new ScanCommand(params))
     return (result.Items as Member[]) || []
+  },
+
+  async getById(id: string): Promise<Member | null> {
+    const params = {
+      TableName: TABLES.POSTS,
+      Key: { postId: id }
+    }
+
+    const result = await dynamoDb.send(new GetCommand(params))
+    if (result.Item && result.Item.type === 'member') {
+      return result.Item as Member
+    }
+    return null
+  },
+
+  async update(id: string, data: Partial<Member>): Promise<Member> {
+    const existing = await this.getById(id)
+    if (!existing) {
+      throw new Error('Member not found')
+    }
+
+    const updated = {
+      ...existing,
+      ...data,
+      postId: id,
+      id: existing.id,
+      type: 'member' as const,
+      createdAt: existing.createdAt,
+      updatedAt: new Date().toISOString()
+    }
+
+    const params = {
+      TableName: TABLES.POSTS,
+      Item: updated
+    }
+
+    await dynamoDb.send(new PutCommand(params))
+    return updated as Member
   },
 
   async delete(id: string): Promise<void> {

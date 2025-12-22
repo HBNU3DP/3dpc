@@ -32,7 +32,7 @@ export function ResearchCards() {
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
     const [userId, setUserId] = useState<string | null>(null);
-    const [sortOrder, setSortOrder] = useState<string>('latest'); // 정렬 순서
+    const [sortOrder, setSortOrder] = useState<string>('oldest'); // 정렬 순서
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const [activeMaterialType, setActiveMaterialType] = useState<MaterialTypeOption>('논문');
 
