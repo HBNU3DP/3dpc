@@ -330,18 +330,18 @@ export default function Tech() {
 
 			
 
-				{/* MARK: - PROCESS */}
-				<div>
+				{/* TODO: PROCESS 섹션 자료 준비 후 주석 해제 */}
+				{/* <div>
 					<span className='section-title-en'>PROCESS</span>
-				</div>
+				</div> */}
 
-				{/* MARK: - METAL */}
-				<div>
+				{/* TODO: METAL 섹션 자료 준비 후 주석 해제 */}
+				{/* <div>
 					<span className='section-title-en'>METAL</span>
-				</div>
+				</div> */}
 
 				{/* MARK: - EQUIPMENT */}
-				<div className='mt-[48px] flex flex-col'>
+				<div className='mt-[48px] flex flex-col md:mb-[420px]'>
 					<span className='section-title-en'>EQUIPMENT</span>
 					<h2 className='section-title-ko animate-fade-in' key={`${selectedTech?.name}-equipment-title`}>
 						보유 장비
@@ -370,10 +370,10 @@ export default function Tech() {
 					)}
 				</div>
 
-				{/* MARK: - APPLICATION */}
-				<div>
+				{/* TODO: APPLICATION 섹션 자료 준비 후 주석 해제 */}
+				{/* <div>
 					<span className='section-title-en'>APPLICATION</span>
-				</div>
+				</div> */}
 			</div>
 		</>
 	);
