@@ -9,7 +9,17 @@ import Button from '@/shared/ui/button';
 type Category = '교수' | '연구원' | '학생 연구원' | '졸업자';
 const CATEGORIES: Category[] = ['교수', '연구원', '학생 연구원', '졸업자'];
 
-function MemberCard({ member }: { member: Member }) {
+function MemberCard({ 
+    member, 
+    isAdmin = false, 
+    onEdit, 
+    onDelete 
+}: { 
+    member: Member; 
+    isAdmin?: boolean;
+    onEdit?: (member: Member) => void;
+    onDelete?: (member: Member) => void;
+}) {
     // 이스터에그..
     const [clickCount, setClickCount] = useState(0);
     const [showEasterEgg, setShowEasterEgg] = useState(false);
@@ -41,7 +51,10 @@ function MemberCard({ member }: { member: Member }) {
     };
 
     return (
-        <div className="flex flex-col w-[240px] max-w-[calc(50%-10px)] sm:max-w-none h-[280px] bg-[#039CB908] rounded-[12px] border border-[#EFEFEF]/50">
+        <div className={cn(
+            "flex flex-col w-[240px] max-w-[calc(50%-10px)] sm:max-w-none bg-[#039CB908] rounded-[12px] border border-[#EFEFEF]/50",
+            isAdmin ? "h-[320px]" : "h-[280px]"
+        )}>
             {/* 갑툭튀 이스터에그.. */}
             {showEasterEgg && (
                 <div 
@@ -134,6 +147,26 @@ function MemberCard({ member }: { member: Member }) {
                         </a>
                     </div>
                 )}
+
+                {/* MARK: - 관리자 수정/삭제 버튼 */}
+                {isAdmin && (
+                    <div className="flex gap-2 mt-2">
+                        <button
+                            type="button"
+                            onClick={() => onEdit?.(member)}
+                            className="flex-1 px-2 py-1.5 text-[11px] text-[#039CB9] bg-[#039CB9]/10 rounded-[6px] hover:bg-[#039CB9]/20 transition-colors"
+                        >
+                            수정
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => onDelete?.(member)}
+                            className="flex-1 px-2 py-1.5 text-[11px] text-red-500 bg-red-50 rounded-[6px] hover:bg-red-100 transition-colors"
+                        >
+                            삭제
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
     );
@@ -186,6 +219,35 @@ export function MemberList() {
         fetchMembers();
     }, []);
 
+    // 멤버 삭제 핸들러
+    const handleDelete = async (member: Member) => {
+        if (!confirm(`정말 "${member.name}"님을 삭제하시겠습니까?`)) {
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/members/${member.id}`, {
+                method: 'DELETE',
+                credentials: 'include',
+            });
+
+            if (res.ok) {
+                setMembers(prev => prev.filter(m => m.id !== member.id));
+                alert('삭제되었습니다.');
+            } else {
+                alert('삭제에 실패했습니다.');
+            }
+        } catch (error) {
+            console.error('Delete error:', error);
+            alert('삭제 중 오류가 발생했습니다.');
+        }
+    };
+
+    // 멤버 수정 핸들러
+    const handleEdit = (member: Member) => {
+        router.push(`/introduce/edit/${member.id}`);
+    };
+
     
     const filteredMembers = members
         .filter(m => m.category === activeCategory)
@@ -195,34 +257,51 @@ export function MemberList() {
         <div className="w-full max-w-[1124px] mx-auto px-4 mt-10">
             {/* MARK: - 탭 네비게이션 */}
             <div className="flex flex-col">
-                <div className="flex w-full justify-between items-center overflow-x-auto pb-2 scrollbar-hide">
-                    {CATEGORIES.map((category) => (
+                <div className="relative flex w-full justify-between items-center overflow-x-auto pb-3 scrollbar-hide">
+                    {CATEGORIES.map((category, index) => (
                         <button
                             key={category}
                             onClick={() => setActiveCategory(category)}
                             className={cn(
-                                "flex-1 text-center w-full text-[16px] md:text-[18px] font-medium pb-2 transition-all whitespace-nowrap",
+                                "flex-1 text-center w-full text-[16px] md:text-[18px] font-medium pb-1 transition-all duration-300 whitespace-nowrap relative z-10",
                                 activeCategory === category 
-                                    ? "text-[#039CB9] font-bold" 
+                                    ? "text-[#039CB9] font-bold scale-105" 
                                     : "text-[#888888] hover:text-[#555555]"
                             )}
                         >
                             {category}
                         </button>
                     ))}
+                    {/* 프리미엄 슬라이딩 인디케이터 */}
+                    <div 
+                        className="absolute bottom-0 h-[3px] rounded-full z-10"
+                        style={{
+                            width: `${100 / CATEGORIES.length}%`,
+                            left: `${(CATEGORIES.indexOf(activeCategory) / CATEGORIES.length) * 100}%`,
+                            background: 'linear-gradient(90deg, #039CB9 0%, #06B6D4 50%, #039CB9 100%)',
+                            boxShadow: '0 2px 8px rgba(3, 156, 185, 0.3)',
+                            transition: 'left 0.3s ease-out'
+                        }}
+                    />
+                    {/* 배경 트랙 */}
+                    <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#EFEFEF] rounded-full" />
                 </div>
-                
-                <div className="w-full h-[3px] bg-gradient-to-r from-[#039CB9] to-[#039CB900] opacity-80" />
             </div>
 
-            <div className="flex flex-wrap justify-center sm:justify-start gap-5 mt-10 min-h-[200px]">
+            <div className="flex flex-wrap justify-start gap-5 mt-10 min-h-[200px]">
                 {isLoading ? (
                     <div className="w-full py-20 text-center text-[#888888]">
                         로딩 중...
                     </div>
                 ) : filteredMembers.length > 0 ? (
                     filteredMembers.map((member) => (
-                        <MemberCard key={member.id} member={member} />
+                        <MemberCard 
+                            key={member.id} 
+                            member={member} 
+                            isAdmin={isAdmin}
+                            onEdit={handleEdit}
+                            onDelete={handleDelete}
+                        />
                     ))
                 ) : (
                     <div className="w-full py-20 text-center text-[#888888]">
