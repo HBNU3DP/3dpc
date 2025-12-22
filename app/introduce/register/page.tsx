@@ -37,17 +37,16 @@ export default function MemberRegisterPage() {
         file: null as File | null,
     });
 
-    
-    const getResearchAreaColor = (area: string) => {
+    // 연구 분야별 색상
+    const getResearchAreaStyle = (area: string) => {
         switch (area) {
-            case '플라스틱': return 'bg-[#10B981]/10 text-[#059669] border-[#10B981]/30';
-            case 'PBF': return 'bg-[#3B82F6]/10 text-[#2563EB] border-[#3B82F6]/30';
-            case 'DED': return 'bg-[#F59E0B]/10 text-[#D97706] border-[#F59E0B]/30';
-            case 'SW': return 'bg-[#8B5CF6]/10 text-[#7C3AED] border-[#8B5CF6]/30';
-            default: return 'bg-[#6B7280]/10 text-[#4B5563] border-[#6B7280]/30';
+            case '플라스틱': return 'bg-[#FEF3C7] text-[#B45309]';  // 따뜻한 황색
+            case 'PBF': return 'bg-[#DBEAFE] text-[#1D4ED8]';       // 시원한 청색
+            case 'DED': return 'bg-[#D1FAE5] text-[#047857]';       // 자연스러운 녹색
+            case 'SW': return 'bg-[#EDE9FE] text-[#6D28D9]';        // 모던한 보라
+            default: return 'bg-[#F3F4F6] text-[#4B5563]';
         }
     };
-
     // 연구 분야 토글
     const toggleResearchArea = (area: ResearchAreaType) => {
         setFormData(prev => ({
@@ -195,23 +194,33 @@ export default function MemberRegisterPage() {
                             {formData.category === '학생 연구원' && (
                                 <div>
                                     <label className="block text-sm font-medium mb-1.5 text-[#555]">연구 분야</label>
-                                    <p className="text-xs text-[#888] mb-2">해당하는 연구 분야를 모두 선택해주세요</p>
-                                    <div className="flex flex-wrap gap-2">
-                                        {RESEARCH_AREAS.map((area) => (
-                                            <button
-                                                key={area}
-                                                type="button"
-                                                onClick={() => toggleResearchArea(area)}
-                                                className={cn(
-                                                    "px-4 py-2 rounded-lg text-sm transition-all border",
-                                                    formData.researchAreas.includes(area)
-                                                        ? getResearchAreaColor(area) + " font-medium shadow-sm"
-                                                        : "bg-white text-[#555] border-[#eee] hover:bg-[#f9f9f9]"
-                                                )}
-                                            >
-                                                {area}
-                                            </button>
-                                        ))}
+                                    <p className="text-xs text-[#888] mb-2">해당하는 연구 분야를 모두 선택해주세요 (다중 선택 가능)</p>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {RESEARCH_AREAS.map((area) => {
+                                            const isSelected = formData.researchAreas.includes(area);
+                                            return (
+                                                <button
+                                                    key={area}
+                                                    type="button"
+                                                    onClick={() => toggleResearchArea(area)}
+                                                    className={cn(
+                                                        "flex items-center justify-between px-4 py-3 rounded-[9px] text-sm transition-all border",
+                                                        isSelected
+                                                            ? "border-[#039CB9] bg-[#039CB9]/5"
+                                                            : "border-[#DDDDDD] bg-white hover:border-[#039CB9]/50"
+                                                    )}
+                                                >
+                                                    <span className={isSelected ? "text-[#039CB9] font-medium" : "text-[#555]"}>
+                                                        {area}
+                                                    </span>
+                                                    {isSelected && (
+                                                        <svg className="w-5 h-5 text-[#039CB9]" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                        </svg>
+                                                    )}
+                                                </button>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             )}
@@ -347,13 +356,13 @@ export default function MemberRegisterPage() {
                                         )}
                                         {/* 미리보기 연구 분야 뱃지 */}
                                         {formData.category === '학생 연구원' && formData.researchAreas.length > 0 && (
-                                            <div className="flex flex-wrap justify-center gap-1 mt-1.5">
+                                            <div className="flex flex-wrap justify-center gap-1.5 mt-2">
                                                 {formData.researchAreas.map((area) => (
                                                     <span 
                                                         key={area} 
                                                         className={cn(
-                                                            "px-2 py-0.5 text-[10px] font-medium rounded-full border",
-                                                            getResearchAreaColor(area)
+                                                            "inline-flex items-center px-2.5 py-1 rounded-[6px] text-[11px] font-semibold",
+                                                            getResearchAreaStyle(area)
                                                         )}
                                                     >
                                                         {area}
