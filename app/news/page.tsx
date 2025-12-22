@@ -57,7 +57,7 @@ export default function News() {
                 </div>
 
                 {/* MARK: - DOCUMENTATION */}
-                <div className="my-14" style={scaleResetStyle}>
+                <div id="documentation" className="my-14" style={scaleResetStyle}>
                     <span className="section-title-en">DOCUMENTATION</span>
                     <h1 className="section-title-ko">연구 자료실</h1>
                     <p className="section-description mb-20">사업단의 연구 논문, 보고서, 특허 등을 확인하세요</p>

@@ -184,7 +184,7 @@ export default function Home() {
 						<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default mb-4'>연구자료</h1>
 
 						<div className='flex justify-end items-center mb-6'>
-							<a href='/news/document' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
+							<a href='/news#documentation' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
 								<p className='font-[400] text-[#9F9F9F] text-[15px]'>전체보기</p>
 								<div className='aspect-square max-w-[18px]'>
 									<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 18 18" fill="none">
