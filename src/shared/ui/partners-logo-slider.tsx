@@ -75,7 +75,16 @@ const PARTNER_LOGOS = [
 	{
 		image: '/partners/logo17.png',
 		url: ''
-	}
+	},
+	{
+		image: '/partners/logo18.png',
+		url: 'http://www.manjin.co.kr/'
+	},
+	{
+		image: '/partners/logo19.png',
+		url: 'https://www.hdmcon.com/'
+	},
+
 
 ];
 
