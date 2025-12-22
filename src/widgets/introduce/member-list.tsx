@@ -10,18 +10,66 @@ type Category = '교수' | '연구원' | '학생 연구원' | '졸업자';
 const CATEGORIES: Category[] = ['교수', '연구원', '학생 연구원', '졸업자'];
 
 function MemberCard({ member }: { member: Member }) {
-    const getResearchAreaColor = (area: string) => {
+    // 이스터에그..
+    const [clickCount, setClickCount] = useState(0);
+    const [showEasterEgg, setShowEasterEgg] = useState(false);
+
+    // 연구 분야별 색상 (사이트와 어울리는 조화로운 색상)
+    const getResearchAreaStyle = (area: string) => {
         switch (area) {
-            case '플라스틱': return 'bg-[#10B981]/10 text-[#059669] border-[#10B981]/20';
-            case 'PBF': return 'bg-[#3B82F6]/10 text-[#2563EB] border-[#3B82F6]/20';
-            case 'DED': return 'bg-[#F59E0B]/10 text-[#D97706] border-[#F59E0B]/20';
-            case 'SW': return 'bg-[#8B5CF6]/10 text-[#7C3AED] border-[#8B5CF6]/20';
-            default: return 'bg-[#6B7280]/10 text-[#4B5563] border-[#6B7280]/20';
+            case '플라스틱': return 'bg-[#FEF3C7] text-[#B45309]';  // 따뜻한 황색
+            case 'PBF': return 'bg-[#DBEAFE] text-[#1D4ED8]';       // 시원한 청색
+            case 'DED': return 'bg-[#D1FAE5] text-[#047857]';       // 자연스러운 녹색
+            case 'SW': return 'bg-[#EDE9FE] text-[#6D28D9]';        // 모던한 보라
+            default: return 'bg-[#F3F4F6] text-[#4B5563]';
+        }
+    };
+
+    // 이스터에그..
+    const handleNameClick = () => {
+        if (member.name === '사민경') {
+            const newCount = clickCount + 1;
+            setClickCount(newCount);
+            
+            if (newCount >= 7) {
+                setShowEasterEgg(true);
+                setClickCount(0);
+                // 1.5초 후 자동으로 사라짐
+                setTimeout(() => setShowEasterEgg(false), 1500);
+            }
         }
     };
 
     return (
         <div className="flex flex-col w-[240px] max-w-[calc(50%-10px)] sm:max-w-none h-[280px] bg-[#039CB908] rounded-[12px] border border-[#EFEFEF]/50">
+            {/* 갑툭튀 이스터에그.. */}
+            {showEasterEgg && (
+                <div 
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 pointer-events-none"
+                    style={{ animation: 'jumpscare 0.15s ease-out forwards' }}
+                >
+                    <Image 
+                        src="/poo.webp" 
+                        alt="💩" 
+                        width={600} 
+                        height={600}
+                        className="w-[80vw] h-[80vw] max-w-[600px] max-h-[600px] object-contain"
+                        style={{ animation: 'scaleUp 0.15s ease-out forwards' }}
+                    />
+                    <style jsx global>{`
+                        @keyframes jumpscare {
+                            0% { opacity: 0; }
+                            100% { opacity: 1; }
+                        }
+                        @keyframes scaleUp {
+                            0% { transform: scale(0); }
+                            70% { transform: scale(1.2); }
+                            100% { transform: scale(1); }
+                        }
+                    `}</style>
+                </div>
+            )}
+
             {/* MARK: - 연구원 사진 */}
             <div className="w-full flex justify-center pt-5 pb-2">
                 <div className={cn(
@@ -42,7 +90,15 @@ function MemberCard({ member }: { member: Member }) {
             <div className="flex flex-col px-3 pb-3 flex-1 justify-between items-center text-center">
                 <div className="flex flex-col items-center w-full">
                     <div className="flex items-center justify-center gap-2 mb-1">
-                        <span className="font-bold text-[16px] text-[#141414] whitespace-nowrap">{member.name}</span>
+                        <span 
+                            className={cn(
+                                "font-bold text-[16px] text-[#141414] whitespace-nowrap",
+                                member.name === '사민경' && "select-none"
+                            )}
+                            onClick={handleNameClick}
+                        >
+                            {member.name}
+                        </span>
                     </div>
                     
                     {member.team && (
@@ -51,13 +107,13 @@ function MemberCard({ member }: { member: Member }) {
 
                     {/* MARK: - 연구 분야 뱃지 (학생 연구원만) */}
                     {member.category === '학생 연구원' && member.researchAreas && member.researchAreas.length > 0 && (
-                        <div className="flex flex-wrap justify-center gap-1 mt-1.5">
+                        <div className="flex flex-wrap justify-center gap-1.5 mt-2">
                             {member.researchAreas.map((area) => (
                                 <span 
                                     key={area} 
                                     className={cn(
-                                        "px-2 py-0.5 text-[10px] font-medium rounded-full border",
-                                        getResearchAreaColor(area)
+                                        "inline-flex items-center px-2.5 py-1 rounded-[6px] text-[11px] font-semibold",
+                                        getResearchAreaStyle(area)
                                     )}
                                 >
                                     {area}
