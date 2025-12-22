@@ -11,7 +11,7 @@ const CATEGORIES: Category[] = ['교수', '연구원', '학생 연구원', '졸�
 
 function MemberCard({ member }: { member: Member }) {
     return (
-        <div className="flex flex-col w-[240px] h-[280px] bg-[#039CB908] rounded-[12px] border border-[#EFEFEF]/50">
+        <div className="flex flex-col w-[240px] max-w-[calc(50%-10px)] sm:max-w-none h-[280px] bg-[#039CB908] rounded-[12px] border border-[#EFEFEF]/50">
             {/* MARK: - 연구원 사진 */}
             <div className="w-full flex justify-center pt-5 pb-2">
                 <div className={cn(
@@ -23,6 +23,7 @@ function MemberCard({ member }: { member: Member }) {
                         alt={member.name}
                         fill
                         className="object-cover"
+                        unoptimized={member.imageUrl?.includes('amazonaws.com')}
                     />
                 </div>
             </div>
@@ -128,7 +129,7 @@ export function MemberList() {
                 <div className="w-full h-[3px] bg-gradient-to-r from-[#039CB9] to-[#039CB900] opacity-80" />
             </div>
 
-            <div className="flex flex-wrap justify-start gap-5 mt-10 min-h-[200px]">
+            <div className="flex flex-wrap justify-center sm:justify-start gap-5 mt-10 min-h-[200px]">
                 {isLoading ? (
                     <div className="w-full py-20 text-center text-[#888888]">
                         로딩 중...
