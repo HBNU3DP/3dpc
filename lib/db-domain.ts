@@ -348,6 +348,7 @@ export const memberService = {
       team: data.team || '',
       email: data.email,
       imageUrl: data.imageUrl || '',
+      researchAreas: data.researchAreas || [], // 학생 연구원 전용 연구 분야
       createdAt: now,
       updatedAt: now,
     }

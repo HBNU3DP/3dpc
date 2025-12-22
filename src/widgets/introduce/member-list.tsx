@@ -10,6 +10,16 @@ type Category = '교수' | '연구원' | '학생 연구원' | '졸업자';
 const CATEGORIES: Category[] = ['교수', '연구원', '학생 연구원', '졸업자'];
 
 function MemberCard({ member }: { member: Member }) {
+    const getResearchAreaColor = (area: string) => {
+        switch (area) {
+            case '플라스틱': return 'bg-[#10B981]/10 text-[#059669] border-[#10B981]/20';
+            case 'PBF': return 'bg-[#3B82F6]/10 text-[#2563EB] border-[#3B82F6]/20';
+            case 'DED': return 'bg-[#F59E0B]/10 text-[#D97706] border-[#F59E0B]/20';
+            case 'SW': return 'bg-[#8B5CF6]/10 text-[#7C3AED] border-[#8B5CF6]/20';
+            default: return 'bg-[#6B7280]/10 text-[#4B5563] border-[#6B7280]/20';
+        }
+    };
+
     return (
         <div className="flex flex-col w-[240px] max-w-[calc(50%-10px)] sm:max-w-none h-[280px] bg-[#039CB908] rounded-[12px] border border-[#EFEFEF]/50">
             {/* MARK: - 연구원 사진 */}
@@ -37,6 +47,23 @@ function MemberCard({ member }: { member: Member }) {
                     
                     {member.team && (
                         <p className="text-[12px] text-[#039CB9] font-medium mb-0.5">{member.team}</p>
+                    )}
+
+                    {/* MARK: - 연구 분야 뱃지 (학생 연구원만) */}
+                    {member.category === '학생 연구원' && member.researchAreas && member.researchAreas.length > 0 && (
+                        <div className="flex flex-wrap justify-center gap-1 mt-1.5">
+                            {member.researchAreas.map((area) => (
+                                <span 
+                                    key={area} 
+                                    className={cn(
+                                        "px-2 py-0.5 text-[10px] font-medium rounded-full border",
+                                        getResearchAreaColor(area)
+                                    )}
+                                >
+                                    {area}
+                                </span>
+                            ))}
+                        </div>
                     )}
                 </div>
                 

@@ -174,6 +174,10 @@ export interface Award extends Omit<BaseContent, 'content' | 'authorName' | 'tag
   recipient: string // 수상자
   imageUrl?: string // 상장/수상 이미지
 }
+// MARK: - 연구 분야 타입 (학생 연구원 전용)
+export type ResearchAreaType = '플라스틱' | 'PBF' | 'DED' | 'SW'
+export const RESEARCH_AREAS: ResearchAreaType[] = ['플라스틱', 'PBF', 'DED', 'SW']
+
 // MARK: - 조직 구성원 타입
 export interface Member {
   postId: string // POSTS 테이블 Primary Key
@@ -184,6 +188,7 @@ export interface Member {
   team?: string
   email?: string
   imageUrl?: string
+  researchAreas?: ResearchAreaType[] // 학생 연구원 전용 연구 분야
   createdAt: string
   updatedAt: string
 }
