@@ -37,6 +37,12 @@ export default function MemberRegisterPage() {
         file: null as File | null,
     });
 
+    // 연구 분야 영어 표시명 변환
+    const getDisplayName = (area: string) => {
+        if (area === '플라스틱') return 'PLASTIC';
+        return area;
+    };
+
     // 연구 분야별 색상
     const getResearchAreaStyle = (area: string) => {
         switch (area) {
@@ -365,7 +371,7 @@ export default function MemberRegisterPage() {
                                                             getResearchAreaStyle(area)
                                                         )}
                                                     >
-                                                        {area}
+                                                        {getDisplayName(area)}
                                                     </span>
                                                 ))}
                                             </div>

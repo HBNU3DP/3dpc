@@ -24,6 +24,12 @@ function MemberCard({
     const [clickCount, setClickCount] = useState(0);
     const [showEasterEgg, setShowEasterEgg] = useState(false);
 
+    // 연구 분야 영어 표시명 변환
+    const getDisplayName = (area: string) => {
+        if (area === '플라스틱') return 'PLASTIC';
+        return area;
+    };
+
     // 연구 분야별 색상 (사이트와 어울리는 조화로운 색상)
     const getResearchAreaStyle = (area: string) => {
         switch (area) {
@@ -129,7 +135,7 @@ function MemberCard({
                                         getResearchAreaStyle(area)
                                     )}
                                 >
-                                    {area}
+                                    {getDisplayName(area)}
                                 </span>
                             ))}
                         </div>

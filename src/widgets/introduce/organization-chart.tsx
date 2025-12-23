@@ -75,7 +75,7 @@ export function OrganizationChart() {
                         'PBF팀': [],
                         'DED팀': [],
                         'SW팀': [],
-                        '플라스틱팀': [],
+                        'PLASTIC팀': [],
                     };
 
                     studentResearchers.forEach(member => {
@@ -87,8 +87,8 @@ export function OrganizationChart() {
                                     grouped['DED팀'].push(member.name);
                                 } else if (area === 'SW' && !grouped['SW팀'].includes(member.name)) {
                                     grouped['SW팀'].push(member.name);
-                                } else if (area === '플라스틱' && !grouped['플라스틱팀'].includes(member.name)) {
-                                    grouped['플라스틱팀'].push(member.name);
+                                } else if (area === '플라스틱' && !grouped['PLASTIC팀'].includes(member.name)) {
+                                    grouped['PLASTIC팀'].push(member.name);
                                 }
                             });
                         }
@@ -108,7 +108,7 @@ export function OrganizationChart() {
         { name: "PBF팀" },
         { name: "DED팀" },
         { name: "SW팀" },
-        { name: "플라스틱팀" },
+        { name: "PLASTIC팀" },
     ];
 
     return (

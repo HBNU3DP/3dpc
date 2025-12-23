@@ -78,6 +78,12 @@ export default function MemberEditPage() {
         }
     }, [id, router]);
 
+    // 연구 분야 영어 표시명 변환
+    const getDisplayName = (area: string) => {
+        if (area === '플라스틱') return 'PLASTIC';
+        return area;
+    };
+
     const getResearchAreaStyle = (area: string) => {
         switch (area) {
             case '플라스틱': return 'bg-[#FEF3C7] text-[#B45309]';
@@ -421,7 +427,7 @@ export default function MemberEditPage() {
                                                             getResearchAreaStyle(area)
                                                         )}
                                                     >
-                                                        {area}
+                                                        {getDisplayName(area)}
                                                     </span>
                                                 ))}
                                             </div>
