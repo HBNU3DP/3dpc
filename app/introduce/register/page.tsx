@@ -143,7 +143,7 @@ export default function MemberRegisterPage() {
             <header>
                 <HeroBackground
                     title="소개"
-                    description="스마트 3D프린팅 센터의 구성원을 소개합니다"
+                    description="스마트 3D프린팅 연구소의 구성원을 소개합니다"
                 />
                 <div className='flex flex-col items-center my-14'>
                     <p className="section-title-en">MANAGEMENT</p>

@@ -34,8 +34,8 @@ export default function News() {
                 {/* MARK: - ACTIVITY */}
                 <div className="my-14" style={scaleResetStyle}>
                     <span className="section-title-en">ACTIVITY</span>
-                    <h1 className="section-title-ko">센터 활동</h1>
-                    <p className="section-description mb-20">연구실 활동과 관련된 주요 소식과 공지사항을 확인하세요</p>
+                    <h1 className="section-title-ko">연구소 활동</h1>
+                    <p className="section-description mb-20">연구소 활동과 관련된 주요 소식과 공지사항을 확인하세요</p>
                     <ActivityCards />
                     
                 </div>
