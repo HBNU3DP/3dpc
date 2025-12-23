@@ -115,7 +115,7 @@ export default function Home() {
 				{/* MARK: - 핵심 기술 섹션 */}
 				<div className='flex flex-col-reverse md:flex-row gap-8 lg:gap-16 items-start'>
 					{/* MARK: - 기술 카테고리 카드 */}
-					<div className='flex-2 grid grid-cols-2 md:grid-cols-3 gap-3 w-full'>
+					<div className='flex-2 grid grid-cols-1 md:grid-cols-3 gap-3 w-full'>
 						<FlipCard 
 							id="metal-3d"
 							title="PBF"
