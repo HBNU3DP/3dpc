@@ -115,32 +115,39 @@ export default function Home() {
 				{/* MARK: - 핵심 기술 섹션 */}
 				<div className='flex flex-col-reverse md:flex-row gap-8 lg:gap-16 items-start'>
 					{/* MARK: - 기술 카테고리 카드 */}
-					<div className='flex-2 grid grid-cols-1 md:grid-cols-2 gap-3 w-full'>
+					<div className='flex-2 grid grid-cols-2 md:grid-cols-3 gap-3 w-full'>
 						<FlipCard 
 							id="metal-3d"
-							title="금속 3D프린팅"
-							category="금속 3D프린팅"
+							title="PBF"
+							category="PBF"
 							description="금속 소재를 이용한 고정밀 3D프린팅으로 항공우주, 자동차 부품 제작에 활용됩니다."
 							image="/tech/metal-3d.png"
 							icon="/tech/icons/metal-3d.svg"
 						/>
 						<FlipCard 
 							id="polymer-3d"
-							title="폴리머 3D프린팅"
-							category="Polymer 3D Printing"
-							description="다양한 폴리머 소재를 활용한 3D프린팅 기술로 프로토타입부터 최종 제품까지 제작 가능합니다."
+							title="DED"
+							category="DED"
+							description="금속 분말이나 와이어를 실시간으로 녹여 적층하는 기술로, 대형 부품 제작 및 손상된 부품 보수에 탁월합니다."
 							image="/tech/polymer-3d.png"
 							icon="/tech/icons/polymer-3d.svg"
 						/>
 						<FlipCard 
 							id="new-tech"
-							title="신기술 연구"
-							category="신기술 연구"
-							description="차세대 3D프린팅 기술 연구개발을 통해 미래 제조업의 혁신을 이끌어갑니다."
+							title="PLASTIC"
+							category="PLASTIC"
+							description="고정밀, 고표면 품질의 프로토타입, 시제품 제작"
 							image="/tech/new-tech.png"
 							icon="/tech/icons/new-tech.svg"
 						/>
-
+						<FlipCard 
+							id="new-tech"
+							title="시험/분석"
+							category="시험/분석"
+							description="적층물 특성 정량 평가, 공정·소재·조건 최적화 수행"
+							image="/tech/new-tech.png"
+							icon="/tech/icons/analysis.svg"
+						/>
 						<FlipCard 
 								id="new-tech"
 								title="설계/해석"
