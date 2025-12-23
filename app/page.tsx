@@ -109,56 +109,55 @@ export default function Home() {
 				</div>
 
 				{/* MARK: - 핵심 기술 섹션 */}
-				<div className='flex flex-col-reverse md:flex-row gap-8 lg:gap-16 items-start'>
-					{/* MARK: - 기술 카테고리 카드 */}
-					<div className='flex-2 grid grid-cols-1 md:grid-cols-3 gap-3 w-full'>
-						<FlipCard 
-							id="metal-3d"
-							title="PBF"
-							category="PBF"
-							description="금속 소재를 이용한 고정밀 3D프린팅으로 항공우주, 자동차 부품 제작에 활용됩니다."
-							image="/tech/metal-3d.png"
-							icon="/tech/icons/metal-3d.svg"
-						/>
-						<FlipCard 
-							id="polymer-3d"
-							title="DED"
-							category="DED"
-							description="금속 분말이나 와이어를 실시간으로 녹여 적층하는 기술로, 대형 부품 제작 및 손상된 부품 보수에 탁월합니다."
-							image="/tech/polymer-3d.png"
-							icon="/tech/icons/polymer-3d.svg"
-						/>
-						<FlipCard 
-							id="new-tech"
-							title="PLASTIC"
-							category="PLASTIC"
-							description="고정밀, 고표면 품질의 프로토타입, 시제품 제작"
-							image="/tech/new-tech.png"
-							icon="/tech/icons/new-tech.svg"
-						/>
-						<FlipCard 
-							id="new-tech"
-							title="시험/분석"
-							category="시험/분석"
-							description="적층물 특성 정량 평가, 공정·소재·조건 최적화 수행"
-							image="/tech/new-tech.png"
-							icon="/tech/icons/analysis.svg"
-						/>
-						<FlipCard 
-								id="new-tech"
-								title="설계/해석"
-								category="설계/해석"
-								description="차세대 3D프린팅 기술 연구개발을 통해 미래 제조업의 혁신을 이끌어갑니다."
-								image="/tech/new-tech.png"
-								icon="/tech/icons/design.svg"
-						/>
-					</div>
-
-					<div className='flex-1 flex flex-col pt-13 items-start justify-start text-center'>
+				<div className='grid grid-cols-1 md:grid-cols-3 gap-3'>
+					{/* Row 1 */}
+					<FlipCard
+						id="metal-3d"
+						title="PBF"
+						category="PBF"
+						description="금속 소재를 이용한 고정밀 3D프린팅으로 항공우주, 자동차 부품 제작에 활용됩니다."
+						image="/tech/metal-3d.png"
+						icon="/tech/icons/metal-3d.svg"
+					/>
+					<FlipCard
+						id="polymer-3d"
+						title="DED"
+						category="DED"
+						description="금속 분말이나 와이어를 실시간으로 녹여 적층하는 기술로, 대형 부품 제작 및 손상된 부품 보수에 탁월합니다."
+						image="/tech/polymer-3d.png"
+						icon="/tech/icons/polymer-3d.svg"
+					/>
+					<div className='order-first md:order-none flex flex-col justify-center items-start md:px-4'>
 						<span className='section-title-en'>Core Technologies</span>
 						<h1 className='section-title-ko'>핵심 기술</h1>
 						<p className='section-description'>첨단 적층 제조 기술로 미래를 만들어갑니다.</p>
 					</div>
+
+					{/* Row 2 */}
+					<FlipCard
+						id="new-tech"
+						title="PLASTIC"
+						category="PLASTIC"
+						description="고정밀, 고표면 품질의 프로토타입, 시제품 제작"
+						image="/tech/new-tech.png"
+						icon="/tech/icons/new-tech.svg"
+					/>
+					<FlipCard
+						id="new-tech"
+						title="시험/분석"
+						category="시험/분석"
+						description="적층물 특성 정량 평가, 공정·소재·조건 최적화 수행"
+						image="/tech/new-tech.png"
+						icon="/tech/icons/analysis.svg"
+					/>
+					<FlipCard
+						id="new-tech"
+						title="설계/해석"
+						category="설계/해석"
+						description="차세대 3D프린팅 기술 연구개발을 통해 미래 제조업의 혁신을 이끌어갑니다."
+						image="/tech/new-tech.png"
+						icon="/tech/icons/design.svg"
+					/>
 				</div>
 
 				{/* MARK: - 대표 성공 사례*/}
