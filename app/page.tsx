@@ -9,14 +9,14 @@ import { FlipCard } from '@/widgets/home/technology-card';
 import { InstanceSlider } from '@/widgets/home/instance-slider';
 import { Container } from '@/shared/ui/container';
 import { EquipmentCountWidget } from '@/widgets/equipment/equipment-count';
-import type { Notice, ResearchMaterial } from '@/types';
+import type { Notice, Project } from '@/types';
 
 
 
 export default function Home() {
     const router = useRouter();
 	const [notices, setNotices] = useState<Notice[]>([]);
-	const [researchMaterials, setResearchMaterials] = useState<ResearchMaterial[]>([]);
+	const [projects, setProjects] = useState<Project[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [isRndLoading, setIsRndLoading] = useState(true);
 
@@ -43,30 +43,26 @@ export default function Home() {
 			}
 		};
 
-		const fetchResearchMaterials = async () => {
+		const fetchProjects = async () => {
 			try {
-				const response = await fetch('/api/research-material');
+				const response = await fetch('/api/projects');
 				const result = await response.json();
 				if (result.success) {
-					const sortedMaterials = (result.data || [])
-						.filter((material: ResearchMaterial) => material.publishStatus === 'published')
-						.sort((a: ResearchMaterial, b: ResearchMaterial) => {
-							const dateA = new Date(a.publishedAt || a.createdAt).getTime();
-							const dateB = new Date(b.publishedAt || b.createdAt).getTime();
-							return dateB - dateA;
-						})
+					const sortedProjects = (result.data || [])
+						.filter((project: Project) => project.publishStatus === 'published')
+						.sort((a: Project, b: Project) => b.startYear - a.startYear)
 						.slice(0, 3);
-					setResearchMaterials(sortedMaterials);
+					setProjects(sortedProjects);
 				}
 			} catch (err) {
-				console.error('Error fetching research materials:', err);
+				console.error('Error fetching projects:', err);
 			} finally {
 				setIsRndLoading(false);
 			}
 		};
 
 		fetchNotices();
-		fetchResearchMaterials();
+		fetchProjects();
 	}, []);
 	return (
 		<>
@@ -183,105 +179,8 @@ export default function Home() {
 
 				</div>
 
-				{/* MARK: - R&D / 공지사항 섹션 */}
+				{/* MARK: - 공지사항 / R&D 섹션 */}
 				<div className='flex flex-col md:flex-row gap-8 md:gap-10 mb-12'>
-					{/* MARK: - R&D 섹션 */}
-					<div className='flex-1 flex flex-col'>
-						<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>R&D</span>
-						<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default mb-4'>연구자료</h1>
-
-						<div className='flex justify-end items-center mb-6'>
-							<a href='/news#documentation' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
-								<p className='font-[400] text-[#9F9F9F] text-[15px]'>전체보기</p>
-								<div className='aspect-square max-w-[18px]'>
-									<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 18 18" fill="none">
-										<path d="M6.48076 12.9598L10.8008 8.63984L6.48076 4.31984" stroke="#9F9F9F" strokeWidth="1.44" strokeLinecap="round" strokeLinejoin="round"/>
-									</svg>
-								</div>
-							</a>
-						</div>
-
-						{isRndLoading ? (
-							<div className='flex flex-col gap-4'>
-								{Array.from({ length: 3 }).map((_, index) => (
-									<div key={index} className="animate-pulse border border-[#E5E7EB] rounded-lg p-4">
-										<div className="h-5 w-3/4 bg-gray-200 rounded mb-2"></div>
-										<div className="h-4 w-1/2 bg-gray-200 rounded mb-1"></div>
-										<div className="h-3 w-1/3 bg-gray-200 rounded"></div>
-									</div>
-								))}
-							</div>
-						) : researchMaterials.length === 0 ? (
-							<div className="flex flex-col items-center justify-center py-10 md:py-14 lg:py-16">
-								<div className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4 text-[#DDDDDD]">
-									<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
-										<path
-											fill="currentColor"
-											d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
-										/>
-									</svg>
-								</div>
-								<h3 className="text-text-default text-16 md:text-18 lg:text-20 text-semibold mb-1">
-									등록된 연구자료가 없습니다
-								</h3>
-								<p className="text-text-description text-12 md:text-14 text-center">
-									현재 등록된 연구자료가 없습니다.
-								</p>
-							</div>
-						) : (
-							<div className='flex flex-col gap-4'>
-								{researchMaterials.map((material) => (
-									<div
-										key={material.id}
-										className='border border-[#E5E7EB] rounded-lg p-4 cursor-pointer hover:shadow-md transition-shadow'
-										onClick={() => router.push('/news/document')}
-									>
-										<div className='flex items-start gap-3'>
-											<div className='w-full aspect-[15/20] max-w-[18.75px] mt-1'>
-												{material.materialType === '논문' ? (
-													<svg xmlns="http://www.w3.org/2000/svg" className='w-full' viewBox="0 0 15 20" fill="none">
-														<g clipPath="url(#clip0_rnd_paper)">
-															<path d="M2.5 0C1.12109 0 0 1.12109 0 2.5V17.5C0 18.8789 1.12109 20 2.5 20H12.5C13.8789 20 15 18.8789 15 17.5V6.25H10C9.30859 6.25 8.75 5.69141 8.75 5V0H2.5ZM10 0V5H15L10 0ZM4.375 10H10.625C10.9688 10 11.25 10.2812 11.25 10.625C11.25 10.9688 10.9688 11.25 10.625 11.25H4.375C4.03125 11.25 3.75 10.9688 3.75 10.625C3.75 10.2812 4.03125 10 4.375 10ZM4.375 12.5H10.625C10.9688 12.5 11.25 12.7812 11.25 13.125C11.25 13.4688 10.9688 13.75 10.625 13.75H4.375C4.03125 13.75 3.75 13.4688 3.75 13.125C3.75 12.7812 4.03125 12.5 4.375 12.5ZM4.375 15H10.625C10.9688 15 11.25 15.2812 11.25 15.625C11.25 15.9688 10.9688 16.25 10.625 16.25H4.375C4.03125 16.25 3.75 15.9688 3.75 15.625C3.75 15.2812 4.03125 15 4.375 15Z" fill="#2563EB"/>
-														</g>
-														<defs>
-															<clipPath id="clip0_rnd_paper">
-																<path d="M0 0H15V20H0V0Z" fill="white"/>
-															</clipPath>
-														</defs>
-													</svg>
-												) : (
-													<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 20 20" fill="none">
-														<g clipPath="url(#clip0_rnd_patent)">
-															<path d="M8.24183 0.285165C8.00746 0.0390716 7.65589 -0.0546785 7.32777 0.0312591C6.99964 0.117197 6.74574 0.378915 6.6598 0.70704L6.04261 3.14845L3.62074 2.46485C3.29261 2.3711 2.94105 2.46485 2.70277 2.70313C2.46449 2.94142 2.37074 3.29298 2.46449 3.6211L3.14808 6.04298L0.706674 6.66407C0.378549 6.7461 0.120737 7.00392 0.0308928 7.33204C-0.0589509 7.66017 0.0387053 8.00782 0.284799 8.2422L2.08949 10L0.284799 11.7578C0.0387053 11.9922 -0.0550447 12.3438 0.0308928 12.6719C0.11683 13 0.378549 13.2539 0.706674 13.3399L3.14808 13.957L2.46449 16.3789C2.37074 16.707 2.46449 17.0586 2.70277 17.2969C2.94105 17.5352 3.29261 17.6289 3.62074 17.5352L6.04261 16.8516L6.6598 19.293C6.74183 19.6211 6.99964 19.8789 7.32777 19.9688C7.65589 20.0586 8.00355 19.9609 8.24183 19.7188L9.99964 17.9141L11.7575 19.7188C11.9957 19.9609 12.3434 20.0586 12.6715 19.9688C12.9996 19.8789 13.2535 19.6211 13.3395 19.293L13.9567 16.8516L16.3785 17.5352C16.7067 17.6289 17.0582 17.5352 17.2965 17.2969C17.5348 17.0586 17.6285 16.707 17.5348 16.3789L16.8512 13.957L19.2926 13.3399C19.6207 13.2578 19.8785 13 19.9684 12.6719C20.0582 12.3438 19.9606 11.9961 19.7184 11.7578L17.9137 10L19.7184 8.2422C19.9606 8.00392 20.0582 7.65626 19.9684 7.32813C19.8785 7.00001 19.6207 6.7461 19.2926 6.66017L16.8512 6.04298L17.5348 3.6211C17.6285 3.29298 17.5348 2.94142 17.2965 2.70313C17.0582 2.46485 16.7067 2.3711 16.3785 2.46485L13.9567 3.14845L13.3356 0.70704C13.2535 0.378915 12.9957 0.121103 12.6676 0.0312591C12.3395 -0.0585847 11.9918 0.0390716 11.7575 0.285165L9.99964 2.08985L8.24183 0.285165Z" fill="#16A34A"/>
-														</g>
-														<defs>
-															<clipPath id="clip0_rnd_patent">
-																<path d="M0 0H20V20H0V0Z" fill="white"/>
-															</clipPath>
-														</defs>
-													</svg>
-												)}
-											</div>
-											<div className='flex-1'>
-												<div className='flex items-center gap-2 mb-1'>
-													<span className={`text-[11px] font-semibold px-2 py-0.5 rounded ${material.materialType === '논문' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'}`}>
-														{material.materialType}
-													</span>
-													<span className='text-[12px] text-[#9CA3AF]'>
-														{new Date(material.publishedDate).getFullYear()}
-													</span>
-												</div>
-												<h2 className='text-[15px] font-medium text-[#111827] line-clamp-1 mb-1'>{material.title}</h2>
-												<p className='text-[13px] text-[#6B7280]'>{material.firstAuthor}</p>
-												<p className='text-[12px] text-[#9CA3AF] line-clamp-1'>{material.publication}</p>
-											</div>
-										</div>
-									</div>
-								))}
-							</div>
-						)}
-					</div>
-
 					{/* MARK: - 공지사항 섹션 */}
 					<div className='flex-1 flex flex-col'>
 						<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>NEWS</span>
@@ -375,6 +274,82 @@ export default function Home() {
 											>
 												자세히보기
 											</button>
+										</div>
+									</div>
+								))}
+							</div>
+						)}
+					</div>
+
+					{/* MARK: - R&D 섹션 */}
+					<div className='flex-1 flex flex-col'>
+						<span className='text-text-point lg:mb-2 text-16 lg:text-20 xl:text-24'>R&D</span>
+						<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default mb-4'>R&D</h1>
+
+						<div className='flex justify-end items-center mb-6'>
+							<a href='/solution/project' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
+								<p className='font-[400] text-[#9F9F9F] text-[15px]'>전체보기</p>
+								<div className='aspect-square max-w-[18px]'>
+									<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 18 18" fill="none">
+										<path d="M6.48076 12.9598L10.8008 8.63984L6.48076 4.31984" stroke="#9F9F9F" strokeWidth="1.44" strokeLinecap="round" strokeLinejoin="round"/>
+									</svg>
+								</div>
+							</a>
+						</div>
+
+						{isRndLoading ? (
+							<div className='flex flex-col gap-4'>
+								{Array.from({ length: 3 }).map((_, index) => (
+									<div key={index} className="animate-pulse border border-[#E5E7EB] rounded-lg p-4">
+										<div className="h-5 w-3/4 bg-gray-200 rounded mb-2"></div>
+										<div className="h-4 w-1/2 bg-gray-200 rounded mb-1"></div>
+										<div className="h-3 w-1/3 bg-gray-200 rounded"></div>
+									</div>
+								))}
+							</div>
+						) : projects.length === 0 ? (
+							<div className="flex flex-col items-center justify-center py-10 md:py-14 lg:py-16">
+								<div className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4 text-[#DDDDDD]">
+									<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+										<path
+											fill="currentColor"
+											d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
+										/>
+									</svg>
+								</div>
+								<h3 className="text-text-default text-16 md:text-18 lg:text-20 text-semibold mb-1">
+									등록된 R&D 프로젝트가 없습니다
+								</h3>
+								<p className="text-text-description text-12 md:text-14 text-center">
+									현재 등록된 R&D 프로젝트가 없습니다.
+								</p>
+							</div>
+						) : (
+							<div className='flex flex-col gap-4'>
+								{projects.map((project) => (
+									<div
+										key={project.id}
+										className='border border-[#E5E7EB] rounded-lg p-4 cursor-pointer hover:shadow-md transition-shadow'
+										onClick={() => router.push('/solution/project')}
+									>
+										<div className='flex items-start gap-3'>
+											<div className='w-full aspect-square max-w-[20px] mt-1'>
+												<svg xmlns="http://www.w3.org/2000/svg" className='w-full' viewBox="0 0 20 20" fill="none">
+													<path d="M10 0C4.477 0 0 4.477 0 10C0 15.523 4.477 20 10 20C15.523 20 20 15.523 20 10C20 4.477 15.523 0 10 0ZM8 14.5V5.5L14 10L8 14.5Z" fill="#039CB9"/>
+												</svg>
+											</div>
+											<div className='flex-1'>
+												<div className='flex items-center gap-2 mb-1'>
+													<span className='text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-600'>
+														{project.fundingAgency}
+													</span>
+													<span className='text-[12px] text-[#9CA3AF]'>
+														{project.startYear} - {project.endYear}
+													</span>
+												</div>
+												<h2 className='text-[15px] font-medium text-[#111827] line-clamp-2 mb-1'>{project.title}</h2>
+												<p className='text-[12px] text-[#9CA3AF] line-clamp-1'>{project.description}</p>
+											</div>
 										</div>
 									</div>
 								))}
