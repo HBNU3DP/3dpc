@@ -97,10 +97,8 @@ export function ResearchCards() {
     }, []);
 
     useEffect(() => {
-        if (!isMobile) {
-            setActiveMaterialType('논문');
-        }
-    }, [isMobile]);
+        setPage(1);
+    }, [activeMaterialType]);
 
     // 논문과 특허 분리 후 각각 정렬
     const sortedPapers = useMemo(() => {
@@ -121,19 +119,17 @@ export function ResearchCards() {
         }
     }, [materials, sortOrder]);
 
-    // MARK: - 페이지네이션 계산 (전체 자료 기준)
-    const totalPages = Math.ceil(materials.length / PAGE_SIZE);
+    // MARK: - 페이지네이션 계산 (선택된 타입 기준)
+    const currentItems = useMemo(() => {
+        const source = activeMaterialType === '논문' ? sortedPapers : sortedPatents;
+        const startIndex = (page - 1) * PAGE_SIZE;
+        return source.slice(startIndex, startIndex + PAGE_SIZE);
+    }, [activeMaterialType, sortedPapers, sortedPatents, page]);
 
-    // 현재 페이지에 표시할 논문/특허 (각각 PAGE_SIZE/2개씩)
-    const papers = useMemo(() => {
-        const startIndex = (page - 1) * Math.ceil(PAGE_SIZE / 2);
-        return sortedPapers.slice(startIndex, startIndex + Math.ceil(PAGE_SIZE / 2));
-    }, [sortedPapers, page]);
-
-    const patents = useMemo(() => {
-        const startIndex = (page - 1) * Math.ceil(PAGE_SIZE / 2);
-        return sortedPatents.slice(startIndex, startIndex + Math.ceil(PAGE_SIZE / 2));
-    }, [sortedPatents, page]);
+    const totalPages = useMemo(() => {
+        const source = activeMaterialType === '논문' ? sortedPapers : sortedPatents;
+        return Math.ceil(source.length / PAGE_SIZE);
+    }, [activeMaterialType, sortedPapers, sortedPatents]);
 
     const go = (newPage: number) => {
         setPage(newPage);
@@ -197,7 +193,7 @@ export function ResearchCards() {
             {/* MARK: - 연구자료 목록 */}
             {!isLoading && !error && materials.length > 0 && (
                 <div className='w-full flex flex-col'>
-                    {/* 정렬 드롭다운 */}
+                    {/* 정렬 및 카테고리 선택 드롭다운 */}
 					<div className="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
 						<div className='w-full sm:w-[175px]'>
                             <Dropdown
@@ -206,22 +202,20 @@ export function ResearchCards() {
                                 onChange={(value) => setSortOrder(value)}
                             />
                         </div>
-                        {isMobile && (
-                            <div className='w-full'>
-                                <Dropdown
-                                    options={MATERIAL_TYPE_OPTIONS}
-                                    value={activeMaterialType}
-                                    onChange={(value) => setActiveMaterialType(value as MaterialTypeOption)}
-                                />
-                            </div>
-                        )}
+                        <div className='w-full sm:w-[175px]'>
+                            <Dropdown
+                                options={MATERIAL_TYPE_OPTIONS}
+                                value={activeMaterialType}
+                                onChange={(value) => setActiveMaterialType(value as MaterialTypeOption)}
+                            />
+                        </div>
                     </div>
 
                     {/* 연구자료 카드 */}
-					<div className="w-full flex flex-col gap-6 md:flex-row md:gap-[37.5px]">
+					<div className="w-full flex flex-col gap-6">
                         {/* 연구논문 섹션 */}
-                        {(!isMobile || activeMaterialType === '논문') && (
-                        <section id="doc-paper" className='flex-1'>
+                        {activeMaterialType === '논문' && (
+                        <section id="doc-paper" className='w-full'>
                             <div className='flex items-center gap-2 mb-4'>
 								<div className='w-full aspect-[15/20] max-w-[18.75px]'>
                                     <svg xmlns="http://www.w3.org/2000/svg" className='w-full' viewBox="0 0 15 20" fill="none">
@@ -239,7 +233,7 @@ export function ResearchCards() {
                             </div>
 
                             <div className='flex flex-col gap-4'>
-                                {papers.map((paper) => (
+                                {currentItems.map((paper) => (
                                     <div key={paper.id} className='border border-[#E5E7EB] rounded-lg p-4 relative'>
                                         {/* 상태 뱃지 */}
                                         <div className="absolute top-2 right-2 flex flex-col gap-2">
@@ -273,7 +267,7 @@ export function ResearchCards() {
                                     </div>
                                 ))}
 
-                                {papers.length === 0 && (
+                                {currentItems.length === 0 && (
                                     <div className='text-center py-8 text-[#9CA3AF] text-[17.5px]'>
                                         등록된 연구논문이 없습니다
                                     </div>
@@ -283,8 +277,8 @@ export function ResearchCards() {
                         )}
 
                         {/* 특허 섹션 */}
-                        {(!isMobile || activeMaterialType === '특허') && (
-                        <section id="doc-patent" className='flex-1'>
+                        {activeMaterialType === '특허' && (
+                        <section id="doc-patent" className='w-full'>
                             <div className='flex items-center gap-2 mb-4'>
 								<div className='w-full aspect-[15/20] max-w-[18.75px]'>
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 20 20" fill="none">
@@ -302,7 +296,7 @@ export function ResearchCards() {
                             </div>
 
                             <div className='flex flex-col gap-4'>
-                                {patents.map((patent) => (
+                                {currentItems.map((patent) => (
                                     <div key={patent.id} className='border border-[#E5E7EB] rounded-lg p-4 relative'>
                                         {/* 상태 뱃지 */}
                                         <div className="absolute top-2 right-2 flex flex-col gap-2">
@@ -343,7 +337,7 @@ export function ResearchCards() {
                                     </div>
                                 ))}
 
-                                {patents.length === 0 && (
+                                {currentItems.length === 0 && (
                                     <div className='text-center py-8 text-[#9CA3AF] text-[17.5px]'>
                                         등록된 특허가 없습니다
                                     </div>

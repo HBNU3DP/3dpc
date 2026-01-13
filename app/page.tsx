@@ -49,7 +49,7 @@ export default function Home() {
 				const result = await response.json();
 				if (result.success) {
 					const sortedProjects = (result.data || [])
-						.filter((project: Project) => project.publishStatus === 'published')
+						.filter((project: Project) => !project.publishStatus || project.publishStatus === 'published')
 						.sort((a: Project, b: Project) => b.startYear - a.startYear)
 						.slice(0, 3);
 					setProjects(sortedProjects);

@@ -161,6 +161,7 @@ export interface Project {
   industryPartners: string[]
   partnerHospitals: string[]
   status: '진행중' | '완료' | '중단'
+  publishStatus?: 'draft' | 'published' | 'private'
   createdAt: string
   updatedAt: string
 }
@@ -183,7 +184,7 @@ export interface Member {
   postId: string // POSTS 테이블 Primary Key
   id: string
   type: 'member'
-  category: '교수' | '연구원' | '학생 연구원' | '졸업자'
+  category: '교수' | '연구원' | '직원' | '학생 연구원' | '졸업자'
   name: string
   team?: string
   email?: string

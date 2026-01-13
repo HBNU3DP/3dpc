@@ -5,24 +5,19 @@ import Image from 'next/image';
 type Facility = { title: string; image:string; item: string[]; }
 const DATAS: Facility[] = [
     {
-        title: '설계 및 해석 연구실',
-        image: '/facility/image-01.png',
-        item: ['고성능 위크스테이션 20대','CAD/CAE 소프트웨어 통합 경험', '위상최적화 전용 시스템', 'DfAM 설계 도구'],
+        title: 'S5 산학연협동관',
+        image: '/facility/s5.jpg',
+        item: [],
     },
     {
-        title: '생산 시설',
-        image: '/facility/image-02.png',
-        item: ['자동화된 생산 시설','고성늘 품질 제조','재료 전문가 지원'],
+        title: 'N11 창의혁신관',
+        image: '/facility/n11.jpg',
+        item: [],
     },
     {
-        title: '재료 연구실',
-        image: '/facility/image-03.png',
-        item: ['분말 특성 분석 장비','주사전자현미경 (SEM)', 'X선 회절분석기 (XRD)', '열처리 및 표현처리 시설'],
-    },
-    {
-        title: '시험 평가실',
-        image: '/facility/image-04.png',
-        item: ['만능시험기 (UTM)','경도 시험기','3차원 측정기 (CMM)','표면 거칠기 측정기'],
+        title: 'N13 그린에너지관',
+        image: '/facility/n13.jpg',
+        item: [],
     },
 ]
 
@@ -30,7 +25,7 @@ export function FacilityImageGrid() {
     return (
         <>
             {/* MARK: - 전체 컨테이너 */}
-            <div className='grid grid-cols-1 md:grid-cols-4 gap-0'>
+            <div className='grid grid-cols-1 md:grid-cols-3 gap-0'>
                 {DATAS.map((item, index) => (
                     <div key={index} className='relative aspect-[360/454] w-full'>
                         <Image
