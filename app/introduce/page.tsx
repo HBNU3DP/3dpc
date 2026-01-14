@@ -5,6 +5,8 @@ import { SubjectIntroduction } from '@/widgets/introduce/smart-3d-printing';
 import { HeroBackground } from '@/widgets/hero-background';
 import { HistorySlider } from '@/widgets/introduce/history-slider';
 import { KakaoMap } from '@/widgets/introduce/kakao-maps';
+import { KakaoMapTest } from '@/widgets/introduce/kakao-maps-test';
+import { KakaoMapV2 } from '@/widgets/introduce/kakao-maps-v2';
 import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { ProjectCards } from '@/widgets/introduce/project-cards';
 import { OrganizationChart } from '@/widgets/introduce/organization-chart';
@@ -119,7 +121,7 @@ export default function Intro() {
 					<div className='flex flex-col md:flex-row md:items-stretch pb-14'>
 						{/* MARK: - 지도 */}
 						<div className='w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-[360px]'>
-							<KakaoMap />
+							<KakaoMapV2 />
 						</div>
 						
 						{/* MARK: - 구분선 */}
