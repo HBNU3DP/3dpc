@@ -38,7 +38,7 @@ export default function EditApplicationPage() {
                 const token = getValidToken();
                 if (!token) {
                     alert('로그인이 필요합니다');
-                    logout('/admin/login');
+                    logout('/login');
                     return;
                 }
 
@@ -85,7 +85,7 @@ export default function EditApplicationPage() {
             const token = getValidToken();
             if (!token) {
                 alert('로그인이 필요합니다. 토큰이 만료되었거나 존재하지 않습니다.');
-                logout('/admin/login');
+                logout('/login');
                 return;
             }
 
@@ -154,7 +154,7 @@ export default function EditApplicationPage() {
             const token = getValidToken();
             if (!token) {
                 alert('로그인이 필요합니다. 토큰이 만료되었거나 존재하지 않습니다.');
-                logout('/admin/login');
+                logout('/login');
                 return;
             }
 

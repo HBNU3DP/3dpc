@@ -1,7 +1,7 @@
 export const authConfig = {
   pages: {
-    signIn: '/admin/login',
-    error: '/admin/error',
+    signIn: '/login',
+    error: '/login',
   },
   callbacks: {
     async jwt({ token, user }: any) {
