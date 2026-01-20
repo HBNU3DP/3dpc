@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { useState, useEffect, useRef } from 'react';
 import { cn } from "@/shared/lib/utils";
 import { Member } from "@/types";
 
@@ -16,8 +17,8 @@ function OrgCard({ title, description, isRoot, className, members }: OrgNodeProp
     return (
         <div className={cn(
             "relative z-10 flex flex-col items-center justify-center bg-white rounded-[6px] border border-[#039CB9]",
-            isRoot 
-                ? "w-[130px] h-[50px] md:w-[130px] md:h-[50px] bg-[#02545E] p-2" 
+            isRoot
+                ? "w-[130px] h-[50px] md:w-[130px] md:h-[50px] bg-[#02545E] p-2"
                 : "min-w-[100px] w-auto p-3",
             className
         )}>
@@ -30,7 +31,6 @@ function OrgCard({ title, description, isRoot, className, members }: OrgNodeProp
             {description && (
                 <p className="text-[12px] md:text-[13px] text-[#888888] mt-1">{description}</p>
             )}
-            {/* 팀원 목록 */}
             {members && members.length > 0 && (
                 <ul className="mt-2 text-left w-full">
                     {members.map((name, idx) => (
@@ -51,7 +51,7 @@ export function OrganizationChart() {
         'PBF팀': [],
         'DED팀': [],
         'SW팀': [],
-        '플라스틱팀': [],
+        'PLASTIC팀': [],
     });
     const [openTeams, setOpenTeams] = useState<Record<string, boolean>>({});
 
@@ -69,13 +69,11 @@ export function OrganizationChart() {
                 if (res.ok) {
                     const data: Member[] = await res.json();
 
-                    // 직원 데이터 추출
                     const staff = data
                         .filter(m => m.category === '직원')
                         .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
                         .map(m => m.name);
 
-                    // 학생 연구원 데이터 추출
                     const studentResearchers = data
                         .filter(m => m.category === '학생 연구원')
                         .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
@@ -114,86 +112,71 @@ export function OrganizationChart() {
         fetchMembers();
     }, []);
 
+    const teamsRef = useRef<HTMLDivElement>(null);
+    const [teamsHeight, setTeamsHeight] = useState(0);
+
+    useEffect(() => {
+        if (!teamsRef.current) return;
+
+        const resizeObserver = new ResizeObserver((entries) => {
+            for (const entry of entries) {
+                setTeamsHeight(entry.contentRect.height);
+            }
+        });
+
+        resizeObserver.observe(teamsRef.current);
+
+        return () => {
+            resizeObserver.disconnect();
+        };
+    }, [teamMembers, openTeams]); // Re-measure when content might change
+
     const teams = [
         { name: "PBF팀" },
         { name: "DED팀" },
-        { name: "SW팀" },
         { name: "PLASTIC팀" },
+        { name: "SW팀" },
     ];
 
     return (
         <div className="w-full max-w-[1000px] mx-auto p-4 md:p-10">
-            {/* MARK: - 데스크탑 뷰 */}
-            <div className="hidden md:flex flex-col items-center">
-
-                {/* MARK: 연구소장 */}
-                <div className="relative">
-                    <OrgCard title="연구소장" isRoot />
-                    {/* 수직 선 */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-[2px] h-[40px] bg-[#039CB9]" />
-                </div>
-
-                {/* MARK: 직원 */}
-                <div className="relative pt-[40px]">
-                    <OrgCard title="직원" members={staffMembers} />
-                    {/* 수직 선 */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-[2px] h-[40px] bg-[#039CB9]" />
-                </div>
-
-                {/* MARK: 팀 리스트 */}
-                <div className="flex w-full max-w-[900px] pt-[40px] items-start">
-                    {teams.map((team, index) => {
-                        const isFirst = index === 0;
-                        const isLast = index === teams.length - 1;
-                        const members = teamMembers[team.name] || [];
-
-                        return (
-                            <div key={team.name} className="flex-1 flex flex-col items-center relative">
-                                <div className="absolute top-0 w-full h-[30px]">
-                                    {!isFirst && (
-                                        <div className="absolute top-0 left-0 w-[50%] h-[2px] bg-[#039CB9]" />
-                                    )}
-                                    {!isLast && (
-                                        <div className="absolute top-0 right-0 w-[50%] h-[2px] bg-[#039CB9]" />
-                                    )}
-
-                                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-full bg-[#039CB9]" />
-                                </div>
-
-                                <div className="mt-[30px] px-2">
-                                    <OrgCard title={team.name} members={members} />
-                                </div>
-                            </div>
-                        );
-                    })}
+            {/* 데스크탑 뷰 */}
+            <div className="hidden md:flex flex-col items-center w-full">
+                <div className="relative w-full aspect-[2/1] max-w-[1000px]">
+                    <Image
+                        src="/intro/org_chart_2025.png"
+                        alt="Organization Chart"
+                        fill
+                        className="object-contain"
+                        priority
+                    />
                 </div>
             </div>
 
-            {/* MARK: - 모바일 뷰 */}
+            {/* 모바일 뷰 */}
             <div className="flex md:hidden flex-col items-center gap-4">
-                <OrgCard title="연구소장" isRoot />
+                <OrgCard title="센터장" isRoot />
 
-                {/* 연결선 */}
                 <div className="w-[2px] h-6 bg-gradient-to-b from-[#039CB9] to-[#039CB9]/30 rounded-full" />
 
                 <div className="w-full space-y-2">
-                    {/* MARK: 직원 섹션 */}
+                    {/* 연구원 섹션 */}
                     <div className="w-full">
                         <button
                             type="button"
-                            onClick={() => toggleTeam('직원')}
+                            onClick={() => toggleTeam('연구원')}
                             className={cn(
                                 "w-full flex items-center justify-between px-4 py-3 rounded-[8px] border transition-all",
-                                openTeams['직원']
+                                openTeams['연구원']
                                     ? "bg-[#039CB9] text-white border-[#039CB9]"
                                     : "bg-white text-[#141414] border-[#039CB9] hover:bg-[#039CB9]/5"
                             )}
                         >
-                            <span className="font-medium text-[15px]">직원</span>
+                            <span className="font-medium text-[15px]">연구원</span>
                             <svg
                                 className={cn(
                                     "w-4 h-4 transition-transform duration-200",
-                                    openTeams['직원'] && "rotate-180"
+                                    openTeams['연구원'] && "rotate-180"
                                 )}
                                 fill="none"
                                 viewBox="0 0 24 24"
@@ -206,7 +189,7 @@ export function OrganizationChart() {
                         <div
                             className="grid transition-all duration-500"
                             style={{
-                                gridTemplateRows: openTeams['직원'] && staffMembers.length > 0 ? '1fr' : '0fr',
+                                gridTemplateRows: openTeams['연구원'] && staffMembers.length > 0 ? '1fr' : '0fr',
                             }}
                         >
                             <div className="overflow-hidden">
@@ -225,18 +208,23 @@ export function OrganizationChart() {
                         </div>
                     </div>
 
-                    {/* MARK: 팀 섹션 */}
+                    {/* 학생연구원 헤더 */}
+                    <div className="w-full px-4 py-3 rounded-[8px] border border-[#039CB9] bg-[#039CB9]/10">
+                        <span className="font-medium text-[15px] text-[#02545E]">학생연구원</span>
+                    </div>
+
+                    {/* 팀 섹션 */}
                     {teams.map((team) => {
                         const members = teamMembers[team.name] || [];
                         const isOpen = openTeams[team.name] || false;
 
                         return (
-                            <div key={team.name} className="w-full">
+                            <div key={team.name} className="w-full ml-4">
                                 <button
                                     type="button"
                                     onClick={() => toggleTeam(team.name)}
                                     className={cn(
-                                        "w-full flex items-center justify-between px-4 py-3 rounded-[8px] border transition-all",
+                                        "w-[calc(100%-16px)] flex items-center justify-between px-4 py-3 rounded-[8px] border transition-all",
                                         isOpen
                                             ? "bg-[#039CB9] text-white border-[#039CB9]"
                                             : "bg-white text-[#141414] border-[#039CB9] hover:bg-[#039CB9]/5"
