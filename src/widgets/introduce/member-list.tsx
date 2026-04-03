@@ -6,8 +6,8 @@ import { Member } from '@/types';
 import Button from '@/shared/ui/button';
 
 
-type Category = '교수' | '연구원' | '직원' | '학생 연구원' | '졸업자';
-const CATEGORIES: Category[] = ['교수', '연구원', '직원', '학생 연구원', '졸업자'];
+type Category = '교수' | '연구원' | '학생 연구원' | '졸업자';
+const CATEGORIES: Category[] = ['교수', '연구원', '학생 연구원', '졸업자'];
 
 function MemberCard({ 
     member, 
@@ -232,9 +232,13 @@ export function MemberList() {
         }
 
         try {
+            const token = localStorage.getItem('token');
             const res = await fetch(`/api/members/${member.id}`, {
                 method: 'DELETE',
                 credentials: 'include',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
             });
 
             if (res.ok) {

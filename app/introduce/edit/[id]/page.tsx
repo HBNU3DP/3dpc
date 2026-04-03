@@ -154,10 +154,12 @@ export default function MemberEditPage() {
                 imageUrl,
             };
 
+            const token = localStorage.getItem('token');
             const res = await fetch(`/api/members/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`,
                 },
                 credentials: 'include',
                 body: JSON.stringify(payload),

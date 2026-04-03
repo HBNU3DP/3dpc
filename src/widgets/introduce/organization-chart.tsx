@@ -46,7 +46,6 @@ function OrgCard({ title, description, isRoot, className, members }: OrgNodeProp
 }
 
 export function OrganizationChart() {
-    const [staffMembers, setStaffMembers] = useState<string[]>([]);
     const [teamMembers, setTeamMembers] = useState<Record<string, string[]>>({
         'PBF팀': [],
         'DED팀': [],
@@ -68,11 +67,6 @@ export function OrganizationChart() {
                 const res = await fetch('/api/members');
                 if (res.ok) {
                     const data: Member[] = await res.json();
-
-                    const staff = data
-                        .filter(m => m.category === '직원')
-                        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
-                        .map(m => m.name);
 
                     const studentResearchers = data
                         .filter(m => m.category === '학생 연구원')
@@ -101,7 +95,6 @@ export function OrganizationChart() {
                         }
                     });
 
-                    setStaffMembers(staff);
                     setTeamMembers(grouped);
                 }
             } catch (error) {
@@ -160,54 +153,6 @@ export function OrganizationChart() {
                 <div className="w-[2px] h-6 bg-gradient-to-b from-[#039CB9] to-[#039CB9]/30 rounded-full" />
 
                 <div className="w-full space-y-2">
-                    {/* 연구원 섹션 */}
-                    <div className="w-full">
-                        <button
-                            type="button"
-                            onClick={() => toggleTeam('연구원')}
-                            className={cn(
-                                "w-full flex items-center justify-between px-4 py-3 rounded-[8px] border transition-all",
-                                openTeams['연구원']
-                                    ? "bg-[#039CB9] text-white border-[#039CB9]"
-                                    : "bg-white text-[#141414] border-[#039CB9] hover:bg-[#039CB9]/5"
-                            )}
-                        >
-                            <span className="font-medium text-[15px]">연구원</span>
-                            <svg
-                                className={cn(
-                                    "w-4 h-4 transition-transform duration-200",
-                                    openTeams['연구원'] && "rotate-180"
-                                )}
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-
-                        <div
-                            className="grid transition-all duration-500"
-                            style={{
-                                gridTemplateRows: openTeams['연구원'] && staffMembers.length > 0 ? '1fr' : '0fr',
-                            }}
-                        >
-                            <div className="overflow-hidden">
-                                <div className="ml-4 pl-3 border-l-2 border-[#039CB9]/30 py-2 space-y-1.5 mt-1">
-                                    {staffMembers.map((name, idx) => (
-                                        <div
-                                            key={idx}
-                                            className="text-[13px] text-[#555] flex items-center gap-2"
-                                        >
-                                            <span className="w-1 h-1 bg-[#039CB9] rounded-full" />
-                                            {name}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                     {/* 학생연구원 헤더 */}
                     <div className="w-full px-4 py-3 rounded-[8px] border border-[#039CB9] bg-[#039CB9]/10">
                         <span className="font-medium text-[15px] text-[#02545E]">학생연구원</span>
