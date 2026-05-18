@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { pressService } from '@/lib/db-domain'
-import { verifyToken } from '@/lib/auth-middleware'
+import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 
 // GET: 특정 보도자료 조회
 export async function GET(
@@ -41,15 +41,14 @@ export async function DELETE(
     const { id } = await params
 
     // 토큰 검증
-    const authHeader = request.headers.get('authorization')
-    if (!authHeader) {
+    const token = getTokenFromRequest(request)
+    if (!token) {
       return NextResponse.json(
-        { error: 'Unauthorized' },
+        { error: 'Authorization required' },
         { status: 401 }
       )
     }
 
-    const token = authHeader.replace('Bearer ', '')
     const decoded = verifyToken(token)
 
     if (!decoded || decoded.role !== 'admin') {
@@ -84,4 +83,3 @@ export async function DELETE(
     )
   }
 }
-
