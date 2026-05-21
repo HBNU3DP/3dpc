@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Pagination } from "@/shared/ui/pagination";
+import { useEffect, useMemo, useState } from 'react';
+import { getValidToken } from '@/shared/lib/auth-utils';
 import Button from '@/shared/ui/button';
+import { Pagination } from "@/shared/ui/pagination";
 import type { Press } from '@/types';
 
 // MARK: - 페이지 컨텐츠 수
@@ -16,24 +17,21 @@ export function PressCards() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [isAdmin, setIsAdmin] = useState(false);
-    const [userId, setUserId] = useState<string | null>(null);
 
     // 토큰 확인 및 사용자 정보 추출
     useEffect(() => {
         const updateAuthState = () => {
+            const token = getValidToken();
             const userStr = localStorage.getItem('user');
-            if (userStr) {
+            if (token && userStr) {
                 try {
                     const user = JSON.parse(userStr);
                     setIsAdmin(user.role === 'admin');
-                    setUserId(user.userId);
                 } catch {
                     setIsAdmin(false);
-                    setUserId(null);
                 }
             } else {
                 setIsAdmin(false);
-                setUserId(null);
             }
         };
 
@@ -183,8 +181,16 @@ export function PressCards() {
                                                 if (!confirm('정말 삭제하시겠습니까?')) return;
 
                                                 try {
+                                                    const token = getValidToken();
+                                                    if (!token) {
+                                                        throw new Error('로그인이 만료되었습니다. 다시 로그인해주세요.');
+                                                    }
+
                                                     const response = await fetch(`/api/press/${press.id}`, {
                                                         method: 'DELETE',
+                                                        headers: {
+                                                            Authorization: `Bearer ${token}`,
+                                                        },
                                                     });
 
                                                     if (!response.ok) {
