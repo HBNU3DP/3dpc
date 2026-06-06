@@ -23,6 +23,7 @@ import type {
   PaginationParams,
   PaginatedResponse
 } from '@/types'
+import { normalizeEquipmentCategory } from '@/shared/lib/equipment-category'
 
 function createBaseFields(
   type: string,
@@ -565,7 +566,7 @@ export const equipmentService = {
         model: data.model || '',
         manufacturer: data.manufacturer || '',
         description: data.description,
-        category: data.category || 'PBF',
+        category: normalizeEquipmentCategory(data.category) || 'PBF',
         specifications: data.specifications || {
           technology: '',
           size: '',
@@ -636,12 +637,23 @@ export const equipmentService = {
         equipment.publishStatus = 'published'
       }
 
+      equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
+
       return equipment
     })
   },
 
   // 카테고리별 장비 조회
   async getByCategory(category: string): Promise<Equipment[]> {
+    const normalizedCategory = normalizeEquipmentCategory(category)
+
+    if (normalizedCategory) {
+      const allEquipment = await this.getAll()
+      return allEquipment.filter(
+        item => normalizeEquipmentCategory(item.category) === normalizedCategory
+      )
+    }
+
     const params = {
       TableName: TABLES.POSTS,
       FilterExpression: '#type = :type AND #category = :category',
@@ -679,6 +691,8 @@ export const equipmentService = {
         equipment.publishStatus = 'published'
       }
 
+      equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
+
       return equipment
     })
   },
@@ -714,6 +728,8 @@ export const equipmentService = {
           equipment.publishStatus = 'published'
         }
 
+        equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
+
         return equipment
       }
 
@@ -734,6 +750,7 @@ export const equipmentService = {
     const updated = {
       ...existing,
       ...data,
+      category: normalizeEquipmentCategory(data.category) || existing.category,
       postId: id, // POSTS 테이블 Primary Key 보존
       id: existing.id, // ID는 변경 불가
       type: 'equipment' as const,
@@ -774,13 +791,14 @@ export const equipmentService = {
       'PBF': 0,
       'DED': 0,
       'PLASTIC': 0,
+      '시험·분석': 0,
       '설계/해석': 0,
-      '시험평가': 0,
     }
 
     publishedEquipment.forEach(item => {
-      if (item.category in stats) {
-        stats[item.category]++
+      const category = normalizeEquipmentCategory(item.category)
+      if (category && category in stats) {
+        stats[category]++
       }
     })
 

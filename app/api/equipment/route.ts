@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { equipmentService } from '@/lib/db-domain'
 import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
 import type { Equipment } from '@/types'
+import {
+  EQUIPMENT_CATEGORY_ERROR_MESSAGE,
+  isValidEquipmentCategory,
+  normalizeEquipmentCategory
+} from '@/shared/lib/equipment-category'
 
 // 동적 렌더링 강제 (캐싱 방지)
 export const dynamic = 'force-dynamic'
@@ -109,13 +114,13 @@ export async function POST(request: NextRequest) {
     }
 
     // 카테고리 검증
-    const validCategories = ['PBF', 'DED', 'PLASTIC', '설계/해석', '시험평가']
-    if (!validCategories.includes(data.category)) {
+    if (!isValidEquipmentCategory(data.category)) {
       return NextResponse.json(
-        { error: `Invalid category. Must be one of: ${validCategories.join(', ')}` },
+        { error: EQUIPMENT_CATEGORY_ERROR_MESSAGE },
         { status: 400 }
       )
     }
+    data.category = normalizeEquipmentCategory(data.category)
 
     // 스펙션 검증
     if (!data.specifications || !data.specifications.technology || !data.specifications.size) {
@@ -135,9 +140,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    console.log('Creating equipment with data:', JSON.stringify(data, null, 2))
     const equipment = await equipmentService.create(data)
-    console.log('Equipment created successfully:', equipment.id)
 
     return NextResponse.json({
       success: true,

@@ -1,25 +1,24 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import type { KeyboardEvent, MouseEvent } from 'react';
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import type { Equipment } from '@/types';
+import { useRouter } from 'next/navigation';
+import type { KeyboardEvent, MouseEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+	compareEquipmentCategory,
+	EQUIPMENT_CATEGORY_OPTIONS,
+	getEquipmentCategoryLabel,
+	normalizeEquipmentCategory,
+} from '@/shared/lib/equipment-category';
 import Button from '@/shared/ui/button';
 import { Pagination } from '@/shared/ui/pagination';
 import { GridSkeleton } from '@/shared/ui/skeleton';
+import type { Equipment } from '@/types';
 
 const PAGE_SIZE = 9;
 
 // 카테고리 목록
-const CATEGORIES = [
-	{ value: 'all', label: '전체' },
-	{ value: 'PBF', label: 'PBF' },
-	{ value: 'DED', label: 'DED' },
-	{ value: 'PLASTIC', label: 'PLASTIC' },
-	{ value: '설계/해석', label: '설계/해석' },
-	{ value: '시험평가', label: '시험평가' },
-] as const;
+const CATEGORIES = [{ value: 'all', label: '전체' }, ...EQUIPMENT_CATEGORY_OPTIONS] as const;
 
 export function EquipmentList() {
 	const router = useRouter();
@@ -27,7 +26,6 @@ export function EquipmentList() {
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 	const [error, setError] = useState<string | null>(null);
 	const [page, setPage] = useState<number>(1);
-	const [hasToken, setHasToken] = useState(false);
 	const [isAdmin, setIsAdmin] = useState(false);
 	const [userId, setUserId] = useState<string | null>(null);
 	const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -36,14 +34,13 @@ export function EquipmentList() {
 	useEffect(() => {
 		const updateAuthState = () => {
 			const userStr = localStorage.getItem('user');
-			setHasToken(!!userStr);
 
 			if (userStr) {
 				try {
 					const user = JSON.parse(userStr);
 					setIsAdmin(user.role === 'admin');
 					setUserId(user.userId);
-				} catch (e) {
+				} catch {
 					setIsAdmin(false);
 					setUserId(null);
 				}
@@ -84,7 +81,7 @@ export function EquipmentList() {
 
 	// 권한에 따른 장비 필터링
 	const visibleEquipments = useMemo(() => {
-		return equipments.filter(equipment => {
+		return equipments.filter((equipment) => {
 			// 임시저장 - 작성자 본인만
 			if (equipment.publishStatus === 'draft') {
 				return equipment.authorId === userId;
@@ -102,10 +99,19 @@ export function EquipmentList() {
 
 	// 카테고리 필터링된 장비 목록
 	const filteredEquipments = useMemo(() => {
-		if (selectedCategory === 'all') {
-			return visibleEquipments;
-		}
-		return visibleEquipments.filter(eq => eq.category === selectedCategory);
+		const normalizedSelectedCategory = normalizeEquipmentCategory(selectedCategory);
+		const categoryFiltered =
+			selectedCategory === 'all'
+				? visibleEquipments
+				: visibleEquipments.filter((eq) => normalizeEquipmentCategory(eq.category) === normalizedSelectedCategory);
+
+		return [...categoryFiltered].sort((a, b) => {
+			const categoryDiff = compareEquipmentCategory(a.category, b.category);
+			if (categoryDiff !== 0) {
+				return categoryDiff;
+			}
+			return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+		});
 	}, [visibleEquipments, selectedCategory]);
 
 	// 페이지네이션 계산
@@ -171,6 +177,7 @@ export function EquipmentList() {
 				<div className="flex gap-3 justify-center flex-wrap">
 					{CATEGORIES.map((category) => (
 						<button
+							type="button"
 							key={category.value}
 							onClick={() => setSelectedCategory(category.value)}
 							className={`px-6 py-2.5 rounded-[10px] text-14 font-medium transition-all ${
@@ -185,9 +192,7 @@ export function EquipmentList() {
 				</div>
 			)}
 			{/* MARK: - 로딩 상태 */}
-			{isLoading && (
-				<GridSkeleton count={9} type="equipment" />
-			)}
+			{isLoading && <GridSkeleton count={9} type="equipment" />}
 
 			{/* MARK: - 에러 상태 */}
 			{!isLoading && error && (
@@ -202,7 +207,13 @@ export function EquipmentList() {
 					<div className="flex flex-col items-center justify-center py-20 md:py-28">
 						{/* 아이콘 */}
 						<div className="w-24 h-24 md:w-32 md:h-32 mb-6 text-[#DDDDDD]">
-							<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 512 512">
+							<svg
+								aria-hidden="true"
+								xmlns="http://www.w3.org/2000/svg"
+								width="100%"
+								height="100%"
+								viewBox="0 0 512 512"
+							>
 								<path
 									fill="currentColor"
 									d="M464 256a208 208 0 1 0-416 0a208 208 0 1 0 416 0M0 256a256 256 0 1 1 512 0a256 256 0 1 1-512 0m134.1-102.1l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L160 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0m192 0l25.9 25.9l25.9-25.9c7.8-7.8 20.5-7.8 28.3 0s7.8 20.5 0 28.3l-25.9 25.9l25.9 25.9c7.8 7.8 7.8 20.5 0 28.3s-20.5 7.8-28.3 0L352 236.4l-25.9 25.9c-7.8 7.8-20.5 7.8-28.3 0s-7.8-20.5 0-28.3l25.9-25.9l-25.9-25.9c-7.8-7.8-7.8-20.5 0-28.3s20.5-7.8 28.3 0M256 288a64 64 0 1 1 0 128a64 64 0 1 1 0-128"
@@ -211,9 +222,7 @@ export function EquipmentList() {
 						</div>
 
 						{/* 메시지 */}
-						<h3 className="text-text-default text-18 md:text-20 text-semibold mb-2">
-							등록된 장비가 없습니다
-						</h3>
+						<h3 className="text-text-default text-18 md:text-20 text-semibold mb-2">등록된 장비가 없습니다</h3>
 						<p className="text-text-description text-14 md:text-16 text-center">
 							현재 등록된 장비가 없습니다. 관리자에게 문의하세요.
 						</p>
@@ -222,11 +231,7 @@ export function EquipmentList() {
 					{/* 빈 상태에서도 장비 추가 버튼 표시 */}
 					{canEdit() && (
 						<footer className="flex justify-center relative">
-							<Button
-								status="create"
-								className="absolute right-0"
-								onClick={() => router.push('/equipment/register')}
-							>
+							<Button status="create" className="absolute right-0" onClick={() => router.push('/equipment/register')}>
 								+ 장비 추가
 							</Button>
 						</footer>
@@ -237,9 +242,7 @@ export function EquipmentList() {
 			{/* MARK: - 필터링된 결과 없음 */}
 			{!isLoading && !error && equipments.length > 0 && filteredEquipments.length === 0 && (
 				<div className="flex flex-col items-center justify-center py-20">
-					<p className="text-text-description text-16">
-						선택한 카테고리에 해당하는 장비가 없습니다.
-					</p>
+					<p className="text-text-description text-16">선택한 카테고리에 해당하는 장비가 없습니다.</p>
 				</div>
 			)}
 
@@ -270,8 +273,17 @@ export function EquipmentList() {
 										/>
 									) : (
 										<div className="w-full h-full flex items-center justify-center text-gray-300">
-											<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24">
-												<path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/>
+											<svg
+												aria-hidden="true"
+												xmlns="http://www.w3.org/2000/svg"
+												width="64"
+												height="64"
+												viewBox="0 0 24 24"
+											>
+												<path
+													fill="currentColor"
+													d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"
+												/>
 											</svg>
 										</div>
 									)}
@@ -286,13 +298,15 @@ export function EquipmentList() {
 										)}
 
 										{/* 장비 상태 배지 */}
-										<span className={`inline-block px-2 py-1 rounded text-[10px] font-semibold ${
-											equipment.status === '운영중'
-												? 'bg-green-500 text-white'
-												: equipment.status === '점검중'
-												? 'bg-yellow-500 text-white'
-												: 'bg-gray-500 text-white'
-										}`}>
+										<span
+											className={`inline-block px-2 py-1 rounded text-[10px] font-semibold ${
+												equipment.status === '운영중'
+													? 'bg-green-500 text-white'
+													: equipment.status === '점검중'
+														? 'bg-yellow-500 text-white'
+														: 'bg-gray-500 text-white'
+											}`}
+										>
 											{equipment.status}
 										</span>
 									</div>
@@ -303,11 +317,14 @@ export function EquipmentList() {
 									<h3 className="mb-2 line-clamp-2">{equipment.name}</h3>
 									<p className="text-[#979797] text-[14px] mb-1">{equipment.model}</p>
 									<p className="text-[#414141] text-[11px]">{equipment.manufacturer}</p>
+									<p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-[#6B7280]">
+										{equipment.description || equipment.specifications?.technology || '장비 상세 설명을 준비 중입니다.'}
+									</p>
 
 									{/* 카테고리 */}
 									<div className="mt-2">
 										<span className="px-2 py-1 bg-[#F5F5F5] rounded text-[10px]">
-											{equipment.category}
+											{getEquipmentCategoryLabel(equipment.category)}
 										</span>
 									</div>
 
@@ -343,18 +360,10 @@ export function EquipmentList() {
 
 					{/* 페이지네이션 + 장비 추가 버튼 */}
 					<footer className="flex justify-center relative">
-						<Pagination
-							page={page}
-							totalPages={totalPages}
-							onChange={setPage}
-						/>
+						<Pagination page={page} totalPages={totalPages} onChange={setPage} />
 
 						{canEdit() && (
-							<Button
-								status="create"
-								className="absolute right-0"
-								onClick={() => router.push('/equipment/register')}
-							>
+							<Button status="create" className="absolute right-0" onClick={() => router.push('/equipment/register')}>
 								+ 장비 추가
 							</Button>
 						)}

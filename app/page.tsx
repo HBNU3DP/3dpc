@@ -31,7 +31,7 @@ export default function Home() {
 						.sort((a: Notice, b: Notice) => {
 							const dateA = new Date(a.publishedAt || a.createdAt).getTime();
 							const dateB = new Date(b.publishedAt || b.createdAt).getTime();
-							return dateA - dateB;
+							return dateB - dateA;
 						})
 						.slice(0, 3);
 					setNotices(sortedNotices);
@@ -115,16 +115,16 @@ export default function Home() {
 						id="metal-3d"
 						title="PBF"
 						category="PBF"
-						description="금속 소재를 이용한 고정밀 3D프린팅으로 항공우주, 자동차 부품 제작에 활용됩니다."
-						image="/tech/metal-3d.png"
+						description="금속 분말 기반 적층 제조 기술로 고정밀·고품질 부품을 제작합니다. 항공·의료·금형 분야의 복잡 형상 제작에 최적화된 솔루션을 제공합니다."
+						image="/figma/3dp-homepage-update/tech-pbf.png"
 						icon="/tech/icons/metal-3d.svg"
 					/>
 					<FlipCard
 						id="polymer-3d"
 						title="DED"
 						category="DED"
-						description="금속 분말이나 와이어를 실시간으로 녹여 적층하는 기술로, 대형 부품 제작 및 손상된 부품 보수에 탁월합니다."
-						image="/tech/polymer-3d.png"
+						description="레이저 기반 직접 에너지 적층 기술로 대형 부품 제작 및 손상 부품 보수에 활용됩니다. 고기능 금속 적층과 공정 최적화 기술을 제공합니다."
+						image="/figma/3dp-homepage-update/tech-ded.png"
 						icon="/tech/icons/polymer-3d.svg"
 					/>
 					<div className='order-first md:order-none flex flex-col justify-center items-start md:px-4'>
@@ -135,27 +135,27 @@ export default function Home() {
 
 					{/* Row 2 */}
 					<FlipCard
-						id="new-tech"
+						id="plastic-tech"
 						title="PLASTIC"
 						category="PLASTIC"
-						description="고정밀, 고표면 품질의 프로토타입, 시제품 제작"
-						image="/tech/new-tech.png"
+						description="FDM·SLA·SLS 기반의 플라스틱 적층 제조 기술로 시제품 제작부터 기능성 부품 생산까지 지원합니다. 다양한 소재와 고품질 출력 환경을 제공합니다."
+						image="/figma/3dp-homepage-update/tech-sla.png"
 						icon="/tech/icons/new-tech.svg"
 					/>
 					<FlipCard
-						id="new-tech"
-						title="시험/분석"
-						category="시험/분석"
-						description="적층물 특성 정량 평가, 공정·소재·조건 최적화 수행"
-						image="/tech/new-tech.png"
+						id="analysis-tech"
+						title="시험·분석"
+						category="시험·분석"
+						description="적층 제조 부품의 품질 확보를 위한 기계적 특성 평가 및 미세조직 분석을 수행합니다. 인장시험, 경도시험, 치수·결함 분석 데이터를 제공합니다."
+						image="/figma/3dp-homepage-update/tech-analysis.png"
 						icon="/tech/icons/analysis.svg"
 					/>
 					<FlipCard
-						id="new-tech"
-						title="설계/해석"
+						id="design-tech"
+						title="설계·해석"
 						category="설계/해석"
-						description="차세대 3D프린팅 기술 연구개발을 통해 미래 제조업의 혁신을 이끌어갑니다."
-						image="/tech/new-tech.png"
+						description="적층 제조에 최적화된 설계와 공정 해석을 수행합니다. 열변형·잔류응력·유동 해석 기반의 공정 최적화를 지원하며 시제품부터 양산 단계까지 엔지니어링 솔루션을 제공합니다."
+						image="/figma/3dp-homepage-update/tech-design-analysis.png"
 						icon="/tech/icons/design.svg"
 					/>
 				</div>
@@ -286,7 +286,7 @@ export default function Home() {
 						<h1 className='text-36 lg:text-40 xl:text-44 text-semibold text-text-default mb-4'>R&D</h1>
 
 						<div className='flex justify-end items-center mb-6'>
-							<a href='/solution/project' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
+							<a href='/introduce/project' className='flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity'>
 								<p className='font-[400] text-[#9F9F9F] text-[15px]'>전체보기</p>
 								<div className='aspect-square max-w-[18px]'>
 									<svg xmlns="http://www.w3.org/2000/svg" className="w-full" viewBox="0 0 18 18" fill="none">
@@ -329,7 +329,7 @@ export default function Home() {
 									<div
 										key={project.id}
 										className='border border-[#E5E7EB] rounded-lg p-4 cursor-pointer hover:shadow-md transition-shadow'
-										onClick={() => router.push('/solution/project')}
+										onClick={() => router.push(`/introduce/project/${project.id}`)}
 									>
 										<div className='flex items-start gap-3'>
 											<div className='w-full aspect-square max-w-[20px] mt-1'>

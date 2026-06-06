@@ -4,6 +4,7 @@ import { HeroBackground } from '@/widgets/hero-background';
 import Button from '@/shared/ui/button';
 import { cn } from '@/shared/lib/utils';
 import type { Equipment } from '@/types';
+import { normalizeEquipmentCategory } from '@/shared/lib/equipment-category';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -21,61 +22,61 @@ const TECH_DATA: Tech[] = [
 		name: 'PBF',
 		fullName: 'PBF (Powder Bed Fusion)',
 		description:
-			'미세 금속분말을 얇게 도포하고 레이저로 선택적으로 용융·적층하는 정밀 금속 3D프린팅 기술입니다. 높은 정밀도와 우수한 기계적 특성을 확보할 수 있어 정밀 부품 제작에 널리 활용됩니다.',
+			'미세 금속분말을 얇게 도포한 후 고출력 레이저 또는 전자빔을 이용해 선택적으로 용융·적층하는 금속 3D프린팅 기술입니다. 복잡한 형상과 정밀한 내부 구조 구현이 가능하며, 우수한 기계적 특성과 높은 치수 정밀도를 확보할 수 있어 항공·의료·금형·정밀부품 산업에서 폭넓게 활용됩니다.',
 		subDescription: [
 			'미세 형상 및 복잡 구조 제작에 최적화',
 			'우수한 표면 품질 및 기계적 특성 확보',
 			'항공·의료·정밀기기용 소량 생산에 적합',
 		],
-        imageUrl: '/tech/img.png'
+        imageUrl: '/figma/3dp-homepage-update/tech-pbf.png'
 	},
 	{
 		name: 'DED',
 		fullName: 'DED (Directed Energy Deposition)',
 		description:
-			'금속 분말 또는 와이어를 공급하면서 고출력 에너지를 이용해 적층하는 공정입니다. 대형 부품 제작과 보수(Repair)에 효율적이며, 소재 조합(멀티소재) 및 공정 조건 제어가 가능합니다.',
+			'금속 분말 또는 와이어를 노즐을 통해 공급하면서 레이저 등의 열원으로 동시에 용융·적층하는 금속 적층 제조 기술입니다. 대형 부품 제작과 손상 부품 보수에 적합하며, 높은 적층 속도와 소재 활용성을 바탕으로 산업 현장에서 활용되고 있습니다.',
 		subDescription: [
-			'대형/두꺼운 금속 부품 제작 가능',
-			'금속 부품 보수 및 재생에 최적화',
-			'다양한 합금 조합 및 공정 맞춤화 용이',
+			'대형 금속 부품 제작 및 보수 가능',
+			'높은 적층 속도와 생산 효율성 확보',
+			'다양한 금속 소재 적용 가능',
 		],
-        imageUrl: '/tech/DED.jpg'
+        imageUrl: '/figma/3dp-homepage-update/tech-ded.png'
 	},
 	{
 		name: 'PLASTIC',
 		fullName: 'PLASTIC (SLA/FDM)',
 		description:
-			'수지 적층 공법으로 산업용 프로토타입과 시제품을 정교하게 구현하여 아이디어를 현실화합니다.',
+			'열가소성 수지 및 광경화성 수지를 활용한 플라스틱 적층 제조 기술입니다. 시제품 제작부터 기능성 부품 생산까지 다양한 요구에 대응하며, 소재별 공정 특성에 맞춘 고품질 출력 환경을 제공합니다.',
 		subDescription: [
-			'SLA: 고정밀·고표면 품질로 정밀 모델 제작',
-			'FDM: 저비용·다양한 소재 선택 가능',
-			'시제품 및 기능성 부품 제작에 적합',
+			'FDM·SLA·SLS 기반 플라스틱 적층 제조 지원',
+			'시제품부터 기능성 부품 생산까지 대응',
+			'다양한 소재와 고품질 출력 환경 제공',
 		],
-        imageUrl: '/tech/img.png'
+        imageUrl: '/figma/3dp-homepage-update/tech-sla.png'
 	},
 	{
 		name: '시험·분석',
 		fullName: '시험·분석',
 		description:
-			'첨단 장비를 활용한 정밀 측정으로 데이터 기반의 구조 안정성과 제품 완성도를 검증합니다.',
+			'적층 제조 부품의 품질과 신뢰성을 확보하기 위해 기계적 특성 평가와 미세조직 분석을 수행합니다. 인장시험, 경도시험, 밀도 분석, 치수 정밀도 평가 등을 통해 공정 안정성과 출력 품질을 검증합니다.',
 		subDescription: [
-			'미세조직(OM/SEM) 및 조성 분석',
-			'조도 측정 및 결함/기공률 평가',
-			'기계적 특성 평가(경도·인장·피로 등)',
+			'인장·경도·밀도 등 물성 평가 가능',
+			'미세조직 및 결함 분석 지원',
+			'품질 데이터 기반 공정 최적화 수행',
 		],
-        imageUrl: '/tech/img.png'
+        imageUrl: '/figma/3dp-homepage-update/tech-analysis.png'
 	},
 	{
 		name: '설계·해석',
 		fullName: '설계·해석',
 		description:
-			'적층 제조에 특화된 CAD 설계 및 공정/재료 해석을 수행하여 제조 비용 감소와 최적 형상·공정 조건 도출을 목표로 합니다. 시뮬레이션 기반 설계로 실패 비용을 줄입니다.',
+			'적층 제조 공정에 최적화된 설계와 시뮬레이션 해석 기술을 제공합니다. 열변형, 잔류응력, 유동 및 구조 해석을 기반으로 제품 품질 향상과 공정 안정화를 지원합니다.',
 		subDescription: [
-			'경량 구조 및 격자 구조 설계 최적화',
-			'열/잔류응력/변형 예측을 통한 공정 개선',
-			'구성요소별 소재 특성 및 상변화 해석 가능',
+			'적층 제조 특화 설계 최적화 지원',
+			'열변형 및 잔류응력 예측 가능',
+			'공정 효율 및 제품 신뢰성 향상',
 		],
-        imageUrl: '/tech/img.png'
+        imageUrl: '/figma/3dp-homepage-update/tech-design-analysis.png'
 	},
 ];
 
@@ -83,7 +84,7 @@ const EQUIPMENT_CATEGORY_MAP: Record<Tech['name'], Equipment['category']> = {
 	PBF: 'PBF',
 	DED: 'DED',
 	PLASTIC: 'PLASTIC',
-	'시험·분석': '시험평가',
+	'시험·분석': '시험·분석',
 	'설계·해석': '설계/해석',
 };
 
@@ -249,9 +250,10 @@ export default function Tech() {
 		if (!category) {
 			return [];
 		}
+		const selectedCategory = normalizeEquipmentCategory(category);
 
 		return equipments.filter((equipment) => {
-			const matchesCategory = equipment.category === category;
+			const matchesCategory = normalizeEquipmentCategory(equipment.category) === selectedCategory;
 			const isVisible = equipment.publishStatus === 'published';
 
 			return matchesCategory && isVisible;
@@ -315,12 +317,12 @@ export default function Tech() {
 							
 							{/* MARK: 이미지 섹션 */}
 							<section className='flex-1'>
-								<div className='relative aspect-[584/384] min-w-[584px] animate-fade-in-delayed'>
+								<div className='relative aspect-[584/384] w-full min-w-0 md:min-w-[420px] lg:min-w-[584px] animate-fade-in-delayed'>
 									<Image
 										src={selectedTech.imageUrl}
 										alt={selectedTech.fullName}
 										fill
-										className='h-full w-full rounded-[12px]'
+										className='h-full w-full rounded-[12px] object-cover'
 									/>
 								</div>
 							</section>
@@ -357,7 +359,7 @@ export default function Tech() {
 					) : filteredEquipments.length > 0 ? (
 						<div
 							key={selectedTech.name}
-							className='grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4 animate-fade-in'
+					className='grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4 animate-fade-in'
 						>
 							{filteredEquipments.map((equipment, index) => (
 								<EquipmentCard key={equipment.id} equipment={equipment} index={index} />

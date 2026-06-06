@@ -6,6 +6,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { HeroBackground } from '@/widgets/hero-background';
 import Button from '@/shared/ui/button';
 import type { Equipment } from '@/types';
+import { getEquipmentCategoryLabel } from '@/shared/lib/equipment-category';
 
 type BadgeStyle = {
 	bg: string;
@@ -186,7 +187,7 @@ export default function EquipmentDetailPage() {
 								</span>
 							)}
 							<span className={`${BADGE_BASE} bg-[#1E293B] text-white`}>
-								{equipment.category}
+								{getEquipmentCategoryLabel(equipment.category)}
 							</span>
 						</div>
 					</section>

@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { equipmentService } from '@/lib/db-domain'
 import { verifyToken, getTokenFromRequest } from '@/lib/auth-middleware'
+import {
+  EQUIPMENT_CATEGORY_ERROR_MESSAGE,
+  isValidEquipmentCategory,
+  normalizeEquipmentCategory
+} from '@/shared/lib/equipment-category'
 
 // GET: 특정 장비 조회
 export async function GET(
@@ -85,13 +90,13 @@ export async function PUT(
     }
 
     // 카테고리 검증
-    const validCategories = ['PBF', 'DED', 'PLASTIC', '설계/해석', '시험평가']
-    if (!validCategories.includes(data.category)) {
+    if (!isValidEquipmentCategory(data.category)) {
       return NextResponse.json(
-        { error: `Invalid category. Must be one of: ${validCategories.join(', ')}` },
+        { error: EQUIPMENT_CATEGORY_ERROR_MESSAGE },
         { status: 400 }
       )
     }
+    data.category = normalizeEquipmentCategory(data.category)
 
     const updated = await equipmentService.update(id, data)
 
@@ -167,4 +172,3 @@ export async function DELETE(
     )
   }
 }
-

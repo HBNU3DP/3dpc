@@ -75,7 +75,7 @@ export default function NotFound() {
 						찾으시는 정보가 있으신가요?
 					</p>
 					<div className="flex flex-wrap gap-3 justify-center">
-						<Link href="/news/notice" className="text-[#039CB9] text-14 hover:underline">
+						<Link href="/news" className="text-[#039CB9] text-14 hover:underline">
 							공지사항
 						</Link>
 						<span className="text-[#E5E7EB]">|</span>
