@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import { useRef, useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { HeroBackground } from "@/widgets/hero-background";
@@ -348,7 +349,7 @@ export default function MemberEditPage() {
                                             alt="Preview" 
                                             fill 
                                             className="object-cover rounded-[5px]" 
-                                            unoptimized={previewImage.includes('amazonaws.com')}
+                                            unoptimized={isStorageUrl(previewImage)}
                                         />
                                     </div>
                                     <div>
@@ -403,7 +404,7 @@ export default function MemberEditPage() {
                                             alt={currentMemberForPreview.name || 'Name'}
                                             fill
                                             className="object-cover"
-                                            unoptimized={currentMemberForPreview.imageUrl?.includes('amazonaws.com')}
+                                            unoptimized={isStorageUrl(currentMemberForPreview.imageUrl)}
                                         />
                                     </div>
                                 </div>

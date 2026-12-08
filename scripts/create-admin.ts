@@ -1,60 +1,44 @@
 import { config } from 'dotenv'
 config({ path: '.env.local' })
 
-import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb'
 import bcrypt from 'bcryptjs'
 import { v4 as uuidv4 } from 'uuid'
+import { getSupabase } from '../lib/supabase'
+import { toUserRow } from '../lib/db-rows'
 
-// DynamoDB 클라이언트 설정
-const dynamoClient = new DynamoDBClient({
-  region: process.env.AWS_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
-  },
-})
-
-const dynamoDb = DynamoDBDocumentClient.from(dynamoClient)
-
-const TABLES = {
-  USERS: 'Users',
-  POSTS: 'Posts',
-  CONFIG: 'Config',
-} as const
+const ADMIN_EMAIL = 'admin@3dpc.com'
 
 async function createSuperAdmin() {
-  const adminUser = {
+  const now = new Date().toISOString()
+  const row = toUserRow({
     userId: uuidv4(),
-    email: 'admin@3dpc.com',
+    email: ADMIN_EMAIL,
     password: await bcrypt.hash('admin123!', 12),
     name: 'Super Admin',
     role: 'admin',
     isActive: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
+    createdAt: now,
+    updatedAt: now,
+  })
+
+  // 이미 있으면(user_id 또는 email 충돌) 덮어쓰지 않는다.
+  const { data, error } = await getSupabase()
+    .from('users')
+    .upsert(row, { onConflict: 'email', ignoreDuplicates: true })
+    .select('user_id')
+  if (error) throw new Error(`관리자 생성 오류: ${error.message}`)
+
+  if (!data?.length) {
+    console.log('관리자 계정이 이미 존재합니다')
+    return
   }
-
-  try {
-    await dynamoDb.send(new PutCommand({
-      TableName: TABLES.USERS,
-      Item: adminUser,
-      ConditionExpression: 'attribute_not_exists(userId)'
-    }))
-
-    console.log('최고 관리자 계정 생성이 완료되었습니다')
-    console.log('이메일: admin@3dpc.com')
-    console.log('비밀번호: admin123!')
-    console.log('첫 로그인 후 비밀번호를 변경해주세요')
-
-  } catch (error: any) {
-    if (error.name === 'ConditionalCheckFailedException') {
-      console.log('관리자 계정이 이미 존재합니다')
-    } else {
-      console.error('관리자 생성 오류:', error)
-    }
-  }
+  console.log('최고 관리자 계정 생성이 완료되었습니다')
+  console.log(`이메일: ${ADMIN_EMAIL}`)
+  console.log('비밀번호: admin123!')
+  console.log('첫 로그인 후 비밀번호를 변경해주세요')
 }
 
-// 실행
-createSuperAdmin()
+createSuperAdmin().catch((e) => {
+  console.error(e)
+  process.exit(1)
+})

@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -210,7 +211,7 @@ export function ApplicationCards() {
 								className="rounded object-cover"
 								sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 								priority={false}
-								unoptimized={item.imageUrl.includes('s3.amazonaws.com')}
+								unoptimized={isStorageUrl(item.imageUrl)}
 							/>
 							{/* 배지들 */}
 							<div className="absolute top-2 right-2 flex gap-1">

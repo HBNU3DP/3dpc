@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -45,6 +46,11 @@ AGENTS.md
 GEMINI.md
 CLAUDE.md
 
+# DynamoDB 이관 백업
+/migration-backup/
+
 # etc
 /dummy
 *.py
+# supabase cli
+supabase/.temp/

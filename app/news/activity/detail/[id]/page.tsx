@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { HeroBackground } from '@/widgets/hero-background';
@@ -182,7 +183,7 @@ export default function ActivityDetailPage() {
 								fill
 								className="object-contain"
 								sizes="(max-width: 768px) 100vw, 896px"
-								unoptimized={allImages[currentSlide]?.includes('s3.amazonaws.com')}
+								unoptimized={isStorageUrl(allImages[currentSlide])}
 							/>
 
 							{/* 이전/다음 버튼 (이미지가 2개 이상일 때만) */}
@@ -244,7 +245,7 @@ export default function ActivityDetailPage() {
 											fill
 											className="object-cover"
 											sizes="80px"
-											unoptimized={img?.includes('s3.amazonaws.com')}
+											unoptimized={isStorageUrl(img)}
 										/>
 									</button>
 								))}

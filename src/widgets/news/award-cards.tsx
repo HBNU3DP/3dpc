@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -225,7 +226,7 @@ export function AwardCards() {
 												className="object-cover"
 												sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 												priority={false}
-												unoptimized={imageUrl ? imageUrl.includes('s3.amazonaws.com') : false}
+												unoptimized={imageUrl ? isStorageUrl(imageUrl) : false}
 											/>
 
 											{/* 상태 뱃지 */}
