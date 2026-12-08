@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title">
+  <title id="title">연구소 조직도: 센터장, 연구원, 학생연구원, PBF팀, DED팀, PLASTIC팀</title>
+  <path d="M320 62v132M290 108h60M105 222v-28h430v28M320 194v28" fill="none" stroke="#16717b" stroke-width="3"/>
+  <g fill="#16717b">
+    <rect x="245" y="18" width="150" height="44" rx="7"/>
+    <rect x="20" y="222" width="170" height="48" rx="7"/>
+    <rect x="235" y="222" width="170" height="48" rx="7"/>
+    <rect x="450" y="222" width="170" height="48" rx="7"/>
+  </g>
+  <g fill="#fff" stroke="#16717b" stroke-width="2">
+    <rect x="138" y="86" width="152" height="44" rx="7"/>
+    <rect x="350" y="86" width="152" height="44" rx="7"/>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#fff">
+    <text x="320" y="40">센터장</text>
+    <text x="105" y="246">PBF팀</text>
+    <text x="320" y="246">DED팀</text>
+    <text x="535" y="246">PLASTIC팀</text>
+    <text x="214" y="108" fill="#153d43">연구원</text>
+    <text x="426" y="108" fill="#153d43">학생연구원</text>
+  </g>
+</svg>
