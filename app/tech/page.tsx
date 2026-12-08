@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import { HeroBackground } from '@/widgets/hero-background';
 import Button from '@/shared/ui/button';
 import { cn } from '@/shared/lib/utils';
@@ -161,7 +162,7 @@ function EquipmentCard({ equipment, index }: { equipment: Equipment; index: numb
 					fill
 					sizes='(min-width: 1536px) 320px, (min-width: 1280px) 28vw, (min-width: 1024px) 32vw, (min-width: 768px) 44vw, 90vw'
 					className='object-contain'
-					unoptimized={equipment.imageUrl?.includes('amazonaws.com')}
+					unoptimized={isStorageUrl(equipment.imageUrl)}
 				/>
 			</div>
 			<div className='flex flex-col gap-2'>

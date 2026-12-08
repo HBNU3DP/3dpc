@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import type { Activity } from '@/types';
@@ -108,7 +109,7 @@ export function ActivityCard({ direction, speed = 300 }: ActivityCardProps) {
                                         fill
                                         alt={data.title}
                                         className='rounded object-cover object-center'
-                                        unoptimized={data.mainImageUrl.includes('s3.amazonaws.com')}
+                                        unoptimized={isStorageUrl(data.mainImageUrl)}
                                     />
                                 </div>
 

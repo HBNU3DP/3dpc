@@ -1,163 +1,91 @@
-import { dynamoDb, TABLES } from './aws'
-import {
-  PutCommand,
-  GetCommand,
-  UpdateCommand,
-  DeleteCommand,
-  ScanCommand,
-  QueryCommand
-} from '@aws-sdk/lib-dynamodb'
-import { ReturnValue } from '@aws-sdk/client-dynamodb'
+import { v4 as uuidv4 } from 'uuid'
+import { getSupabase } from './supabase'
+import { toUserRow, toConfigRow } from './db-rows'
+import { dbError, getPostById, listPosts, putPost, mergePost, deletePost } from './db-store'
 
 export const userService = {
   async create(userData: any) {
-    const params = {
-      TableName: TABLES.USERS,
-      Item: {
-        ...userData,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      },
-    }
-    return await dynamoDb.send(new PutCommand(params))
+    const now = new Date().toISOString()
+    const row = toUserRow({ ...userData, createdAt: now, updatedAt: now })
+    const { error } = await getSupabase().from('users').upsert(row, { onConflict: 'user_id' })
+    if (error) dbError(`users create ${row.user_id}`, error)
   },
 
   async getByEmail(email: string) {
-    const params = {
-      TableName: TABLES.USERS,
-      FilterExpression: 'email = :email',
-      ExpressionAttributeValues: {
-        ':email': email,
-      },
-    }
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items?.[0]
+    const { data, error } = await getSupabase().from('users').select('data').eq('email', email).limit(1)
+    if (error) dbError(`users getByEmail ${email}`, error)
+    return data?.[0]?.data as any
   },
 
   async getById(userId: string) {
-    const params = {
-      TableName: TABLES.USERS,
-      Key: { userId },
-    }
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item
+    const { data, error } = await getSupabase().from('users').select('data').eq('user_id', userId).maybeSingle()
+    if (error) dbError(`users getById ${userId}`, error)
+    return data?.data as any
   },
 
   async getAll() {
-    const params = {
-      TableName: TABLES.USERS,
-    }
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items
+    const { data, error } = await getSupabase().from('users').select('data')
+    if (error) dbError('users getAll', error)
+    return (data ?? []).map((r) => r.data) as any[]
   },
 }
 
 export const postService = {
   async create(postData: any) {
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: {
-        ...postData,
-        postId: postData.postId || require('uuid').v4(),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        viewCount: 0,
-      },
-    }
-    return await dynamoDb.send(new PutCommand(params))
+    const now = new Date().toISOString()
+    return putPost({
+      ...postData,
+      postId: postData.postId || uuidv4(),
+      createdAt: now,
+      updatedAt: now,
+      viewCount: 0,
+    })
   },
 
   async getById(postId: string) {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId },
-    }
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item
+    return (await getPostById(postId)) ?? undefined
   },
 
   async getByCategory(category: string, status: string = 'published') {
-    const params = {
-      TableName: TABLES.POSTS,
-      IndexName: 'CategoryIndex',
-      KeyConditionExpression: 'category = :category AND status = :status',
-      ExpressionAttributeValues: {
-        ':category': category,
-        ':status': status,
-      },
-      ScanIndexForward: false,
-    }
-    const result = await dynamoDb.send(new QueryCommand(params))
-    return result.Items
+    return listPosts({ fields: { category, status } })
   },
 
   async getAll() {
-    const params = {
-      TableName: TABLES.POSTS,
-    }
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items
+    return listPosts({})
   },
 
+  // 기존: title/content/status/updatedAt 만 SET (ALL_NEW 반환)
   async update(postId: string, updateData: any) {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId },
-      UpdateExpression: 'set #title = :title, #content = :content, #status = :status, #updatedAt = :updatedAt',
-      ExpressionAttributeNames: {
-        '#title': 'title',
-        '#content': 'content',
-        '#status': 'status',
-        '#updatedAt': 'updatedAt',
-      },
-      ExpressionAttributeValues: {
-        ':title': updateData.title,
-        ':content': updateData.content,
-        ':status': updateData.status,
-        ':updatedAt': new Date().toISOString(),
-      },
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-    return await dynamoDb.send(new UpdateCommand(params))
+    const { title, content, status } = updateData
+    return mergePost(postId, { title, content, status }, { exclude: [], label: 'Post' })
   },
 
   async delete(postId: string) {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId },
-    }
-    return await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(postId)
   },
 }
 
 export const configService = {
   async set(key: string, value: string, description?: string) {
-    const params = {
-      TableName: TABLES.CONFIG,
-      Item: {
-        configKey: key,
-        configValue: value,
-        description: description || '',
-        updatedAt: new Date().toISOString(),
-      },
-    }
-    return await dynamoDb.send(new PutCommand(params))
+    const row = toConfigRow({
+      configKey: key,
+      configValue: value,
+      description: description || '',
+      updatedAt: new Date().toISOString(),
+    })
+    const { error } = await getSupabase().from('config').upsert(row, { onConflict: 'config_key' })
+    if (error) dbError(`config set ${key}`, error)
   },
 
   async get(key: string) {
-    const params = {
-      TableName: TABLES.CONFIG,
-      Key: { configKey: key },
-    }
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item
+    const { data, error } = await getSupabase().from('config').select('data').eq('config_key', key).maybeSingle()
+    if (error) dbError(`config get ${key}`, error)
+    return data?.data as any
   },
 
   async getAll() {
-    const params = {
-      TableName: TABLES.CONFIG,
-    }
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items
+    const { data, error } = await getSupabase().from('config').select('data')
+    if (error) dbError('config getAll', error)
+    return (data ?? []).map((r) => r.data) as any[]
   },
 }

@@ -1,13 +1,4 @@
-import { dynamoDb, TABLES } from './aws'
-import {
-  PutCommand,
-  GetCommand,
-  UpdateCommand,
-  DeleteCommand,
-  ScanCommand,
-  QueryCommand
-} from '@aws-sdk/lib-dynamodb'
-import { ReturnValue } from '@aws-sdk/client-dynamodb'
+import { v4 as uuidv4 } from 'uuid'
 import type {
   Notice,
   Education,
@@ -20,10 +11,18 @@ import type {
   Award,
   Member,
   Post,
-  PaginationParams,
-  PaginatedResponse
 } from '@/types'
 import { normalizeEquipmentCategory } from '@/shared/lib/equipment-category'
+import {
+  getPostById,
+  listPosts,
+  putPost,
+  mergePost,
+  deletePost,
+  incrementViewCount,
+} from './db-store'
+
+// Posts 단일 테이블(type 판별자) 위의 도메인 서비스. 저장소는 Supabase posts 테이블(data jsonb).
 
 function createBaseFields(
   type: string,
@@ -31,7 +30,7 @@ function createBaseFields(
   authorId: string
 ) {
   const now = new Date().toISOString()
-  const id = data.id || require('uuid').v4();
+  const id = data.id || uuidv4()
   return {
     id,
     postId: id,
@@ -49,6 +48,22 @@ function createBaseFields(
   }
 }
 
+// type 까지 일치하는 항목만 반환 (education/member 의 기존 getById 동작)
+async function getTypedById<T>(id: string, type: string): Promise<T | null> {
+  const item = await getPostById<any>(id)
+  return item && item.type === type ? (item as T) : null
+}
+
+// Put 방식 update 공통: 기존 항목 + data 를 병합하고 보존 필드를 덮어쓴 뒤 전체 저장
+async function putMerged<T>(existing: any, data: any, overrides: Record<string, any>): Promise<T> {
+  return (await putPost({
+    ...existing,
+    ...data,
+    ...overrides,
+    updatedAt: new Date().toISOString(),
+  })) as T
+}
+
 export const noticeService = {
   async create(data: Partial<Notice>, authorId: string): Promise<Notice> {
     const baseFields = createBaseFields('notice', data, authorId)
@@ -60,138 +75,44 @@ export const noticeService = {
       attachments: data.attachments || [],
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: notice,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(notice)
     return notice as Notice
   },
 
   async getByCategory(category?: string, publishStatus: string = 'published'): Promise<Notice[]> {
-    const params: any = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'notice',
-        ':publishStatus': publishStatus
-      }
-    }
-
-    if (category) {
-      params.FilterExpression += ' AND category = :category'
-      params.ExpressionAttributeValues[':category'] = category
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Notice[]
+    return listPosts<Notice>({
+      type: 'notice',
+      publishStatus,
+      fields: category ? { category } : undefined,
+    })
   },
 
   async getPinned(): Promise<Notice[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'notice',
-        ':publishStatus': 'published'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Notice[]
+    return listPosts<Notice>({ type: 'notice', publishStatus: 'published' })
   },
 
   // 모든 공지사항 조회 (상태 필터링 없음)
   async getAllNotices(): Promise<Notice[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'notice'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Notice[]) || []
+    return listPosts<Notice>({ type: 'notice' })
   },
 
   // ID로 공지사항 조회
   async getById(id: string): Promise<Notice | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Notice || null
+    return getPostById<Notice>(id)
   },
 
   // 공지사항 수정
   async update(id: string, data: Partial<Notice>): Promise<Notice> {
-    const updateExpressions = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (key === 'id' || key === 'type') return
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
-    })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Notice
+    return mergePost<Notice>(id, data, { exclude: ['id', 'type'], label: 'Notice' })
   },
 
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   },
 
   // 조회수 증가
   async incrementViewCount(id: string): Promise<Notice> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: 'SET viewCount = if_not_exists(viewCount, :zero) + :inc',
-      ExpressionAttributeValues: {
-        ':inc': 1,
-        ':zero': 0
-      },
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Notice
+    return incrementViewCount<Notice>(id)
   }
 }
 
@@ -213,89 +134,28 @@ export const educationService = {
       publishDate: data.publishDate,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: education,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(education)
     return education as Education
   },
 
   // 교육 목록 조회
   async getAll(status: string = 'published'): Promise<Education[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :status',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'education',
-        ':status': status
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Education[]
+    return listPosts<Education>({ type: 'education', publishStatus: status })
   },
 
   // 모든 교육 조회 (상태 필터링 없음)
   async getAllEducations(): Promise<Education[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'education'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Education[]) || []
+    return listPosts<Education>({ type: 'education' })
   },
 
   // 추천 교육 조회 (deprecated - 더 이상 사용하지 않음)
   async getFeatured(): Promise<Education[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :status',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'education',
-        ':status': 'published'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Education[]
+    return listPosts<Education>({ type: 'education', publishStatus: 'published' })
   },
 
   // ID로 교육 조회
   async getById(id: string): Promise<Education | null> {
-    try {
-      const params = {
-        TableName: TABLES.POSTS,
-        Key: { postId: id }
-      }
-
-      const result = await dynamoDb.send(new GetCommand(params))
-
-      if (result.Item && result.Item.type === 'education') {
-        return result.Item as Education
-      }
-
-      return null
-    } catch (error) {
-      console.error('Education getById error:', error)
-      return null
-    }
+    return getTypedById<Education>(id, 'education')
   },
 
   // 교육 수정
@@ -305,33 +165,17 @@ export const educationService = {
       throw new Error('Education not found')
     }
 
-    const updated = {
-      ...existing,
-      ...data,
+    return putMerged<Education>(existing, data, {
       postId: id, // POSTS 테이블 Primary Key 보존
       id: existing.id, // ID는 변경 불가
-      type: 'education' as const,
+      type: 'education',
       createdAt: existing.createdAt, // 생성일은 변경 불가
-      updatedAt: new Date().toISOString()
-    }
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: updated
-    }
-
-    await dynamoDb.send(new PutCommand(params))
-    return updated as Education
+    })
   },
 
   // 교육 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }
 
@@ -339,7 +183,7 @@ export const educationService = {
 export const memberService = {
   async create(data: Partial<Member>): Promise<Member> {
     const now = new Date().toISOString()
-    const id = data.id || require('uuid').v4()
+    const id = data.id || uuidv4()
     const member = {
       postId: id,
       id,
@@ -354,42 +198,16 @@ export const memberService = {
       updatedAt: now,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: member,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(member)
     return member as Member
   },
 
   async getAll(): Promise<Member[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'member'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Member[]) || []
+    return listPosts<Member>({ type: 'member' })
   },
 
   async getById(id: string): Promise<Member | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    if (result.Item && result.Item.type === 'member') {
-      return result.Item as Member
-    }
-    return null
+    return getTypedById<Member>(id, 'member')
   },
 
   async update(id: string, data: Partial<Member>): Promise<Member> {
@@ -398,31 +216,16 @@ export const memberService = {
       throw new Error('Member not found')
     }
 
-    const updated = {
-      ...existing,
-      ...data,
+    return putMerged<Member>(existing, data, {
       postId: id,
       id: existing.id,
-      type: 'member' as const,
+      type: 'member',
       createdAt: existing.createdAt,
-      updatedAt: new Date().toISOString()
-    }
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: updated
-    }
-
-    await dynamoDb.send(new PutCommand(params))
-    return updated as Member
+    })
   },
 
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }
 
@@ -441,49 +244,18 @@ export const applicationService = {
       imageUrl: data.imageUrl || '',
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: application,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(application)
     return application as Application
   },
 
   // 공개 게시물만 조회 (비로그인 사용자용)
   async getAll(): Promise<Application[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'application',
-        ':publishStatus': 'published'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Application[]
+    return listPosts<Application>({ type: 'application', publishStatus: 'published' })
   },
 
   // 로그인 사용자용 조회 (본인 draft + 공개 게시물 + 비공개 게시물은 관리자만)
   async getAllForUser(userId: string, isAdmin: boolean): Promise<Application[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'application'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    const items = result.Items as Application[]
+    const items = await listPosts<Application>({ type: 'application' })
 
     // 필터링: 본인 draft + 공개 게시물 + (관리자면 비공개 게시물)
     return items.filter(item => {
@@ -505,13 +277,7 @@ export const applicationService = {
 
   // ID로 사례 조회
   async getById(id: string): Promise<Application | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Application || null
+    return getPostById<Application>(id)
   },
 
   // 사례 수정
@@ -521,126 +287,83 @@ export const applicationService = {
       throw new Error('Application not found')
     }
 
-    const updated = {
-      ...existing,
-      ...data,
+    return putMerged<Application>(existing, data, {
       id: existing.id, // ID는 변경 불가
-      type: 'application' as const,
+      type: 'application',
       authorId: existing.authorId, // 작성자는 변경 불가
       createdAt: existing.createdAt, // 생성일은 변경 불가
-      updatedAt: new Date().toISOString()
-    }
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: updated
-    }
-
-    await dynamoDb.send(new PutCommand(params))
-    return updated as Application
+    })
   },
 
   // 사례 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
+}
+
+// 기존 데이터 호환성 처리
+function normalizeEquipment(rawItem: any): Equipment {
+  const equipment = { ...rawItem } as Equipment
+
+  // postId가 없으면 id로 설정
+  if (!equipment.postId && equipment.id) {
+    equipment.postId = equipment.id
+  }
+
+  // 기존 데이터: status 필드가 'published' 또는 'draft'이면 publishStatus로 이동
+  if (rawItem.status === 'published' || rawItem.status === 'draft') {
+    equipment.publishStatus = rawItem.status
+    equipment.status = '운영중' // 기본값으로 설정
+  }
+
+  // publishStatus가 없으면 기본값 설정
+  if (!equipment.publishStatus) {
+    equipment.publishStatus = 'published'
+  }
+
+  equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
+
+  return equipment
 }
 
 // 4. 장비 관리
 export const equipmentService = {
   // 장비 생성
   async create(data: Partial<Equipment>): Promise<Equipment> {
-    try {
-      const now = new Date().toISOString()
-      const id = data.id || require('uuid').v4()
-      const equipment = {
-        postId: id, // POSTS 테이블의 Primary Key
-        id,
-        type: 'equipment' as const,
-        name: data.name || '',
-        model: data.model || '',
-        manufacturer: data.manufacturer || '',
-        description: data.description,
-        category: normalizeEquipmentCategory(data.category) || 'PBF',
-        specifications: data.specifications || {
-          technology: '',
-          size: '',
-          layerThickness: '',
-          material: ''
-        },
-        purchaseYear: data.purchaseYear || new Date().getFullYear(),
-        status: data.status || '운영중',
-        publishStatus: data.publishStatus || 'draft',
-        notes: data.notes,
-        imageUrl: data.imageUrl || '',
-        createdAt: now,
-        updatedAt: now,
-      }
-
-      console.log('Equipment to save:', JSON.stringify(equipment, null, 2))
-
-      const params = {
-        TableName: TABLES.POSTS,
-        Item: equipment,
-      }
-
-      console.log('DynamoDB params:', JSON.stringify(params, null, 2))
-
-      await dynamoDb.send(new PutCommand(params))
-      console.log('Equipment saved successfully')
-      return equipment as Equipment
-    } catch (error) {
-      console.error('Equipment create error:', error)
-      throw error
+    const now = new Date().toISOString()
+    const id = data.id || uuidv4()
+    const equipment = {
+      postId: id, // POSTS 테이블의 Primary Key
+      id,
+      type: 'equipment' as const,
+      name: data.name || '',
+      model: data.model || '',
+      manufacturer: data.manufacturer || '',
+      description: data.description,
+      category: normalizeEquipmentCategory(data.category) || 'PBF',
+      specifications: data.specifications || {
+        technology: '',
+        size: '',
+        layerThickness: '',
+        material: ''
+      },
+      purchaseYear: data.purchaseYear || new Date().getFullYear(),
+      status: data.status || '운영중',
+      publishStatus: data.publishStatus || 'draft',
+      notes: data.notes,
+      imageUrl: data.imageUrl || '',
+      createdAt: now,
+      updatedAt: now,
     }
+
+    await putPost(equipment)
+    return equipment as Equipment
   },
 
   // 장비 목록 조회
   async getAll(): Promise<Equipment[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'equipment'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    const items = result.Items || []
-
-    // 기존 데이터 호환성 처리
-    return items.map(item => {
-      const rawItem = item as any
-      const equipment = { ...rawItem } as Equipment
-
-      // postId가 없으면 id로 설정
-      if (!equipment.postId && equipment.id) {
-        equipment.postId = equipment.id
-      }
-
-      // 기존 데이터: status 필드가 'published' 또는 'draft'이면 publishStatus로 이동
-      if (rawItem.status === 'published' || rawItem.status === 'draft') {
-        equipment.publishStatus = rawItem.status
-        equipment.status = '운영중' // 기본값으로 설정
-      }
-
-      // publishStatus가 없으면 기본값 설정
-      if (!equipment.publishStatus) {
-        equipment.publishStatus = 'published'
-      }
-
-      equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
-
-      return equipment
-    })
+    const items = await listPosts<any>({ type: 'equipment' })
+    return items.map(normalizeEquipment)
   },
 
   // 카테고리별 장비 조회
@@ -654,90 +377,14 @@ export const equipmentService = {
       )
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #category = :category',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#category': 'category'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'equipment',
-        ':category': category
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    const items = result.Items || []
-
-    // 기존 데이터 호환성 처리
-    return items.map(item => {
-      const rawItem = item as any
-      const equipment = { ...rawItem } as Equipment
-
-      // postId가 없으면 id로 설정
-      if (!equipment.postId && equipment.id) {
-        equipment.postId = equipment.id
-      }
-
-      // 기존 데이터: status 필드가 'published' 또는 'draft'이면 publishStatus로 이동
-      if (rawItem.status === 'published' || rawItem.status === 'draft') {
-        equipment.publishStatus = rawItem.status
-        equipment.status = '운영중' // 기본값으로 설정
-      }
-
-      // publishStatus가 없으면 기본값 설정
-      if (!equipment.publishStatus) {
-        equipment.publishStatus = 'published'
-      }
-
-      equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
-
-      return equipment
-    })
+    const items = await listPosts<any>({ type: 'equipment', fields: { category } })
+    return items.map(normalizeEquipment)
   },
 
   // ID로 장비 조회
   async getById(id: string): Promise<Equipment | null> {
-    try {
-      // 먼저 postId로 조회 시도
-      const params = {
-        TableName: TABLES.POSTS,
-        Key: { postId: id }
-      }
-
-      const result = await dynamoDb.send(new GetCommand(params))
-
-      if (result.Item) {
-        const rawItem = result.Item as any
-        const equipment = { ...rawItem } as Equipment
-
-        // postId가 없으면 추가
-        if (!equipment.postId && equipment.id) {
-          equipment.postId = equipment.id
-        }
-
-        // 기존 데이터: status 필드가 'published' 또는 'draft'이면 publishStatus로 이동
-        if (rawItem.status === 'published' || rawItem.status === 'draft') {
-          equipment.publishStatus = rawItem.status
-          equipment.status = '운영중' // 기본값으로 설정
-        }
-
-        // publishStatus가 없으면 기본값 설정
-        if (!equipment.publishStatus) {
-          equipment.publishStatus = 'published'
-        }
-
-        equipment.category = normalizeEquipmentCategory(equipment.category) || equipment.category
-
-        return equipment
-      }
-
-      return null
-    } catch (error) {
-      console.error('Equipment getById error:', error)
-      return null
-    }
+    const item = await getPostById<any>(id)
+    return item ? normalizeEquipment(item) : null
   },
 
   // 장비 수정
@@ -747,35 +394,19 @@ export const equipmentService = {
       throw new Error('Equipment not found')
     }
 
-    const updated = {
-      ...existing,
-      ...data,
+    return putMerged<Equipment>(existing, data, {
       category: normalizeEquipmentCategory(data.category) || existing.category,
       postId: id, // POSTS 테이블 Primary Key 보존
       id: existing.id, // ID는 변경 불가
-      type: 'equipment' as const,
+      type: 'equipment',
       publishStatus: data.publishStatus || existing.publishStatus || 'draft',
       createdAt: existing.createdAt, // 생성일은 변경 불가
-      updatedAt: new Date().toISOString()
-    }
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: updated
-    }
-
-    await dynamoDb.send(new PutCommand(params))
-    return updated as Equipment
+    })
   },
 
   // 장비 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   },
 
   // 장비 통계 계산 (published 상태만 카운트)
@@ -822,249 +453,93 @@ export const pressService = {
       scheduledPublishDate: data.scheduledPublishDate,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: press,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(press)
     return press as Press
   },
 
   // 언론보도 목록 조회
   async getAll(publishStatus: string = 'published'): Promise<Press[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'press',
-        ':publishStatus': publishStatus
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Press[]
+    return listPosts<Press>({ type: 'press', publishStatus })
   },
 
   // 언론사별 보도 조회
   async getByMedia(mediaName: string): Promise<Press[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus AND mediaName = :mediaName',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'press',
-        ':publishStatus': 'published',
-        ':mediaName': mediaName
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Press[]
+    return listPosts<Press>({ type: 'press', publishStatus: 'published', fields: { mediaName } })
   },
 
   // 모든 언론보도 조회 (상태 필터링 없음)
   async getAllPress(): Promise<Press[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'press'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Press[]) || []
+    return listPosts<Press>({ type: 'press' })
   },
 
   // ID로 언론보도 조회
   async getById(id: string): Promise<Press | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Press || null
+    return getPostById<Press>(id)
   },
 
   // 언론보도 수정
   async update(id: string, data: Partial<Press>): Promise<Press> {
-    const updateExpressions = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (key === 'id' || key === 'type') return
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
-    })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Press
+    return mergePost<Press>(id, data, { exclude: ['id', 'type'], label: 'Press' })
   },
 
   // 언론보도 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }
 
 // 6. 연구실 활동 관리
 export const activityService = {
-	// 활동 생성
-	async create(data: Partial<Activity>, authorId: string): Promise<Activity> {
-		const now = new Date().toISOString()
-		const id = data.id || require('uuid').v4()
+  // 활동 생성
+  async create(data: Partial<Activity>, authorId: string): Promise<Activity> {
+    const now = new Date().toISOString()
+    const id = data.id || uuidv4()
 
-		const activity: Activity = {
-			postId: id,
-			id,
-			type: 'activity',
-			title: data.title!,
-			content: data.content || '',
-			author: data.author!,
-			authorId,
-			activityDate: data.activityDate!,
-			location: data.location!,
-			mainImageUrl: data.mainImageUrl!,
-			additionalImages: data.additionalImages || [],
-			publishStatus: data.publishStatus || 'published',
+    const activity: Activity = {
+      postId: id,
+      id,
+      type: 'activity',
+      title: data.title!,
+      content: data.content || '',
+      author: data.author!,
+      authorId,
+      activityDate: data.activityDate!,
+      location: data.location!,
+      mainImageUrl: data.mainImageUrl!,
+      additionalImages: data.additionalImages || [],
+      publishStatus: data.publishStatus || 'published',
       createdAt: now,
       updatedAt: now,
       publishedAt: data.publishStatus === 'published' ? now : undefined,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: activity,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(activity)
     return activity
   },
 
   // 모든 활동 조회 (상태 필터링 없음)
   async getAllActivities(): Promise<Activity[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'activity'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Activity[]) || []
+    return listPosts<Activity>({ type: 'activity' })
   },
 
   // 활동 목록 조회 (게시 상태별)
   async getAll(publishStatus: string = 'published'): Promise<Activity[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'activity',
-        ':publishStatus': publishStatus
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Activity[]) || []
+    return listPosts<Activity>({ type: 'activity', publishStatus })
   },
 
   // ID로 활동 조회
   async getById(id: string): Promise<Activity | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Activity || null
+    return getPostById<Activity>(id)
   },
 
   // 활동 수정
   async update(id: string, data: Partial<Activity>): Promise<Activity> {
-    const current = await this.getById(id)
-    if (!current) {
-      throw new Error('Activity not found')
-    }
-
-    const updateExpressions = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (key === 'id' || key === 'postId' || key === 'type') return
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
-    })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Activity
+    return mergePost<Activity>(id, data, { exclude: ['id', 'type'], label: 'Activity' })
   },
 
   // 활동 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }
 
@@ -1092,141 +567,50 @@ export const researchService = {
       fileUrl: data.fileUrl,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: research,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(research)
     return research as ResearchMaterial
   },
 
   // 연구자료 목록 조회
   async getAll(publishStatus: string = 'published'): Promise<ResearchMaterial[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'research',
-        ':publishStatus': publishStatus
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as ResearchMaterial[]
+    return listPosts<ResearchMaterial>({ type: 'research', publishStatus })
   },
 
   // 자료 유형별 조회
   async getByType(materialType: string): Promise<ResearchMaterial[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus AND materialType = :materialType',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'research',
-        ':publishStatus': 'published',
-        ':materialType': materialType
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as ResearchMaterial[]
+    return listPosts<ResearchMaterial>({
+      type: 'research',
+      publishStatus: 'published',
+      fields: { materialType },
+    })
   },
 
-  // 연구 분야별 조회
+  // 연구 분야별 조회 (기존 조건 그대로: data.status = 'published')
   async getByField(researchField: string): Promise<ResearchMaterial[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #status = :status AND researchField = :field',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#status': 'status'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'research',
-        ':status': 'published',
-        ':field': researchField
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as ResearchMaterial[]
+    return listPosts<ResearchMaterial>({
+      type: 'research',
+      fields: { status: 'published', researchField },
+    })
   },
 
   // 모든 연구자료 조회 (상태 필터링 없음)
   async getAllResearch(): Promise<ResearchMaterial[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'research'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as ResearchMaterial[]) || []
+    return listPosts<ResearchMaterial>({ type: 'research' })
   },
 
   // ID로 연구자료 조회
   async getById(id: string): Promise<ResearchMaterial | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as ResearchMaterial || null
+    return getPostById<ResearchMaterial>(id)
   },
 
   // 연구자료 수정
   async update(id: string, data: Partial<ResearchMaterial>): Promise<ResearchMaterial> {
-    const updateExpressions = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (key === 'id' || key === 'type') return
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
-    })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as ResearchMaterial
+    return mergePost<ResearchMaterial>(id, data, { exclude: ['id', 'type'], label: 'Research' })
   },
 
   // 연구자료 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }
 
@@ -1235,7 +619,7 @@ export const projectService = {
   // 프로젝트 생성
   async create(data: Partial<Project>): Promise<Project> {
     const now = new Date().toISOString()
-    const id = data.id || require('uuid').v4()
+    const id = data.id || uuidv4()
     const project = {
       postId: id,
       id,
@@ -1264,106 +648,34 @@ export const projectService = {
       updatedAt: now,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: project,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(project)
     return project as Project
   },
 
   // 프로젝트 목록 조회
   async getAll(): Promise<Project[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'project'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Project[]
+    return listPosts<Project>({ type: 'project' })
   },
 
   async getById(id: string): Promise<Project | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Project || null
+    return getPostById<Project>(id)
   },
 
   async update(id: string, data: Partial<Project>): Promise<Project> {
-    const updateExpressions: string[] = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (
-        value === undefined ||
-        value === null ||
-        key === 'id' ||
-        key === 'postId' ||
-        key === 'type' ||
-        key === 'createdAt'
-      ) {
-        return
-      }
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
+    return mergePost<Project>(id, data, {
+      exclude: ['id', 'type', 'createdAt'],
+      label: 'Project',
+      skipNullish: true,
     })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Project
   },
 
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   },
 
   // 상태별 프로젝트 조회
   async getByStatus(status: string): Promise<Project[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND status = :status',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'project',
-        ':status': status
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Project[]
+    return listPosts<Project>({ type: 'project', fields: { status } })
   }
 }
 
@@ -1372,7 +684,7 @@ export const awardService = {
   // 수상 내역 생성
   async create(data: Partial<Award>, authorId: string): Promise<Award> {
     const now = new Date().toISOString()
-    const id = data.id || require('uuid').v4()
+    const id = data.id || uuidv4()
 
     const award: Award = {
       postId: id,
@@ -1390,156 +702,51 @@ export const awardService = {
       publishedAt: data.publishStatus === 'published' ? now : undefined,
     }
 
-    const params = {
-      TableName: TABLES.POSTS,
-      Item: award,
-    }
-
-    await dynamoDb.send(new PutCommand(params))
+    await putPost(award)
     return award
   },
 
   // 모든 수상 내역 조회 (상태 필터링 없음)
   async getAllAwards(): Promise<Award[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type',
-      ExpressionAttributeNames: {
-        '#type': 'type'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'award'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Award[]) || []
+    return listPosts<Award>({ type: 'award' })
   },
 
   // 수상 내역 목록 조회 (게시 상태별)
   async getAll(publishStatus: string = 'published'): Promise<Award[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #publishStatus = :publishStatus',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#publishStatus': 'publishStatus'
-      },
-      ExpressionAttributeValues: {
-        ':type': 'award',
-        ':publishStatus': publishStatus
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return (result.Items as Award[]) || []
+    return listPosts<Award>({ type: 'award', publishStatus })
   },
 
   // ID로 수상 내역 조회
   async getById(id: string): Promise<Award | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Award || null
+    return getPostById<Award>(id)
   },
 
   // 수상 내역 수정
   async update(id: string, data: Partial<Award>): Promise<Award> {
-    const current = await this.getById(id)
-    if (!current) {
-      throw new Error('Award not found')
-    }
-
-    const updateExpressions = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (key === 'id' || key === 'postId' || key === 'type') return
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
-    })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Award
+    return mergePost<Award>(id, data, { exclude: ['id', 'type'], label: 'Award' })
   },
 
   // 수상 내역 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }
 
 // 통합 게시물 서비스 (기존과 호환)
 export const postService = {
-  // 모든 게시물 조회
+  // 모든 게시물 조회 (기존 조건 그대로: data.status = 'published')
   async getAll(): Promise<Post[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#status = :status',
-      ExpressionAttributeNames: {
-        '#status': 'status'
-      },
-      ExpressionAttributeValues: {
-        ':status': 'published'
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Post[]
+    return listPosts<Post>({ fields: { status: 'published' } })
   },
 
   // ID로 게시물 조회
   async getById(id: string): Promise<Post | null> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    const result = await dynamoDb.send(new GetCommand(params))
-    return result.Item as Post || null
+    return getPostById<Post>(id)
   },
 
   // 타입별 게시물 조회
   async getByType(type: string, status: string = 'published'): Promise<Post[]> {
-    const params = {
-      TableName: TABLES.POSTS,
-      FilterExpression: '#type = :type AND #status = :status',
-      ExpressionAttributeNames: {
-        '#type': 'type',
-        '#status': 'status'
-      },
-      ExpressionAttributeValues: {
-        ':type': type,
-        ':status': status
-      }
-    }
-
-    const result = await dynamoDb.send(new ScanCommand(params))
-    return result.Items as Post[]
+    return listPosts<Post>({ type, fields: { status } })
   },
 
   // 카테고리별 게시물 조회 (기존 호환)
@@ -1553,67 +760,31 @@ export const postService = {
   async create(data: any, authorId: string): Promise<Post> {
     const type = data.type || 'notice'
 
-		switch (type) {
-			case 'notice':
-				return await noticeService.create(data, authorId)
-			case 'education':
-				return await educationService.create(data, authorId)
-			case 'application':
-				return await applicationService.create(data, authorId)
-			case 'press':
-				return await pressService.create(data, authorId)
-			case 'activity':
-				return await activityService.create(data, authorId)
-			case 'research':
-				return await researchService.create(data, authorId)
-			default:
-				throw new Error(`Unsupported post type: ${type}`)
-		}
+    switch (type) {
+      case 'notice':
+        return await noticeService.create(data, authorId)
+      case 'education':
+        return await educationService.create(data, authorId)
+      case 'application':
+        return await applicationService.create(data, authorId)
+      case 'press':
+        return await pressService.create(data, authorId)
+      case 'activity':
+        return await activityService.create(data, authorId)
+      case 'research':
+        return await researchService.create(data, authorId)
+      default:
+        throw new Error(`Unsupported post type: ${type}`)
+    }
   },
 
   // 게시물 수정
   async update(id: string, data: Partial<Post>): Promise<Post> {
-    const current = await this.getById(id)
-    if (!current) {
-      throw new Error('Post not found')
-    }
-
-    const updateExpressions = []
-    const expressionAttributeNames: Record<string, string> = {}
-    const expressionAttributeValues: Record<string, any> = {}
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (key === 'id' || key === 'postId') return
-
-      updateExpressions.push(`#${key} = :${key}`)
-      expressionAttributeNames[`#${key}`] = key
-      expressionAttributeValues[`:${key}`] = value
-    })
-
-    updateExpressions.push('#updatedAt = :updatedAt')
-    expressionAttributeNames['#updatedAt'] = 'updatedAt'
-    expressionAttributeValues[':updatedAt'] = new Date().toISOString()
-
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id },
-      UpdateExpression: `SET ${updateExpressions.join(', ')}`,
-      ExpressionAttributeNames: expressionAttributeNames,
-      ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: ReturnValue.ALL_NEW,
-    }
-
-    const result = await dynamoDb.send(new UpdateCommand(params))
-    return result.Attributes as Post
+    return mergePost<Post>(id, data, { exclude: ['id'], label: 'Post' })
   },
 
   // 게시물 삭제
   async delete(id: string): Promise<void> {
-    const params = {
-      TableName: TABLES.POSTS,
-      Key: { postId: id }
-    }
-
-    await dynamoDb.send(new DeleteCommand(params))
+    await deletePost(id)
   }
 }

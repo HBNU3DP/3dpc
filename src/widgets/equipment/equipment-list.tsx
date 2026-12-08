@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import type { KeyboardEvent, MouseEvent } from 'react';
@@ -269,7 +270,7 @@ export function EquipmentList() {
 											className="object-contain"
 											sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 											priority={false}
-											unoptimized={equipment.imageUrl.includes('amazonaws.com')}
+											unoptimized={isStorageUrl(equipment.imageUrl)}
 										/>
 									) : (
 										<div className="w-full h-full flex items-center justify-center text-gray-300">

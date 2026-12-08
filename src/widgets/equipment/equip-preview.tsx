@@ -1,5 +1,6 @@
 'use client';
 
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import Image from 'next/image';
 import { EquipementForm } from '@/src/features/equipment/types';
 
@@ -20,7 +21,7 @@ export function EquipPreview({formData}: Props) {
                             alt={formData.name || '장비 이미지'}
                             fill
                             className="object-contain"
-                            unoptimized={formData.fileUrl.includes('amazonaws.com')}
+                            unoptimized={isStorageUrl(formData.fileUrl)}
                         />
                     ) : (
                         <div className="w-full h-full bg-[#F5F5F5] flex items-center justify-center">

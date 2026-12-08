@@ -1,3 +1,4 @@
+import { isStorageUrl } from '@/shared/lib/storage-url';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -100,7 +101,7 @@ function MemberCard({
                         alt={member.name}
                         fill
                         className="object-cover"
-                        unoptimized={member.imageUrl?.includes('amazonaws.com')}
+                        unoptimized={isStorageUrl(member.imageUrl)}
                     />
                 </div>
             </div>
