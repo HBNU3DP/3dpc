@@ -105,7 +105,7 @@ export default function Home() {
 						<h1 className='section-title-ko'>연구실 활동</h1>
 						<p className='section-description'>연구실의 다양한 활동 사진을 공유하고 소통하는 공간입니다.</p>
 					</div>
-					<ActivityCard direction="left"/>
+					<ActivityCard />
 				</div>
 
 				{/* MARK: - 핵심 기술 섹션 */}

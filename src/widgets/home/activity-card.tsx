@@ -1,18 +1,55 @@
 'use client';
 
 import { isStorageUrl } from '@/shared/lib/storage-url';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import type { Activity } from '@/types';
 
-interface ActivityCardProps {
-    direction: 'left' | 'right';
-    speed?: number;
-}
-
-export function ActivityCard({ direction, speed = 300 }: ActivityCardProps) {
+export function ActivityCard() {
     const [activities, setActivities] = useState<Activity[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
+
+    const viewportRef = useRef<HTMLDivElement>(null);
+    const [canGoBack, setCanGoBack] = useState(false);
+    const [canGoForward, setCanGoForward] = useState(false);
+
+    useEffect(() => {
+        const viewport = viewportRef.current;
+        if (!viewport) return;
+
+        const updateControls = () => {
+            setCanGoBack(viewport.scrollLeft > 1);
+            setCanGoForward(viewport.scrollWidth - viewport.clientWidth - viewport.scrollLeft > 1);
+        };
+        const observer = new ResizeObserver(updateControls);
+        observer.observe(viewport);
+        if (viewport.firstElementChild) observer.observe(viewport.firstElementChild);
+        viewport.addEventListener('scroll', updateControls, { passive: true });
+        updateControls();
+        return () => {
+            observer.disconnect();
+            viewport.removeEventListener('scroll', updateControls);
+        };
+    }, [isLoading, activities.length]);
+
+    const move = (direction: -1 | 1) => {
+        const viewport = viewportRef.current;
+        const track = viewport?.firstElementChild;
+        if (!viewport || !track) return;
+
+        const start = track.getBoundingClientRect().left;
+        const offsets = Array.from(track.children, (card) => card.getBoundingClientRect().left - start);
+        const current = viewport.scrollLeft;
+        const target = direction === 1
+            ? offsets.find((offset) => offset > current + 1)
+            : offsets.reverse().find((offset) => offset < current - 1);
+        if (target === undefined) return;
+
+        viewport.scrollTo({
+            left: target,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+    };
 
     // 활동 목록 가져오기 (API에서 published만 반환)
     useEffect(() => {
@@ -83,22 +120,24 @@ export function ActivityCard({ direction, speed = 300 }: ActivityCardProps) {
         );
     }
 
-    // 캐러셀을 위해 데이터 4번 복제
-    const DATAS = [...activities, ...activities, ...activities, ...activities];
+    const buttonClass = 'cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40';
 
-    // === JSX ===
     return (
-        <>
-            {/* MARK: - 전체 컨테이너 */}
-            <div className='overflow-hidden w-full transform-gpu will-change-transform'>
-                <div
-                    className={`flex w-max gap-x-4 sm:gap-x-7 transform-gpu will-change-transform ${direction === 'left' ? 'animate-scroll-left': 'animate-scroll-right'}`}
-                    style={{ ['--scroll-duration' as any]: `${speed}s` }}
-                >
-                    {DATAS.map((data, index) => {
+        <div className='min-w-0'>
+            <div className='mb-2 flex justify-end gap-2'>
+                <button type='button' className={buttonClass} aria-controls='home-activity-cards' disabled={!canGoBack} onClick={() => move(-1)}>
+                    이전
+                </button>
+                <button type='button' className={buttonClass} aria-controls='home-activity-cards' disabled={!canGoForward} onClick={() => move(1)}>
+                    다음
+                </button>
+            </div>
+            <div id='home-activity-cards' ref={viewportRef} className='w-full overflow-x-auto'>
+                <div className='flex w-max gap-x-4 sm:gap-x-7'>
+                    {activities.map((data) => {
                         return (
                             <div
-                                key={`${data.id}-${index}`}
+                                key={data.id}
                                 id={data.id}
                                 className="card px-2 sm:px-3 py-2 py-3 shrink-0 aspect-[357/375] w-[260px] md:w-[357px] md:h-[375px] flex flex-col"
                             >
@@ -123,10 +162,10 @@ export function ActivityCard({ direction, speed = 300 }: ActivityCardProps) {
                                 </div>
 
                             </div>
-                    );
-                })}
+                        );
+                    })}
+                </div>
             </div>
         </div>
-        </>
     );
-};
+}
