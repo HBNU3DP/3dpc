@@ -38,9 +38,15 @@ export async function GET() {
     }
 }
 
-export async function POST(request: NextRequest) {
+function isPartnerId(id: string | null): id is string {
+    return !!id && /^(?:legacy-\d{1,2}|[a-f0-9-]{36})$/.test(id);
+}
+
+async function writePartner(request: NextRequest, editing: boolean) {
     const denied = denyMutation(request);
     if (denied) return denied;
+    const id = editing ? request.nextUrl.searchParams.get('id') : randomUUID();
+    if (!isPartnerId(id)) return response({ error: '잘못된 협력사입니다.' }, 400);
     if (Number(request.headers.get('content-length')) > MAX_BYTES + 16384) {
         return response({ error: '로고는 2MB 이하여야 합니다.' }, 413);
     }
@@ -48,34 +54,56 @@ export async function POST(request: NextRequest) {
     const name = form?.get('name');
     const rawUrl = form?.get('url');
     const logo = form?.get('logo');
-    if (typeof name !== 'string' || !name.trim() || name.trim().length > 80 || typeof rawUrl !== 'string' || rawUrl.length > 2048 || !(logo instanceof File) || !logo.size || logo.size > MAX_BYTES) {
+    if (typeof name !== 'string' || !name.trim() || name.trim().length > 80 || typeof rawUrl !== 'string' || rawUrl.length > 2048 || (logo != null && !(logo instanceof File)) || (logo instanceof File && logo.size > MAX_BYTES)) {
         return response({ error: '이름, 링크, 2MB 이하 로고를 확인해 주세요.' }, 400);
     }
-    let url: URL;
-    try { url = new URL(rawUrl.trim()); } catch { return response({ error: '올바른 링크를 입력해 주세요.' }, 400); }
-    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
-        return response({ error: 'http 또는 https 링크만 사용할 수 있습니다.' }, 400);
+    const newLogo = logo instanceof File && logo.size ? logo : null;
+    if (!editing && !newLogo) return response({ error: '로고를 선택해 주세요.' }, 400);
+
+    let url = '';
+    if (rawUrl.trim() || !editing) {
+        let parsed: URL;
+        try { parsed = new URL(rawUrl.trim()); } catch { return response({ error: '올바른 링크를 입력해 주세요.' }, 400); }
+        if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) {
+            return response({ error: 'http 또는 https 링크만 사용할 수 있습니다.' }, 400);
+        }
+        url = parsed.href;
     }
+
     try {
-        const bytes = Buffer.from(await logo.arrayBuffer());
-        const type = imageType(bytes);
-        if (!type) return response({ error: 'PNG, JPG, WebP 로고만 사용할 수 있습니다.' }, 400);
-        const id = randomUUID();
-        const uploaded = await uploadFile(`partners/images/${id}.${type[0]}`, bytes, type[1]);
-        const partner = { id, name: name.trim(), image: uploaded.location, url: url.href };
+        const existing = editing ? (await listPartners()).find((item) => item.id === id) : null;
+        if (editing && !existing) return response({ error: '협력사를 찾을 수 없습니다.' }, 404);
+        let image = existing?.image;
+        if (newLogo) {
+            const bytes = Buffer.from(await newLogo.arrayBuffer());
+            const type = imageType(bytes);
+            if (!type) return response({ error: 'PNG, JPG, WebP 로고만 사용할 수 있습니다.' }, 400);
+            const uploaded = await uploadFile(`partners/images/${randomUUID()}.${type[0]}`, bytes, type[1]);
+            image = uploaded.location;
+        }
+        if (!image) return response({ error: '로고를 선택해 주세요.' }, 400);
+        const partner = { id, name: name.trim(), image, url };
         await savePartnerEntry(id, { partner });
-        return response({ success: true, data: partner }, 201);
+        return response({ success: true, data: partner }, editing ? 200 : 201);
     } catch (error) {
-        console.error('Partner creation failed', error);
-        return response({ error: '협력사를 추가하지 못했습니다.' }, 500);
+        console.error('Partner save failed', error);
+        return response({ error: '협력사 정보를 저장하지 못했습니다.' }, 500);
     }
+}
+
+export async function POST(request: NextRequest) {
+    return writePartner(request, false);
+}
+
+export async function PATCH(request: NextRequest) {
+    return writePartner(request, true);
 }
 
 export async function DELETE(request: NextRequest) {
     const denied = denyMutation(request);
     if (denied) return denied;
     const id = request.nextUrl.searchParams.get('id');
-    if (!id || !/^(?:legacy-\d{1,2}|[a-f0-9-]{36})$/.test(id)) return response({ error: '잘못된 협력사입니다.' }, 400);
+    if (!isPartnerId(id)) return response({ error: '잘못된 협력사입니다.' }, 400);
     try {
         const partner = (await listPartners()).find((item) => item.id === id);
         if (!partner) return response({ error: '협력사를 찾을 수 없습니다.' }, 404);
