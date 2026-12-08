@@ -3,12 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
+import { decodeToken, getValidToken } from '@/shared/lib/auth-utils';
 import { LogoutButton } from '@/features/auth/logout-button';
 
 export function Navigation() {
     // === state ===
     const [open, setOpen] = useState(false);
     const [hasToken, setHasToken] = useState(false);
+    const [isAdmin, setIsAdmin] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +45,9 @@ export function Navigation() {
             if (typeof window === 'undefined') {
                 return;
             }
-            setHasToken(!!window.localStorage.getItem('user'));
+            const token = getValidToken();
+            setHasToken(!!token);
+            setIsAdmin(!!token && decodeToken(token)?.role === 'admin');
         };
 
         const onStorage = (event: StorageEvent) => {
@@ -112,6 +116,7 @@ export function Navigation() {
                         <div className='flex text-white justify-center'>
                             <Link href="/news">소식 및 자료</Link>
                         </div>
+                        {hasToken && isAdmin && <Link href='/admin/partners' className='shrink-0 text-white'>협력사 관리</Link>}
                         {hasToken ? (
                             <LogoutButton
                                 className='border-white/40 text-white hover:bg-white/10'
@@ -172,6 +177,7 @@ export function Navigation() {
                         <Link href='/equipment' className='px-1 py-2' onClick={close}>장비 및 시설</Link>
                         <Link href='/education' className='px-1 py-2' onClick={close}>전문 교육</Link>
                         <Link href='/news' className='px-1 py-2' onClick={close}>소식 및 자료</Link>
+                        {hasToken && isAdmin && <Link href='/admin/partners' className='px-1 py-2' onClick={close}>협력사 관리</Link>}
                         {hasToken ? (
                             <LogoutButton
                                 className='mt-2 border-white/40 text-white hover:bg-white/10'
