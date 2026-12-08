@@ -3,6 +3,7 @@
 import { isStorageUrl } from '@/shared/lib/storage-url';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Activity } from '@/types';
 
 export function ActivityCard() {
@@ -120,19 +121,14 @@ export function ActivityCard() {
         );
     }
 
-    const buttonClass = 'cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40';
+    const buttonClass = 'flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 shadow-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40 sm:size-11';
 
     return (
-        <div className='min-w-0'>
-            <div className='mb-2 flex justify-end gap-2'>
-                <button type='button' className={buttonClass} aria-controls='home-activity-cards' disabled={!canGoBack} onClick={() => move(-1)}>
-                    이전
-                </button>
-                <button type='button' className={buttonClass} aria-controls='home-activity-cards' disabled={!canGoForward} onClick={() => move(1)}>
-                    다음
-                </button>
-            </div>
-            <div id='home-activity-cards' ref={viewportRef} className='w-full overflow-x-auto'>
+        <div className='flex min-w-0 items-center gap-1.5 sm:gap-3'>
+            <button type='button' className={buttonClass} aria-label='이전 활동' aria-controls='home-activity-cards' disabled={!canGoBack} onClick={() => move(-1)}>
+                <ChevronLeft className='size-5' aria-hidden='true' />
+            </button>
+            <div id='home-activity-cards' ref={viewportRef} className='min-w-0 flex-1 overflow-x-auto'>
                 <div className='flex w-max gap-x-4 sm:gap-x-7'>
                     {activities.map((data) => {
                         return (
@@ -166,6 +162,9 @@ export function ActivityCard() {
                     })}
                 </div>
             </div>
+            <button type='button' className={buttonClass} aria-label='다음 활동' aria-controls='home-activity-cards' disabled={!canGoForward} onClick={() => move(1)}>
+                <ChevronRight className='size-5' aria-hidden='true' />
+            </button>
         </div>
     );
 }
