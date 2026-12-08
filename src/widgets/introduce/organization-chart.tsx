@@ -8,7 +8,7 @@ const teams = [
     { name: 'PBF팀', area: 'PBF' },
     { name: 'DED팀', area: 'DED' },
     { name: 'PLASTIC팀', area: '플라스틱' },
-];
+] as const;
 
 export function OrganizationChart() {
     const [counts, setCounts] = useState<Record<string, number>>({});
