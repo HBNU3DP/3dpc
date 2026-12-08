@@ -2,11 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState, useRef, useEffect } from 'react';
 import { decodeToken, getValidToken } from '@/shared/lib/auth-utils';
 import { LogoutButton } from '@/features/auth/logout-button';
 
 export function Navigation() {
+    const isPartnersPage = usePathname() === '/admin/partners';
     // === state ===
     const [open, setOpen] = useState(false);
     const [hasToken, setHasToken] = useState(false);
@@ -69,9 +71,9 @@ export function Navigation() {
     const close = () => setOpen(false);
 
     return (
-        <header className='absolute inset-x-0 top-0 z-50'>
+        <header className={isPartnersPage ? 'relative z-50 w-full bg-slate-900' : 'absolute inset-x-0 top-0 z-50'}>
             {/* MARK: - 데스크탑 */}
-            <div className='hidden sm:block'>
+            <div className={isPartnersPage ? 'hidden xl:block' : 'hidden sm:block'}>
                 <div className='mx-10 md:mx-20 flex justify-between items-center py-6 border-b border-white/20'>
                     {/* MARK: - 로고 */}
                     <Link
@@ -91,7 +93,7 @@ export function Navigation() {
                         <h1 className='text-semibold text-[16px] md:text-[26px] ml-1 md:ml-3'>스마트 3D프린팅 연구소</h1>
                     </Link>
                     {/* MARK: - 데스크탑 버튼 */}
-                    <nav className='hidden sm:flex gap-9 text-[12px] md:text-16 text-text-default items-center'>
+                    <nav className={isPartnersPage ? 'flex flex-wrap justify-end gap-x-6 gap-y-2 pl-6 text-sm items-center' : 'hidden sm:flex gap-9 text-[12px] md:text-16 text-text-default items-center'}>
                         
                         <div className='flex text-white justify-center'>
                             <Link href="/introduce">연구소 소개</Link>
@@ -137,7 +139,7 @@ export function Navigation() {
             </div>
 
             {/* MARK: - 모바일 */}
-            <div className='block sm:hidden bg-black/50 backdrop-blur'>
+            <div className={isPartnersPage ? 'block bg-black/50 backdrop-blur xl:hidden' : 'block bg-black/50 backdrop-blur sm:hidden'}>
                 <div className='flex items-center justify-between py-4 px-2 max-h-[50px]'>
                     {/* MARK: - 로고 */}
                     <Link 

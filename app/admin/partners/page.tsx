@@ -10,7 +10,7 @@ export default async function PartnersAdminPage() {
     if (user.role !== 'admin') notFound();
 
     return (
-        <main className='bg-slate-900 pt-24 sm:pt-32'>
+        <section>
             <div className='bg-white px-4 py-10 sm:px-8'>
                 <div className='mx-auto max-w-2xl'>
                     <h1 className='mb-2 text-2xl font-semibold'>협력사 관리</h1>
@@ -18,6 +18,6 @@ export default async function PartnersAdminPage() {
                     <PartnersManager />
                 </div>
             </div>
-        </main>
+        </section>
     );
 }
